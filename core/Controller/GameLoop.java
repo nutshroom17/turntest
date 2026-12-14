@@ -1,5 +1,8 @@
 package Controller;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -21,7 +24,9 @@ public class GameLoop{
         List<Entity> entities = entityManager.getEntities();
         boolean battling = true;
 
+        BufferedReader line = new BufferedReader(new InputStreamReader(System.in));
         while(battling) {
+            try {
             battling = false;
             // 待行动名单
             List<Entity> activeList = new ArrayList<>();
@@ -58,7 +63,7 @@ public class GameLoop{
                         System.out.println("Remaining HP: " + target.getStats().getHP());
                         System.out.println("==================");
                         System.out.println("");
-
+                        line.readLine();
                         // 死亡判定
                         if(target.getStats().getHP() <= 0) {
                             target.getStats().setDead(true);
@@ -85,6 +90,9 @@ public class GameLoop{
                 }
             }
             this.turn++;
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
         return 1;
     }
