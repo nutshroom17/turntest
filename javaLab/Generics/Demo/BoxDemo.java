@@ -4,7 +4,7 @@ import javaLab.Generics.Component.Box;
 import javaLab.Generics.Component.Entity;
 
 public class BoxDemo {
-    public void excute() {
+    public void execute() {
         Entity entity = new Entity("Test name.");
         Box<String> box1 = new Box<>("test");
         Box<Integer> box2 = new Box<>(123);

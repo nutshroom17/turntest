@@ -5,10 +5,11 @@ import java.util.function.Function;
 public class ConverterDemo {
     // Function<T, R>用法?
     // 
-    public void excute() {
+    public void execute() {
         Integer num1 = convert("114514", Integer::parseInt);
         String str1 = convert(1919, String::valueOf);
         Ramen ramen = convert(810, Ramen::eatRamen);
+        //Ramen ramen = convert(810, Ramen::new);
         System.out.println("======================");
         System.out.println("[demo2]");
         System.out.println(num1 + " type: " + num1.getClass());
@@ -21,6 +22,7 @@ public class ConverterDemo {
         return converter.apply(source);
     }
 }
+
 
 class Ramen {
     private int price;

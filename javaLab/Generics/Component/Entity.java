@@ -8,4 +8,7 @@ public class Entity {
     public String getName() {
         return name;
     }
+    public void takeDamage(int damage) {
+        System.out.println(this.name + " take " + damage + " damage.");
+    }
 }

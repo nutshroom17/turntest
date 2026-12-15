@@ -1,6 +1,6 @@
 package Entity;
 
-public class EntityStats {
+public class Entitiestats {
     private int HP;
     private int ATK;
     private int DEF;
@@ -8,7 +8,7 @@ public class EntityStats {
     private boolean isActive;
     private boolean isDead;
 
-    public EntityStats(EntityPreset preset) {
+    public Entitiestats(EntityPreset preset) {
         this.HP = preset.getBaseHP();
         this.ATK = preset.getBaseATK();
         this.DEF = preset.getBaseDEF();

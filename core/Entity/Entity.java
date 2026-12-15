@@ -3,13 +3,13 @@ package Entity;
 import Controller.AttackResolt;
 
 public class Entity {
-    private EntityStats stats;
+    private Entitiestats stats;
     private String name;
     private String type;
     public Entity(String name, EntityPreset preset) {
         this.name = name;
         this.type = preset.getType();
-        this.stats = new EntityStats(preset);
+        this.stats = new Entitiestats(preset);
     }
 
     public AttackResolt attack(Entity target) {
@@ -29,7 +29,7 @@ public class Entity {
     }
 
     // 角色实时状态
-    public EntityStats getStats() {
+    public Entitiestats getStats() {
         return this.stats;
     }
 }
