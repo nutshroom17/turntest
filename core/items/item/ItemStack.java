@@ -21,6 +21,7 @@ public class ItemStack {
 
     // 创建多组物品时（不用该方法创建时默认最大创建一组）
     public static List<ItemStack> split(ItemDefinition item, int quantity) {
+        // 最大数量为 0 时返回空list
         if(item.maxStack() == 0) {
             return List.of();
         }
@@ -36,17 +37,18 @@ public class ItemStack {
         return stacks;
     }
 
-    public ItemDefinition getItem() {
-        return item;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
+    // 增加数量
     public void add(int quantity) {
         quantityValidator(quantity);
         int newQuantity = this.quantity + quantity;
+        quantityValidator(newQuantity);
+        this.quantity = newQuantity;
+    }
+
+    // 减少数量
+    public void remove(int quantity) {
+        quantityValidator(quantity);
+        int newQuantity = this.quantity - quantity;
         quantityValidator(newQuantity);
         this.quantity = newQuantity;
     }
@@ -60,4 +62,13 @@ public class ItemStack {
             throw new IllegalArgumentException("Negative quantity: " + this.item.id());
         }
     }
+
+    public ItemDefinition getItem() {
+        return item;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
 }
