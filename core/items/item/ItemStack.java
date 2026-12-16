@@ -3,6 +3,21 @@ package items.item;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * [1]  ItemStack(stack) <br>
+ * [2]  ItemStack.split(id, quantity) <br>
+ * [3]  ItemStack.split(item, quantity) <br>
+ * [4]  add(quantity) <br>
+ * [5]  remove(quantity) <br>
+ * [6]  getItem() <br>
+ * [7]  getQuantity() <br>
+ * [8]  getId() <br>
+ * [9]  getName() <br>
+ * [10] getMaxStack() <br>
+ * [11] isFull() <br>
+ * [12] isEmpty() <br>
+ * [13] getSpace() <br>
+ */
 public class ItemStack {
     private final ItemDefinition item;
     private int quantity;
@@ -17,6 +32,11 @@ public class ItemStack {
     public ItemStack(ItemStack other) {
         this.item = other.item;
         this.quantity = other.quantity;
+    }
+
+    // 多组物品id入口
+    public static List<ItemStack> split(String id, int quantity) {
+        return ItemStack.split(Items.getById(id), quantity);
     }
 
     // 创建多组物品时（不用该方法创建时默认最大创建一组）
@@ -71,4 +91,27 @@ public class ItemStack {
         return quantity;
     }
 
+    public String getId() {
+        return item.id();
+    }
+
+    public String getName() {
+        return item.name();
+    }
+
+    public int getMaxStack() {
+        return item.maxStack();
+    }
+
+    public boolean isFull() {
+        return quantity == item.maxStack();
+    }
+
+    public boolean isEmpty() {
+        return quantity == 0;
+    }
+
+    public int getSpace() {
+        return item.maxStack() - quantity;
+    }
 }

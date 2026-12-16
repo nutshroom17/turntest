@@ -12,7 +12,7 @@ import java.util.Map;
 public class Items {
     // 新建注册表
     private static final Map<String, ItemDefinition> ITEM_TEMPLATE = new HashMap<>();
-    // 防止实例化？
+    // 防止实例化
     private Items() {}
 
     // 注册行为。因为是static final，所以只有第一次访问Items类时实行注册。
@@ -26,7 +26,7 @@ public class Items {
         ItemConstants.MOONLIGHT_HERB_ID,
         ItemConstants.MOONLIGHT_HERB_NAME,
         5,
-        99
+       99
     ));
     public static final ItemDefinition RED_MUSHROOM = register(new ItemDefinition(
         ItemConstants.RED_MUSHROOM_ID,
@@ -46,6 +46,9 @@ public class Items {
     }
     // 用id获取
     public static ItemDefinition getById(String id) {
+        if(id == null || id.equals("")) {
+            throw new IllegalArgumentException("Invalid id: Items.getById;");
+        }
         return ITEM_TEMPLATE.get(id);
     }
 }
