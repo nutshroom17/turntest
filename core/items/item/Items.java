@@ -7,7 +7,7 @@ import java.util.Map;
  * 物品注册表
  * 物品取得方式：inventory.add(new ItemStak(Items.MOONLIGHT_HERB, 1));
  * 多组物品时：
- * 说明：static final只要类被创建就不会再修改而且运行时一直在内存里
+ * 说明：static final只要类被创建就不会在外部被修改而且运行时一直在内存里
  */
 public class Items {
     // 新建注册表

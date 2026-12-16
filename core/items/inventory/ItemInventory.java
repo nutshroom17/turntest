@@ -1,10 +1,12 @@
 package items.inventory;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Stack;
 
 import items.item.ItemStack;
-
-import java.util.ArrayList;
 
 public class ItemInventory {
     private final List<ItemStack> itemStacks;
@@ -38,7 +40,7 @@ public class ItemInventory {
                 // 未满即可合并
                 if(currentStack.getQuantity() < currentStack.getItem().maxStack()) {
                     // 合并时更新剩余量
-                    remaining = mergeStack(currentStack, new ItemStack(newStack.getItem(), remaining));
+                    remaining = mergeStack(currentStack, remaining);
                     if(remaining == 0) {
                         // 若添加完毕则退出
                         return newStack.getQuantity();
@@ -59,15 +61,15 @@ public class ItemInventory {
     }
 
     // 同类合并处理
-    private int mergeStack(ItemStack currentStack, ItemStack newStack) {
+    private int mergeStack(ItemStack currentStack, int remaining) {
         // 检测最大可合并数量
         int mergedQuantity = currentStack.getItem().maxStack() - currentStack.getQuantity();
         // 保存新堆叠物品数量
-        int newStackQuantity = newStack.getQuantity();
+        int newStackQuantity = remaining;
         // 设置合并后新堆叠物品数量（最大合并数量 - 新堆叠物品数量 / 或0）
         // newStack.setQuantity(newStackQuantity - mergedQuantity);
-        // 原物品合并后数量（最小为新堆叠物品数量，最大为加满）
-        currentStack.setQuantity(currentStack.getQuantity() + Math.min(mergedQuantity, newStackQuantity));
+        // 原物品合并后数量（最小为新堆叠物品剩余数量，最大为加满）
+        currentStack.add(Math.min(mergedQuantity, newStackQuantity));
         /*
          * 12.16 更新，不再实时设置，而是暂时返回剩余量 
          */
@@ -76,11 +78,14 @@ public class ItemInventory {
     public void remove() {
 
     }
-    public int checkQuantity(ItemStack itemStack) {
+    public int getQuantity(ItemStack itemStack) {
         return itemStack.getQuantity();
     }
-    public String checkId(ItemStack itemStack) {
+    public String getId(ItemStack itemStack) {
         return itemStack.getItem().id();
+    }
+    public String getName(ItemStack itemStack) {
+        return itemStack.getItem().name();
     }
     // public boolean checkEnough() {
     //     return false;
@@ -91,5 +96,24 @@ public class ItemInventory {
         }
         return true;
     }
-    
+    // 储存背包可暴露信息
+    public record ItemInfo(
+        String name,
+        int quantity
+    ) {}
+
+    // 查看背包信息
+    public Map<Integer, ItemInfo> showStackInfo() {
+        Map<Integer, ItemInfo> stackInfo = new HashMap<>();
+        ItemInfo itemInfo;
+        if(itemStacks.size() == 0) {
+            return Map.of();
+        }
+        for(int i = 0; i < itemStacks.size(); i++) {
+            itemInfo = new ItemInfo(getName(itemStacks.get(i)), getQuantity(itemStacks.get(i)));
+            stackInfo.put(i + 1, itemInfo);
+        }
+        return stackInfo;
+
+    }
 }

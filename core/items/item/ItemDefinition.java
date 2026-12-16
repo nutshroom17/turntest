@@ -6,7 +6,9 @@ public record ItemDefinition(
     int price,
     int maxStack
 ) {
-    public int price() {
-        return Math.max(this.price, 0);
+    public ItemDefinition {
+        if(id.equals(null) || name.equals(null) || price < 0 || maxStack < 0) {
+            throw new IllegalArgumentException("Invalid item: " + this.id());
+        }
     }
 }
