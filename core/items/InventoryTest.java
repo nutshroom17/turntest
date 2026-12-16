@@ -15,7 +15,7 @@ public class InventoryTest {
         mybag.add(Items.RED_MUSHROOM, 20);
 
         // 用id添加
-        mybag.add("moonlight_herb", 198);
+        mybag.add("moonlight_herb", 150);
         mybag.add("red_mushroom", 120);
 
         // 用注册表删除/用id删除

@@ -1,21 +1,23 @@
 package entity;
 
-import controller.AttackResolt;
+import combat.ActionResult;
 
 public class Entity {
-    private EntityStats stats;
+    private final EntityStats stats;
     private String name;
     private String type;
     public Entity(String name, EntityPreset preset) {
         this.name = name;
         this.type = preset.getType();
+        // 以后可以传入成长属性，装备等
         this.stats = new EntityStats(preset);
     }
 
-    public AttackResolt attack(Entity target) {
-        // 计算伤害
-        int damage = Math.max(this.stats.getATK() - target.getStats().getDEF(), 1);
-        return new AttackResolt(damage);
+    public ActionResult execute(Entity target, Action action) {
+        return action.excute(this, target);
+    }
+    public void takeDamage(int damage) {
+        stats.takeDamage(damage);
     }
 
     // 角色名
@@ -28,8 +30,16 @@ public class Entity {
         return type;
     }
 
-    // 角色实时状态
-    public EntityStats getStats() {
-        return this.stats;
+    public int getHP() {
+        return stats.getHP();
     }
+
+    public int getATK() {
+        return stats.getATK();
+    }
+
+    public int getDEF() {
+        return stats.getDEF();
+    }
+
 }

@@ -59,8 +59,13 @@ public class ItemInventory {
         if(newStack.getQuantity() == 0) {
             return 0;
         }
+        // 合并同类物品
         int mergedQuantity = merge(newStack);
         int currentQuantity = newStack.getQuantity() - mergedQuantity;
+        // 若无可添加项目，提前结算
+        if (currentQuantity == 0) {
+            return mergedQuantity;
+        }
         // 检查最大数量，询问是否可添加
         if(!checkCapacity()) {
             // 若不可追加，则返回已获取数量
@@ -80,6 +85,12 @@ public class ItemInventory {
     // 同类合并处理
     // 12.16 升级为不分上限合并，可外部合并。可用于整理背包、一键补全等
     public int merge(ItemDefinition item, int quantity) {
+        if(item == null) {
+            throw new IllegalArgumentException("Invalid item: ItemInventory.merge;");
+        }
+        if(quantity < 0) {
+            throw new IllegalArgumentException("Invalid quantity: ItemInventory.merge;");
+        }
         int mergedQuantity = 0;
         // 查找背包，询问所有格子是否可合并
         for(ItemStack currentStack : itemStacks) {
@@ -132,7 +143,7 @@ public class ItemInventory {
         // }
         int currentQuantity = quantity;
         // 逆向循环，从最后开始查找
-        for(int i = itemStacks.size() - 1; i >= 0 && currentQuantity >= 0; i--) {
+        for(int i = itemStacks.size() - 1; i >= 0 && currentQuantity > 0; i--) {
             if(itemStacks.get(i).getId().equals(id)) {
                 ItemStack currentStack = itemStacks.get(i);
                 int removed = Math.min(currentQuantity, currentStack.getQuantity());

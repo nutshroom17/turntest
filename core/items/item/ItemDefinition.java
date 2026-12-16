@@ -8,7 +8,7 @@ public record ItemDefinition(
 ) {
     public ItemDefinition {
         if(id == null || id.equals("") || name == null || name.equals("") || price < 0 || maxStack <= 0) {
-            throw new IllegalArgumentException("Invalid item: " + this.id());
+            throw new IllegalArgumentException("Invalid item: " + id);
         }
     }
 }

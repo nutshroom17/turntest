@@ -49,6 +49,11 @@ public class Items {
         if(id == null || id.equals("")) {
             throw new IllegalArgumentException("Invalid id: Items.getById;");
         }
-        return ITEM_TEMPLATE.get(id);
+        ItemDefinition item = ITEM_TEMPLATE.get(id);
+        if(item == null) {
+            // item 注册检测
+            throw new IllegalArgumentException("Invalid id: Items.getById;");
+        }
+        return item;
     }
 }

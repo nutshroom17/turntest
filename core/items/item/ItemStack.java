@@ -41,6 +41,9 @@ public class ItemStack {
 
     // 创建多组物品时（不用该方法创建时默认最大创建一组）
     public static List<ItemStack> split(ItemDefinition item, int quantity) {
+        if(quantity < 0) {
+            throw new IllegalArgumentException("Invalid quantity: ItemStock.split;");
+        }
         // 最大数量为 0 时返回空list
         if(item.maxStack() == 0) {
             return List.of();
