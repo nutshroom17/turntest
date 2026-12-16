@@ -1,9 +1,10 @@
-package Controller;
+package controller;
 
 import java.util.ArrayList;
 import java.util.List;
-import Entity.Entity;
-import Entity.EntityPreset;
+
+import entity.Entity;
+import entity.EntityPreset;
 
 public class EntityManager {
     private List<Entity> entities;

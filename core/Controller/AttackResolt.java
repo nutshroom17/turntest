@@ -1,4 +1,4 @@
-package Controller;
+package controller;
 
 public class AttackResolt {
     private int damage;

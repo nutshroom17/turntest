@@ -2,11 +2,12 @@ package javaLab.Generics.Demo;
 
 import javaLab.Generics.Component.Entity;
 import javaLab.Generics.Component.GodsPunishment;
+import javaLab.Generics.Component.Effect;
 import javaLab.Generics.Component.Enemy;
 
 public class GenericsInterfaceDemo {
     private ExtendsDemo entitiesBox;
-    private GodsPunishment godsPunishment;
+    private Effect<Enemy> godsPunishment;
     
     public GenericsInterfaceDemo() {
         this.entitiesBox = new ExtendsDemo();

@@ -9,7 +9,7 @@ import javaLab.Generics.Demo.BoxDemo;
 import javaLab.Generics.Demo.ConverterDemo;
 import javaLab.Generics.Demo.ExtendsDemo;
 import javaLab.Generics.Demo.GenericsInterfaceDemo;
-public class GenericsTest {
+public class GenericsDemo {
     public static void main(String[] args) {
         GenericsInterfaceDemo genericsInterfaceDemo = new GenericsInterfaceDemo();
         BoxDemo boxDemo = new BoxDemo();

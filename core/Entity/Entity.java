@@ -1,15 +1,15 @@
-package Entity;
+package entity;
 
-import Controller.AttackResolt;
+import controller.AttackResolt;
 
 public class Entity {
-    private Entitiestats stats;
+    private EntityStats stats;
     private String name;
     private String type;
     public Entity(String name, EntityPreset preset) {
         this.name = name;
         this.type = preset.getType();
-        this.stats = new Entitiestats(preset);
+        this.stats = new EntityStats(preset);
     }
 
     public AttackResolt attack(Entity target) {
@@ -29,7 +29,7 @@ public class Entity {
     }
 
     // 角色实时状态
-    public Entitiestats getStats() {
+    public EntityStats getStats() {
         return this.stats;
     }
 }

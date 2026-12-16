@@ -1,4 +1,4 @@
-package Entity;
+package entity;
 
 public enum EntityPreset {
     WARRIOR("player", 20, 5, 2, 1),

@@ -1,4 +1,4 @@
-import Controller.GameLoop;
+import controller.GameLoop;
 
 public class Main{
     public static void main(String[] args) {
