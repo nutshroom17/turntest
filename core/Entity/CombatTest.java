@@ -1,5 +1,4 @@
 package entity;
-import combat.ActionResult;
 
 public class CombatTest {
     public static void main(String[] args) {
@@ -7,19 +6,27 @@ public class CombatTest {
         Entity player = new Entity("You", EntityPreset.WARRIOR);
         Entity slime = new Entity("Slime", EntityPreset.MONSTER);
 
-        combat.combat(player, slime);
-        combat.combat(player, slime);
-        combat.combat(player, slime);
+        combat.combat(player, slime, Actions.COMMON_ATTACK);
+        combat.combat(player, slime, Actions.HEAVY_ATTACK);
+        combat.combat(player, slime, Actions.HEALING);
     }
 
     
 }
 
+// 修改entity的权限在这个里面
 class Combat {
-    public void combat(Entity actor, Entity target) {
-        System.out.println(target.getName() + " HP = " + target.getHP());
-        ActionResult result = actor.execute(target, Action.ATTACK);
-        target.takeDamage(result.getDamage());
-        System.out.println(target.getName() + " HP = " + target.getHP());
+
+    public void combat(Entity actor, Entity target, EntityAction action) {
+        System.out.println("========================");
+        System.out.println(target.getName() + " current HP: " + target.getHP());
+        EffectInfo effect = actor.execute(target, action);
+        System.out.println(actor.getName() + " " + effect.getType() + " " + target.getName() + " " + effect.getName());
+        // 扣血或回血
+        target.takeDamage(effect.getDamage());
+        System.out.println(target.getName() + " take " + target.getHP() + " damage.");
+        System.out.println(target.getName() + " remaining HP: " + target.getHP());
+        System.out.println("========================");
     }
+
 }

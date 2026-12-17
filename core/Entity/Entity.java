@@ -1,8 +1,6 @@
 package entity;
 
-import combat.ActionResult;
-
-public class Entity {
+public class Entity implements EntityInfo {
     private final EntityStats stats;
     private String name;
     private String type;
@@ -13,31 +11,36 @@ public class Entity {
         this.stats = new EntityStats(preset);
     }
 
-    public ActionResult execute(Entity target, Action action) {
-        return action.excute(this, target);
+    public EffectInfo execute(Entity target, EntityAction action) {
+        return action.execute(this, target);
     }
     public void takeDamage(int damage) {
         stats.takeDamage(damage);
     }
 
     // 角色名
+    @Override
     public String getName() {
         return name;
     }
-
+    
     // 角色类型
+    @Override
     public String getType() {
         return type;
     }
-
+    
+    @Override
     public int getHP() {
         return stats.getHP();
     }
 
+    @Override
     public int getATK() {
         return stats.getATK();
     }
 
+    @Override
     public int getDEF() {
         return stats.getDEF();
     }
