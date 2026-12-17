@@ -1,36 +1,54 @@
 package combat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import action.Action;
+import action.ActionEffect.EffectType;
 import action.Effect;
+import console.ActionOption;
+import console.CombatOption;
 import action.ActionEffectInfo;
-import action.ActionPhase;
 import action.Actions;
 import entity.Entity;
+import entity.EntityInfo;
 
 public class CombatSystem {
     private int turn = 1;
 
+    // 内部record 实际效果
+    public record EffectResult(
+        int amount,
+        EffectType type,
+        Entity recipient
+    ) {}
+
+    // 内部record 储存结果
+    public record CombatResult(
+        EntityInfo actor,
+        EntityInfo target,
+        List<EffectResult> effectResults) {}
+
     // 控制台操作接口
-    public void actByInput(Entity actor, Entity target, CombatPhase combatPhase, ActionPhase actionPhase, int count) {
-        Action action = switch (actionPhase) {
-            case COMMON_ATTACK -> Actions.COMMON_ATTACK;
-            case HEAVY_ATTACK -> Actions.HEAVY_ATTACK;
-            case HEALING -> Actions.HEALING;
-            case GOD_BLESSING -> Actions.GOD_BLESSING;
-        };
+    public CombatResult actByInput(Entity actor, Entity target, CombatOption combatPhase, Action action) {
         switch (combatPhase) {
-            case BATTLE -> battle(actor, target, action, count);
-            case ITEM -> System.out.println("developing");
+            case BATTLE -> {
+                return battle(actor, target, action);
+            }
+            case ITEM -> {
+                System.out.println("developing");
+            }
         }
+        return null;
     }
 
-    public void battle(Entity actor, Entity target, Action action, int count) {
+    public CombatResult battle(Entity actor, Entity target, Action action) {
+        // 准备收集行动结果
+        List<EffectResult> effectResults = new ArrayList<>();
         /**
-         * [控制台]
+         * [控制台] 最后留下一点打出来好看。。。
          */
         System.out.println("========================");
-        System.out.println("[turn" + count + "]");
-        System.out.println("> " + actor.getName() + " active.");
         System.out.println(actor.getName() + " current HP: " + actor.getHP());
         System.out.println(target.getName() + " current HP: " + target.getHP());
         /**
@@ -51,37 +69,17 @@ public class CombatSystem {
             switch (effect.type()) {
                 case DAMAGE -> {
                     recipient.takeDamage(effect.amount());
-                    /**
-                     * [控制台]
-                     */
-                    System.out.println("  > " + recipient.getName() + " take " + effect.amount() + " damage.");
-                    System.out.println("   > " + recipient.getName() + " remaining HP: " + recipient.getHP());
-                    /**
-                     * [控制台]
-                     */
+                    effectResults.add(new EffectResult(effect.amount(), effect.type(), recipient));
                 }
                 case HEALING -> {
                     recipient.heal(effect.amount());
-                    /**
-                     * [控制台]
-                     */
-                    System.out.println("  > " + recipient.getName() + " get " + effect.amount() + " healing.");
-                    System.out.println("   > " + recipient.getName() + " remaining HP: " + recipient.getHP());
-                    /**
-                     * [控制台]
-                     */
+                    effectResults.add(new EffectResult(effect.amount(), effect.type(), recipient));
                 }
             }
+            
         }
-        /**
-         * [控制台]
-         */
         turn++;
-        System.out.println("========================");
-        System.out.println("");
-        /**
-         * [控制台]
-         */
+        return new CombatResult(actor, target, effectResults);
     }
 
 }

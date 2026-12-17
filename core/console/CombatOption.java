@@ -1,18 +1,18 @@
-package combat;
+package console;
 
-public enum CombatPhase{
+public enum CombatOption{
     BATTLE("1"),
     ITEM("2");
 
     private final String text;
-    CombatPhase(String text) {
+    CombatOption(String text) {
         this.text = text;
     }
     public String getText() {
         return text;
     }
-    public static CombatPhase getByText(String text) {
-        for (CombatPhase phase : CombatPhase.values()) {
+    public static CombatOption getByText(String text) {
+        for (CombatOption phase : CombatOption.values()) {
             if (phase.text.equals(text)) {
                 return phase;
             }

@@ -18,7 +18,5 @@ public class CombatTest {
         // combat.battle(slime, player, Actions.COMMON_ATTACK);
         // combat.battle(player, slime, Actions.GOD_BLESSING);
         ConsoleInput input = new ConsoleInput("I");
-        input.printTypeList();
-        input.printActionList();
     }
 }

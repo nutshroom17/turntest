@@ -1,47 +1,47 @@
 package console;
 
 import java.io.BufferedReader;
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.HashMap;
 import java.util.Map;
 
-import action.ActionPhase;
-import combat.CombatPhase;
+import action.Action;
 
 public class ConsoleInput {
     BufferedReader reader;
     private String name;
-    private Map<String, String> types;
+    private Map<String, String> options;
     private Map<String, String> actions;
     public ConsoleInput(String name) {
         reader = new BufferedReader(new InputStreamReader(System.in));
         this.name = name;
-        this.types = getTypeList();
+        this.options = getCombatOptions();
         this.actions = getActionList();
     }
 
     public Map<String, String> getActionList() {
         Map<String, String> list = new HashMap<>();
         // enum.values() 可以取所有值
-        for (ActionPhase phase : ActionPhase.values()) {
+        for (ActionOption phase : ActionOption.values()) {
             list.put(phase.getText(), phase.name());
         }
         return list;
     }
 
-    public Map<String, String> getTypeList() {
+    public Map<String, String> getCombatOptions() {
         Map<String, String> list = new HashMap<>();
-        for (CombatPhase phase : CombatPhase.values()) {
+        for (CombatOption phase : CombatOption.values()) {
             list.put(phase.getText(), phase.name());
         }
         return list;
     }
 
-    public void printTypeList() {
+    public void printCombatOption() {
         System.out.println("===============");
-        System.out.println("[?] chose action type for " + name);
-        this.types.forEach((key, value) -> {
+        System.out.println("[?] chose combat option for " + name);
+        this.options.forEach((key, value) -> {
             System.out.println(" > " + key + ") " + value);
         });
         System.out.println("===============");
@@ -60,28 +60,41 @@ public class ConsoleInput {
             return this.reader;
     }
 
-    public CombatPhase chooseType(String input) throws InterruptedException {
-        if(CombatPhase.getByText(input) == null) {
+    public CombatOption selectCombatOption() throws IOException {
+        while(true) {
+            printCombatOption();
+            String text = reader.readLine();
+            CombatOption option = CombatOption.getByText(text);
+            if(option != null) {
+                return option;
+            }
             System.out.println("===============");
             System.out.println("Invalid combat action.");
             System.out.println("===============");
-            Thread.sleep(2000);
-            return null;
-        } else {
-            return CombatPhase.getByText(input);
         }
     }
-    public ActionPhase chooseAction(String input) throws InterruptedException {
-        
-        if(ActionPhase.getByText(input) == null) {
+    
+    public Action selectAction() throws IOException {
+        while(true) {
+            // 获取 action 列表
+            printActionList();
+
+            String text = reader.readLine();
+            // 处理无限循环
+            if(text == null) {
+                throw new EOFException("Input closed");
+            }
+            // 获取选项
+            ActionOption option = ActionOption.getByText(text);
+            if(option != null) {
+                // 返回对应action
+                return option.getAction();
+            }
             System.out.println("===============");
             System.out.println("Invalid action.");
             System.out.println("===============");
-            Thread.sleep(2000);
-            return null;
-        } else {
-            return ActionPhase.getByText(input);
         }
+
     }
 
 }
