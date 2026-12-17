@@ -1,5 +1,8 @@
 package entity;
 
+import combat.EffectInfo;
+import combat.EntityAction;
+
 public class Entity implements EntityInfo {
     private final EntityStats stats;
     private String name;
@@ -17,13 +20,14 @@ public class Entity implements EntityInfo {
     public void takeDamage(int damage) {
         stats.takeDamage(damage);
     }
-
+    public void heal(int healing) {
+        stats.heal(healing);
+    }
     // 角色名
     @Override
     public String getName() {
         return name;
     }
-    
     // 角色类型
     @Override
     public String getType() {
