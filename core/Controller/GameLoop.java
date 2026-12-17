@@ -1,102 +1,90 @@
-// package controller;
+package controller;
 
-// import java.io.BufferedReader;
-// import java.io.IOException;
-// import java.io.InputStreamReader;
-// import java.util.ArrayList;
-// import java.util.Comparator;
-// import java.util.List;
+import java.io.BufferedReader;
+import java.io.IOException;
 
-// import entity.Entity;
-// import combat.AttackResolt;
+import action.ActionPhase;
+import action.Actions;
+import entity.Entity;
+import entity.EntityPreset;
+import combat.CombatPhase;
+import combat.CombatSystem;
+import console.ConsoleInput;
  
 
-// public class GameLoop{
-//     private int turn;
-//     private EntityManager entityManager;
+public class GameLoop{
+    private int count = 1;
+    CombatSystem combat;
+    ConsoleInput input;
+    Entity player;
+    Entity slime;
+    public GameLoop() {
+        this.combat = new CombatSystem();
+        player = new Entity("You", EntityPreset.WARRIOR);
+        slime = new Entity("Slime", EntityPreset.MONSTER);
+        input = new ConsoleInput(player.getName());
+    }
 
-//     public GameLoop() {
-//         this.turn = 1;
+    public int update() {
+        boolean isEnd = false;
+        while(!isEnd) {
+            isEnd = step(player, slime);
+            if(player.isDead()) {
+                return 0;
+            } else if(slime.isDead()) {
+                return 1;
+            }
+        }
+        return 1;
         
-//     }
+        // combat.battle(player, slime, Actions.COMMON_ATTACK);
+        // combat.battle(player, slime, Actions.HEAVY_ATTACK);
+        // combat.battle(slime, player, Actions.HEAVY_ATTACK);
+        // combat.battle(player, slime, Actions.HEALING);
+        // combat.battle(slime, player, Actions.COMMON_ATTACK);
+        // combat.battle(player, slime, Actions.GOD_BLESSING);
+    }
 
-//     public int update() {
-//         entityManager = new EntityManager();
-//         List<Entity> entities = entityManager.getEntities();
-//         boolean battling = true;
+    // 控制台测试，暂未划分
+    public boolean step(Entity actor, Entity target) {
+        try{
+            System.out.println("===============");
+            System.out.println("[turn" + count + "]");
+            System.out.println("===============");
+            BufferedReader reader = input.input();
 
-//         BufferedReader line = new BufferedReader(new InputStreamReader(System.in));
-//         while(battling) {
-//             try {
-//             battling = false;
-//             // 待行动名单
-//             List<Entity> activeList = new ArrayList<>();
-//             for(Entity entity : entities) {
-//                 // entity instanceof Enemy enemy
-//                 if(!entity.getStats().isDead()) {
-//                     // 敌人名单
-                    
-//                     activeList.add(entity);
-//                     // 己方名单
-//                 }
-                
-//             }
+            input.printTypeList();
+            String input1 = reader.readLine();
+            CombatPhase combatPhase = input.chooseType(input1);
+            if(combatPhase == null) {
+                return false;
+            }
 
-//             // 决定行动顺序
-//             if(activeList.size() > 0) {
-//                 activeList.sort(Comparator.comparingInt((Entity e) -> e.getStats().getSpeed()).reversed());
-//             }
+            input.printActionList();
+            // String input2 = input.input().readLine();
+            String input2 = reader.readLine();
+            ActionPhase actionPhase = input.chooseAction(input2);
+            if(actionPhase == null) {
+                return false;
+            }
 
-//             // 行为
-//             for(Entity actor : activeList) {
-//                 for(Entity target : activeList) {
-//                     if(actor != target && !actor.getType().equals(target.getType()) &&
-//                         !actor.getStats().isDead() && !target.getStats().isDead()) {
-//                         // 攻击行为(备注：可能会制作通用resolt，统一结算)
-//                         AttackResolt attackResolt = actor.attack(target);
-//                         target.getDamage(attackResolt);
-
-//                         System.out.println("");
-//                         System.out.println("==================");
-//                         System.out.println("[Turn" + this.turn + "]");
-//                         System.out.println(actor.getName() + " has attacked " + target.getName() + ".");
-
-//                         // 伤害判定
-//                         int afterHP = Math.max(target.getStats().getHP() - attackResolt.getDamage(), 0);
-//                         target.getStats().setHP(afterHP);
-//                         System.out.println(target.getName() + " get " + attackResolt.getDamage() + " damage.");
-//                         System.out.println("Remaining HP: " + target.getStats().getHP());
-//                         System.out.println("==================");
-//                         System.out.println("");
-//                         line.readLine();
-//                         // 死亡判定
-//                         if(target.getStats().getHP() <= 0) {
-//                             entities.removeIf(e -> e.equals(target));
-//                             // activeList = entities;
-
-//                             System.out.println("==================");
-//                             System.out.println(target.getName() + " dead.");
-//                             System.out.println("==================");
-//                             if(target.getType().equals("teammate")) {
-//                                 return 0;
-//                             }
-//                         }
-//                     }
-//                     break;
-                    
-//                 }
-//             }
-//             // 歼灭判定
-//             for(Entity entity : entities) {
-//                 if(entity.getType().equals("enemy")) {
-//                     battling = true;
-//                 }
-//             }
-//             this.turn++;
-//             } catch (IOException e) {
-//                 e.printStackTrace();
-//             }
-//         }
-//         return 1;
-//     }
-// }
+            // 战斗
+            combat.actByInput(actor, target, combatPhase, actionPhase, count);
+            Thread.sleep(2000);
+            // 暂时为反击设定
+            if(target.isDead()) {
+                return true;
+            }
+            combat.battle(target, actor, Actions.COMMON_ATTACK, count);
+            Thread.sleep(2000);
+            count++;
+            return false;
+        } catch (IOException | InterruptedException e) {
+            System.out.println(e);
+            System.out.println("===============");
+            System.out.println("Invalid input.");
+            System.out.println("===============");
+            return false;
+        }
+    }
+}

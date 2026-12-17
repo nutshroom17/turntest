@@ -1,19 +1,19 @@
-package combat;
+package action;
 
 
 import java.util.HashMap;
 import java.util.Map;
 
-import combat.ActionEffect.EffectType;
-import combat.ActionEffect.Recipient;
+import action.ActionEffect.EffectType;
+import action.ActionEffect.Recipient;
 
 public class Actions {
 
-    private static final Map<String, EntityAction> ACTION_TEMPLATE = new HashMap<>();
+    private static final Map<String, Action> ACTION_TEMPLATE = new HashMap<>();
 
     public Actions() {}
 
-    public static final EntityAction COMMON_ATTACK = register (
+    public static final Action COMMON_ATTACK = register (
         "common_attack",
         (a, t) -> 
         new ActionEffect(
@@ -27,7 +27,7 @@ public class Actions {
         )
     );
 
-    public static final EntityAction HEAVY_ATTACK = register(
+    public static final Action HEAVY_ATTACK = register(
         "heavy_attack",
         (a, t) ->
         new ActionEffect(
@@ -40,7 +40,7 @@ public class Actions {
         )
     );
 
-    public static final EntityAction HEALING = register(
+    public static final Action HEALING = register(
         "healing",
         (a, t) ->
         new ActionEffect(
@@ -53,7 +53,7 @@ public class Actions {
         )
     );
 
-    public static final EntityAction GOD_BLESSING = register(
+    public static final Action GOD_BLESSING = register(
         "god_blessing",
         (a, t) ->
         new ActionEffect(
@@ -71,7 +71,7 @@ public class Actions {
 
     );
 
-    private static EntityAction register(String id, EntityAction action) {
+    private static Action register(String id, Action action) {
         if(ACTION_TEMPLATE.containsKey(id)) {
             throw new IllegalArgumentException("Duplicate action: " + id);
         }

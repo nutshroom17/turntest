@@ -1,9 +1,9 @@
-package combat;
+package action;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ActionEffect implements EffectInfo {
+public class ActionEffect implements ActionEffectInfo {
     public enum Recipient {
         ACTOR,
         TARGET

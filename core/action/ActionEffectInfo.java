@@ -1,8 +1,8 @@
-package combat;
+package action;
 
 import java.util.List;
 
-public interface EffectInfo {
+public interface ActionEffectInfo {
 
     public String getId();
 

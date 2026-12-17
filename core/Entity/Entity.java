@@ -1,7 +1,7 @@
 package entity;
 
-import combat.EffectInfo;
-import combat.EntityAction;
+import action.Action;
+import action.ActionEffectInfo;
 
 public class Entity implements EntityInfo {
     private final EntityStats stats;
@@ -14,7 +14,7 @@ public class Entity implements EntityInfo {
         this.stats = new EntityStats(preset);
     }
 
-    public EffectInfo execute(Entity target, EntityAction action) {
+    public ActionEffectInfo execute(Entity target, Action action) {
         return action.execute(this, target);
     }
     public void takeDamage(int damage) {
@@ -48,5 +48,8 @@ public class Entity implements EntityInfo {
     public int getDEF() {
         return stats.getDEF();
     }
-
+    @Override
+    public boolean isDead() {
+        return stats.getHP() == 0;
+    }
 }
