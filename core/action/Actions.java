@@ -22,7 +22,7 @@ public class Actions {
         (a, t) -> 
         new ActionEffect()
         .addEffect(
-            Math.max(a.getATK() - t.getDEF(), 1),
+            Math.max(a.ATK() - t.DEF(), 1),
             EffectType.DAMAGE,
             Recipient.TARGET
         )
@@ -33,7 +33,7 @@ public class Actions {
         "heavy attack",
         (a, t) ->
         new ActionEffect()
-        .addEffect(Math.max(a.getATK() * 2 - t.getDEF(), 1),
+        .addEffect(Math.max(a.ATK() * 2 - t.DEF(), 1),
             EffectType.DAMAGE,
             Recipient.TARGET
         )
@@ -44,7 +44,7 @@ public class Actions {
         "healing",
         (a, t) ->
         new ActionEffect()
-        .addEffect(a.getATK() * 1,
+        .addEffect(a.ATK() * 1,
             EffectType.HEALING,
             Recipient.ACTOR
         )
@@ -55,11 +55,11 @@ public class Actions {
         "god blessing",
         (a, t) ->
         new ActionEffect()
-        .addEffect(a.getATK() / 2,
+        .addEffect(a.ATK() / 2,
             EffectType.HEALING,
             Recipient.ACTOR
         )
-        .addEffect(Math.max(a.getATK() / 2 - t.getDEF(), 1),
+        .addEffect(Math.max(a.ATK() / 2 - t.DEF(), 1),
             EffectType.DAMAGE,
             Recipient.TARGET
         )

@@ -3,6 +3,7 @@ package action;
 import java.util.Objects;
 
 import entity.EntityInfo;
+import entity.EntitySnapshot;
 
 public record Action(
     String id,
@@ -23,7 +24,7 @@ public record Action(
     }
 
     // 委托executor
-    public ActionEffectInfo execute(EntityInfo actor, EntityInfo target) {
+    public ActionEffectInfo execute(EntitySnapshot actor, EntitySnapshot target) {
         return executor.execute(actor, target);
     }
 }

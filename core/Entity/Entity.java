@@ -14,9 +14,6 @@ public class Entity implements EntityInfo {
         this.stats = new EntityStats(preset);
     }
 
-    public ActionEffectInfo execute(Entity target, Action action) {
-        return action.execute(this, target);
-    }
     public int takeDamage(int damage) {
         return stats.takeDamage(damage);
     }
@@ -53,7 +50,6 @@ public class Entity implements EntityInfo {
         return stats.getHP() == 0;
     }
 
-    @Override
     public EntitySnapshot takeSnapshot() {
         EntitySnapshot snapshot = new EntitySnapshot(
             this.name,

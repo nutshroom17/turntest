@@ -46,7 +46,7 @@ public class CombatSystem {
     }
 
     // 获取战斗前快照
-    public List<EntitySnapshot> beforeBattle(EntityInfo actor, EntityInfo target) {
+    public List<EntitySnapshot> beforeBattle(Entity actor, Entity target) {
         List<EntitySnapshot> list = new ArrayList<>();
         list.add(actor.takeSnapshot());
         list.add(target.takeSnapshot());
@@ -57,20 +57,17 @@ public class CombatSystem {
     public CombatResult battle(Entity actor, Entity target, Action action) {
         // 准备收集行动结果
         List<EffectResult> effectResults = new ArrayList<>();
+        // 战斗前获取快照
         List<EntitySnapshot> beforeBattle = beforeBattle(actor, target);
-        /**
-         * [控制台] 最后留下一点打出来好看。。。
-         * 12/20: 也许这里取一张快照比较好。不过不用控制台的话应该也没必要。。。暂时为了debug方便而保留
-         */
-        // System.out.println("========================");
-        // System.out.println(actor.getName() + " current HP: " + actor.getHP());
-        // System.out.println(target.getName() + " current HP: " + target.getHP());
-        /**
-         * [控制台]
-         */
+        EntitySnapshot actorBefore = actor.takeSnapshot();
+        EntitySnapshot targetBefore = target.takeSnapshot();
 
         // actor 行动
-        ActionEffectInfo effectInfo = actor.execute(target, action);
+        /**
+         * entity在这里真正被修改
+         */
+        ActionEffectInfo effectInfo = action.execute(actorBefore, targetBefore);
+        
         for(Effect effect : effectInfo.getEffects()) {
             // 外部调用enum的 switch(status) case
             // 判断效果目标
@@ -96,8 +93,8 @@ public class CombatSystem {
             action.name(),
             actor.takeSnapshot(),
             target.takeSnapshot(),
-            effectResults,
-            beforeBattle
+            List.copyOf(effectResults),
+            List.copyOf(beforeBattle)
         );
     }
 

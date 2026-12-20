@@ -1,8 +1,9 @@
 package action;
 
 import entity.EntityInfo;
+import entity.EntitySnapshot;
 
 @FunctionalInterface
 public interface ActionExecutor {
-    ActionEffectInfo execute(EntityInfo actor, EntityInfo target);
+    ActionEffectInfo execute(EntitySnapshot actor, EntitySnapshot target);
 }
