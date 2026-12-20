@@ -24,38 +24,35 @@ public class CombatSystem {
         this.entities = entities;
         // 排除死亡个体
         this.entities = this.getActiveList();
-        // 开局判断是否胜利
-        this.isWin(this.entities);
-        this.isDefeat(this.entities);
+        // // 开局判断是否胜利
+        // this.isWin(this.entities);
+        // this.isDefeat(this.entities);
     }
 
-    public boolean isDefeat() {
-        return defeat;
-    }
     public boolean isWin() {
         return win;
     }
-
-    // 战败判定
-    private boolean isDefeat(List<Entity> activeList) {
-        for(Entity e : activeList) {
-            if(e.getType().equals("player") && e.getHP() != 0) {
-                return false;
-            }
-        }
-        this.defeat = true;
-        return true;
+    public boolean isDefeat() {
+        return defeat;
     }
 
-    // 胜利判定
-    private boolean isWin(List<Entity> activeList) {
-        for(Entity e : activeList) {
-            if(e.getType().equals("enemy") && e.getHP() != 0 || !isDefeat(activeList)) {
-                return false;
+    // 每次判断游戏是否结束
+    private void updateOutcome() {
+        boolean playerAlive = false;
+        boolean enemyAlive = false;
+        for (Entity entity : entities) {
+            if (entity.isDead()) {
+                continue;
+            }
+            if ("player".equals(entity.getType())) {
+                playerAlive = true;
+            }
+            if ("enemy".equals(entity.getType())) {
+                enemyAlive = true;
             }
         }
-        this.win = true;
-        return true;
+        defeat = !playerAlive;
+        win = playerAlive && !enemyAlive;
     }
 
     // 取出未死亡实体
@@ -94,10 +91,11 @@ public class CombatSystem {
      * 2>每次只取得一个结果
      */
     public CombatResult act() throws IOException {
+        updateOutcome();
         // 每次战斗获得还活着的实体
         List<Entity> activeList = getActiveList();
         // 胜利或战败时无法combat
-        if (isWin() || isDefeat()) {
+        if (win || defeat) {
             throw new IllegalStateException("Combat finished.");
         }
         CombatResult result;
@@ -120,8 +118,8 @@ public class CombatSystem {
             }
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
         }
-
-        if (!isWin(activeList) && !isDefeat(activeList)) {
+        updateOutcome();
+        if (!win && !defeat) {
             advanceTurn();
         }
         return result;

@@ -21,7 +21,7 @@ public class Actions {
         "common attack",
         new ActionEffect()
         .addEffect(
-            (a, r) ->Math.max(a.ATK() - r.SHD(), 1),
+            (a, r) -> a.ATK() + 2,
             1,
             1,
             EffectType.DAMAGE,
@@ -34,7 +34,7 @@ public class Actions {
         "heavy attack",
         new ActionEffect()
         .addEffect(
-            (a, r) -> Math.max(a.ATK() * 2 - r.SHD(), 1),
+            (a, r) -> a.ATK() + 4,
             1,
             1,
             EffectType.DAMAGE,
@@ -47,7 +47,7 @@ public class Actions {
         "healing",
         new ActionEffect()
         .addEffect(
-            (a, r) -> a.ATK() * 1,
+            (a, r) -> a.ATK() + 3,
             1,
             1,
             EffectType.HEALING,
@@ -60,14 +60,14 @@ public class Actions {
         "god blessing",
         new ActionEffect()
         .addEffect(
-            (a, r) -> a.ATK() / 2,
+            (a, r) -> a.ATK() + 2,
             99,
             1,
             EffectType.HEALING,
             Recipient.ACTOR
         )
         .addEffect(
-            (a, r) -> Math.max(a.ATK() / 2 - r.SHD(), 1),
+            (a, r) -> a.ATK() + 1,
             1,
             3,
             EffectType.DAMAGE,
@@ -80,7 +80,7 @@ public class Actions {
         "gain shield",
         new ActionEffect()
         .addEffect(
-            (a, r) -> 5,
+            (a, r) -> 2,
             1,
             1,
             EffectType.SHIELD_UP,
@@ -93,16 +93,16 @@ public class Actions {
         "god's punishment",
         new ActionEffect()
         .addEffect(
-            (a, r) -> Math.max(a.ATK() * 99 - r.SHD(), 1),
+            (a, r) -> 99,
             99,
-            9,
+            3,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
         .addEffect(
-            (a, r) -> Math.max(a.ATK() * 99 - r.SHD(), 1),
+            (a, r) -> 99,
             99,
-            9,
+            1,
             EffectType.DAMAGE,
             Recipient.ACTOR
         )
