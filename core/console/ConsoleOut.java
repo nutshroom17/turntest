@@ -12,7 +12,7 @@ public class ConsoleOut {
         try{
             System.out.println("========================");
             for(EntitySnapshot e : result.beforeAction()) {
-                System.out.println(e.name() + " current HP: " + e.HP() + ". current SHD: " + e.SHD());
+                System.out.println(e.name() + " current HP: " + e.HP() + " SHD: " + e.SHD());
             }
             System.out.println("> ");
             System.out.println("> " + result.actor().name() + " active.");
@@ -22,7 +22,7 @@ public class ConsoleOut {
                 switch (effectResult.type()) {
                     case DAMAGE -> {
                         System.out.println("  > " + effectResult.recipient().name() + " take " + effectResult.amounts() + " damage.");
-                        System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + ". SHD: " + effectResult.recipient().SHD());
+                        System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + " SHD: " + effectResult.recipient().SHD());
                         if(effectResult.recipient().HP() == 0 && effectResult.isKilled()) {
                             System.out.println("*****************");
                             System.out.println(effectResult.recipient().name() + " dead.");
@@ -31,11 +31,11 @@ public class ConsoleOut {
                     }
                     case HEALING -> {
                         System.out.println("  > " + effectResult.recipient().name() + " get " + effectResult.amounts() + " healing.");
-                        System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + ". SHD: " + effectResult.recipient().SHD());
+                        System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + " SHD: " + effectResult.recipient().SHD());
                     }
                     case SHIELD_UP -> {
                         System.out.println("  > " + effectResult.recipient().name() + " get " + effectResult.amounts() + " shield.");
-                        System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + ". SHD: " + effectResult.recipient().SHD());
+                        System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + " SHD: " + effectResult.recipient().SHD());
                     }
                 }
             }

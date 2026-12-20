@@ -68,8 +68,8 @@ public class Actions {
         )
         .addEffect(
             (a, r) -> a.ATK() + 1,
+            2,
             1,
-            3,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
@@ -80,11 +80,44 @@ public class Actions {
         "gain shield",
         new ActionEffect()
         .addEffect(
+            (a, r) -> 3,
+            1,
+            1,
+            EffectType.SHIELD_UP,
+            Recipient.ACTOR
+        )
+    );
+
+    public static final Action SHEILD_ATTACK = register(
+        "shield_attack",
+        "shield attack",
+        new ActionEffect()
+        .addEffect(
+            (a, r) -> a.ATK() + 1,
+            1,
+            1,
+            EffectType.DAMAGE,
+            Recipient.TARGET
+        )
+        .addEffect(
             (a, r) -> 2,
             1,
             1,
             EffectType.SHIELD_UP,
             Recipient.ACTOR
+        )
+    );
+
+    public static final Action SHEILD_IMPACT = register(
+        "gain_impact",
+        "gain impact",
+        new ActionEffect()
+        .addEffect(
+            (a, r) -> a.SHD(),
+            1,
+            1,
+            EffectType.DAMAGE,
+            Recipient.TARGET
         )
     );
 

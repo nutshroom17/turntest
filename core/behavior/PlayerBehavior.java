@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 import console.ConsoleInput;
+import deck.Deck;
 import console.CombatOption;
 import action.Action;
 
@@ -12,10 +13,12 @@ import entity.Entity;
 import java.io.IOException;
 
 public class PlayerBehavior implements Behavior {
-    private ConsoleInput input;
+    private final ConsoleInput input;
+    private final Deck deck;
     private String name;
     public PlayerBehavior(ConsoleInput input) {
         this.input = input;
+        this.deck = new Deck();
     }
     @Override
     public PlayerBehavior setName(String name) {
@@ -31,7 +34,9 @@ public class PlayerBehavior implements Behavior {
     @Override
     public Action selectAction() throws IOException {
         this.input.setName(this.name);
-        return input.selectAction();
+        List<Action> hands = deck.draw(3);
+        
+        return this.input.selectCard(hands);
     };
     @Override
     public List<Entity> selectTargetFrom(List<Entity> entities, Action action, String type) {

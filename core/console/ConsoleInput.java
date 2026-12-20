@@ -5,6 +5,7 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import action.Action;
@@ -111,7 +112,29 @@ public class ConsoleInput {
             System.out.println("Invalid action.");
             System.out.println("===============");
         }
+    }
 
+    public Action selectCard(List<Action> hands) throws IOException {
+        while(true) {
+            // 获取手牌列表
+            System.out.println("===============");
+            System.out.println("[?] choose action for " + name);
+            for(int i = 0; i < hands.size(); i++) {
+                System.out.println(" > " + (i + 1) + ") " + hands.get(i).name());
+            }
+            System.out.println("===============");
+
+            String text = readInput();
+            int selected = Integer.parseInt(text);
+            // 获取选项
+            if(selected != 0 && selected <= hands.size()) {
+                // 返回对应action
+                return hands.get(selected - 1);
+            }
+            System.out.println("===============");
+            System.out.println("Invalid action.");
+            System.out.println("===============");
+        }
     }
 
 }

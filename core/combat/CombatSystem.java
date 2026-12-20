@@ -24,9 +24,8 @@ public class CombatSystem {
         this.entities = entities;
         // 排除死亡个体
         this.entities = this.getActiveList();
-        // // 开局判断是否胜利
-        // this.isWin(this.entities);
-        // this.isDefeat(this.entities);
+        // 开局判断是否胜利
+        updateOutcome();
     }
 
     public boolean isWin() {
