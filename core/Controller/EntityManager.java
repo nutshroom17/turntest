@@ -5,6 +5,7 @@ import java.util.List;
 
 import entity.Entity;
 import entity.EntityPreset;
+import behavior.PlayerBehavior;
 
 public class EntityManager {
     private final List<Entity> entities;
@@ -13,11 +14,13 @@ public class EntityManager {
 
         this.entities.add(new Entity(
             "You",
-            EntityPreset.WITCH
+            EntityPreset.WITCH,
+            new PlayerBehavior()
         ));
         this.entities.add(new Entity(
             "Slime",
-            EntityPreset.MONSTER
+            EntityPreset.MONSTER,
+            new PlayerBehavior()
         ));
     }
 
@@ -31,13 +34,8 @@ public class EntityManager {
         throw new IllegalArgumentException("No entity.");
     }
 
-    public Entity getTarget() {
-        for(Entity entity : entities) {
-            if(entity != null && !getActor().getType().equals(entity.getType())) {
-                return entity;
-            }
-        }
-        throw new IllegalArgumentException("No target.");
+    public List<Entity> getEntities() {
+        return this.entities;
     }
 
     public boolean isPlayerDead(Entity e) {

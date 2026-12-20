@@ -2,16 +2,20 @@ package entity;
 
 import action.Action;
 import action.ActionEffectInfo;
+import behavior.Behavior;
 
 public class Entity implements EntityInfo {
     private final EntityStats stats;
     private String name;
     private String type;
-    public Entity(String name, EntityPreset preset) {
+    private Behavior behavior;
+    public Entity(String name, EntityPreset preset, Behavior behavior) {
         this.name = name;
         this.type = preset.getType();
         // 以后可以传入成长属性，装备等
         this.stats = new EntityStats(preset);
+        this.behavior = behavior;
+        behavior.setName(this.name);
     }
 
     public int takeDamage(int damage) {
@@ -20,6 +24,10 @@ public class Entity implements EntityInfo {
     public int heal(int healing) {
         return stats.heal(healing);
     }
+    public Behavior getBehavior() {
+        return behavior;
+    }
+
     // 角色名
     @Override
     public String getName() {

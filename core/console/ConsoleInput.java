@@ -11,17 +11,19 @@ import action.Action;
 
 public class ConsoleInput {
     BufferedReader reader;
-    private String name;
+    private String name = "";
     private Map<String, String> options;
     private Map<String, String> actions;
-    public ConsoleInput(String name) {
+    public ConsoleInput() {
         reader = new BufferedReader(new InputStreamReader(System.in));
-        this.name = name;
         this.options = getCombatOptions();
         this.actions = getActionList();
     }
 
-    public Map<String, String> getActionList() {
+    public void setName(String name) {
+        this.name = name;
+    }
+    private Map<String, String> getActionList() {
         Map<String, String> list = new HashMap<>();
         // enum.values() 可以取所有值
         for (ActionOption phase : ActionOption.values()) {
@@ -30,7 +32,7 @@ public class ConsoleInput {
         return list;
     }
 
-    public Map<String, String> getCombatOptions() {
+    private Map<String, String> getCombatOptions() {
         Map<String, String> list = new HashMap<>();
         for (CombatOption phase : CombatOption.values()) {
             list.put(phase.getId(), phase.getName());
@@ -38,25 +40,25 @@ public class ConsoleInput {
         return list;
     }
 
-    public void printCombatOption() {
+    private void printCombatOption() {
         System.out.println("===============");
-        System.out.println("[?] chose combat option for " + name);
+        System.out.println("[?] choose combat option for " + name);
         this.options.forEach((key, value) -> {
             System.out.println(" > " + key + ") " + value);
         });
         System.out.println("===============");
     }
 
-    public void printActionList() {
+    private void printActionList() {
         System.out.println("===============");
-        System.out.println("[?] chose action for " + name);
+        System.out.println("[?] choose action for " + name);
         this.actions.forEach((key, value) -> {
             System.out.println(" > " + key + ") " + value);
         });
         System.out.println("===============");
     }
 
-    public BufferedReader input() {
+    private BufferedReader input() {
             return this.reader;
     }
 
@@ -78,6 +80,13 @@ public class ConsoleInput {
             CombatOption option = CombatOption.getByText(text);
             if(option != null) {
                 return option;
+            }
+            if(option == CombatOption.ITEM) {
+                System.out.println("===============");
+                System.out.println("Sorry. \"" + option.getName() + "\" developing.");
+                System.out.println("===============");
+                System.out.println();
+                continue;
             }
             System.out.println("===============");
             System.out.println("Invalid combat action.");
