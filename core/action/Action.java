@@ -26,16 +26,4 @@ public record Action(
         //如果传入的对象为null，抛出空指针异常，否则原样返回
         Objects.requireNonNull(actionEffect);
     }
-    private List<Effect> getEffects() {
-        return actionEffect.getEffects();
-    }
-    // 委托executor
-    public Map<Effect, Integer> execute(EntitySnapshot actor, EntitySnapshot target) {
-        Map<Effect, Integer> effects = new HashMap<>();
-        for(Effect effect : getEffects()) {
-            int amount = effect.calculator().calculate(actor, target);
-            effects.put(effect, amount);
-        }
-        return Map.copyOf(effects);
-    }
 }

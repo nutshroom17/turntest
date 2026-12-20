@@ -21,7 +21,8 @@ public class Actions {
         "common attack",
         new ActionEffect()
         .addEffect(
-            (a, t) ->Math.max(a.ATK() - t.DEF(), 1),
+            (a, r) ->Math.max(a.ATK() - r.DEF(), 1),
+            1,
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
@@ -33,7 +34,8 @@ public class Actions {
         "heavy attack",
         new ActionEffect()
         .addEffect(
-            (a, t) -> Math.max(a.ATK() * 2 - t.DEF(), 1),
+            (a, r) -> Math.max(a.ATK() * 2 - r.DEF(), 1),
+            1,
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
@@ -45,7 +47,8 @@ public class Actions {
         "healing",
         new ActionEffect()
         .addEffect(
-            (a, t) -> a.ATK() * 1,
+            (a, r) -> a.ATK() * 1,
+            1,
             1,
             EffectType.HEALING,
             Recipient.ACTOR
@@ -57,14 +60,16 @@ public class Actions {
         "god blessing",
         new ActionEffect()
         .addEffect(
-            (a, t) -> a.ATK() / 2,
+            (a, r) -> a.ATK() / 2,
             99,
+            1,
             EffectType.HEALING,
             Recipient.ACTOR
         )
         .addEffect(
-            (a, t) -> Math.max(a.ATK() / 2 - t.DEF(), 1),
+            (a, r) -> Math.max(a.ATK() / 2 - r.DEF(), 1),
             1,
+            3,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
@@ -74,8 +79,9 @@ public class Actions {
         "god's punishment",
         new ActionEffect()
         .addEffect(
-            (a, t) -> Math.max(a.ATK() * 99 - t.DEF(), 1),
+            (a, r) -> Math.max(a.ATK() * 99 - r.DEF(), 1),
             99,
+            9,
             EffectType.DAMAGE,
             Recipient.TARGET
         )

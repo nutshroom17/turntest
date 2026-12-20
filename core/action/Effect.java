@@ -6,6 +6,7 @@ import action.ActionEffect.Recipient;
 public record Effect(
     ActionCalculator calculator,
     int range,
+    int times,
     EffectType type,
     Recipient recipient
 ) {}

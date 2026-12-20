@@ -4,5 +4,5 @@ import entity.EntitySnapshot;
 
 @FunctionalInterface
 public interface ActionCalculator {
-    int calculate(EntitySnapshot actor, EntitySnapshot target);
+    int calculate(EntitySnapshot actor, EntitySnapshot recipient);
 }
