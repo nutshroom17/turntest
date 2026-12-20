@@ -24,7 +24,7 @@ public class EntityManager {
         this.entities.add(new Entity(
             "Slime",
             EntityPreset.MONSTER,
-            new PlayerBehavior(this.input)
+            new EnemyBehavior()
         ));
         this.entities.add(new Entity(
             "Goblin",

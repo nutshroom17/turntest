@@ -50,7 +50,7 @@ public class CombatSystem {
     // 胜利判定
     private boolean isWin(List<Entity> activeList) {
         for(Entity e : activeList) {
-            if(e.getType().equals("enemy") && e.getHP() != 0) {
+            if(e.getType().equals("enemy") && e.getHP() != 0 || !isDefeat(activeList)) {
                 return false;
             }
         }

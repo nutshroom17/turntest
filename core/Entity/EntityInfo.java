@@ -11,7 +11,7 @@ public interface EntityInfo {
 
     public int getATK();
 
-    public int getDEF();
+    public int getSHD();
 
     public boolean isDead();
 

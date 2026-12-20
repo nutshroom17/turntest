@@ -2,6 +2,7 @@ package entity;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import action.Action;
 import action.ActionEffectInfo;
@@ -21,11 +22,14 @@ public class Entity implements EntityInfo {
         this.behavior = behavior.setName(name);
     }
 
-    public int takeDamage(int damage) {
+    public Map<String, Integer> takeDamage(int damage) {
         return stats.takeDamage(damage);
     }
-    public int heal(int healing) {
+    public Map<String, Integer> heal(int healing) {
         return stats.heal(healing);
+    }
+    public Map<String, Integer> shieldUp(int healing) {
+        return stats.shieldUp(healing);
     }
     public Behavior getBehavior() {
         return behavior;
@@ -65,8 +69,8 @@ public class Entity implements EntityInfo {
     }
 
     @Override
-    public int getDEF() {
-        return stats.getDEF();
+    public int getSHD() {
+        return stats.getSHD();
     }
     @Override
     public boolean isDead() {
@@ -79,7 +83,7 @@ public class Entity implements EntityInfo {
             this.type,
             this.stats.getHP(),
             this.stats.getATK(),
-            this.stats.getDEF()
+            this.stats.getSHD()
         );
         return snapshot;
     }

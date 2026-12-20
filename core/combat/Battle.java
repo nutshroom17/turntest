@@ -1,6 +1,7 @@
 package combat;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -37,7 +38,7 @@ public class Battle {
         List<Effect> effects = action.actionEffect().getEffects();
 
         for(Effect effect : effects) {
-            
+
             List<Entity> recipients = switch (effect.recipient()) {
                 case ACTOR -> List.of(actor);
                 // 从索引 0 到索敌范围内的全部目标
@@ -49,20 +50,32 @@ public class Battle {
              */
             // 对范围内目标施加效果
             for (Entity recipient : recipients) {
-                // 战斗前计算数值
-                int amount = effect.calculator().calculate(actor.takeSnapshot(), recipient.takeSnapshot());
                 for(int i = 0; i < effect.times(); i++) {
+                    // 每次攻击独立计算数值
+                    // 玩家属性按照技能使用前算
+                    int amount = effect.calculator().calculate(actorBefore, recipient.takeSnapshot());
+                    boolean wasAlive = !recipient.isDead();
+
+                    Map<String, Integer> calculatedAmount;
                     switch (effect.type()) {
                         case DAMAGE -> {
-                            int calculatedAmount = recipient.takeDamage(amount);
-                            effectResults.add(new EffectResult(calculatedAmount, effect.type(), recipient.takeSnapshot()));
+                            calculatedAmount = recipient.takeDamage(amount);
                         }
                         case HEALING -> {
-                            int calculatedAmount = recipient.heal(amount);
-                            effectResults.add(new EffectResult(calculatedAmount, effect.type(), recipient.takeSnapshot()));
+                            calculatedAmount = recipient.heal(amount);
+                        }
+                        case SHIELD_UP -> {
+                            calculatedAmount = recipient.shieldUp(amount);
+                        }
+                        default -> {
+                            calculatedAmount = new HashMap<>();
                         }
                     }
+                    // 记录每次效果的快照
+                    boolean killed = wasAlive && recipient.isDead();
+                    effectResults.add(new EffectResult(calculatedAmount, effect.type(), recipient.takeSnapshot(), killed));
                 }
+
             }
 
         }

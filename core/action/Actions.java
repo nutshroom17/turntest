@@ -21,7 +21,7 @@ public class Actions {
         "common attack",
         new ActionEffect()
         .addEffect(
-            (a, r) ->Math.max(a.ATK() - r.DEF(), 1),
+            (a, r) ->Math.max(a.ATK() - r.SHD(), 1),
             1,
             1,
             EffectType.DAMAGE,
@@ -34,7 +34,7 @@ public class Actions {
         "heavy attack",
         new ActionEffect()
         .addEffect(
-            (a, r) -> Math.max(a.ATK() * 2 - r.DEF(), 1),
+            (a, r) -> Math.max(a.ATK() * 2 - r.SHD(), 1),
             1,
             1,
             EffectType.DAMAGE,
@@ -67,23 +67,44 @@ public class Actions {
             Recipient.ACTOR
         )
         .addEffect(
-            (a, r) -> Math.max(a.ATK() / 2 - r.DEF(), 1),
+            (a, r) -> Math.max(a.ATK() / 2 - r.SHD(), 1),
             1,
             3,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
     );
+
+    public static final Action GAIN_SHIELD = register(
+        "gain_shield",
+        "gain shield",
+        new ActionEffect()
+        .addEffect(
+            (a, r) -> 5,
+            1,
+            1,
+            EffectType.SHIELD_UP,
+            Recipient.ACTOR
+        )
+    );
+
     public static final Action GOD_PUNISHMENT = register(
         "god_punishment",
         "god's punishment",
         new ActionEffect()
         .addEffect(
-            (a, r) -> Math.max(a.ATK() * 99 - r.DEF(), 1),
+            (a, r) -> Math.max(a.ATK() * 99 - r.SHD(), 1),
             99,
             9,
             EffectType.DAMAGE,
             Recipient.TARGET
+        )
+        .addEffect(
+            (a, r) -> Math.max(a.ATK() * 99 - r.SHD(), 1),
+            99,
+            9,
+            EffectType.DAMAGE,
+            Recipient.ACTOR
         )
     );
 

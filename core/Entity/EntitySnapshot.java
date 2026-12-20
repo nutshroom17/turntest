@@ -5,7 +5,7 @@ public record EntitySnapshot(
     String type,
     int HP,
     int ATK,
-    int DEF
+    int SHD
 ) {
 
 }

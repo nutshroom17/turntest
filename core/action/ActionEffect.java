@@ -10,7 +10,8 @@ public class ActionEffect implements ActionEffectInfo {
     }
     public enum EffectType {
         DAMAGE,
-        HEALING
+        HEALING,
+        SHIELD_UP
     }
     private List<Effect> effects;
 
@@ -19,12 +20,6 @@ public class ActionEffect implements ActionEffectInfo {
     }
 
     public ActionEffect addEffect(ActionCalculator calculator, int range, int times, EffectType effectType, Recipient recipient) {
-        // if(amount < 0) {
-        //     throw new IllegalArgumentException("Invalid effect amount.");
-        // }
-        if(range <= 0) {
-            throw new IllegalArgumentException("Invalid effect range.");
-        }
         effects.add(new Effect(calculator, range, times, effectType, recipient));
         return this;
     }
