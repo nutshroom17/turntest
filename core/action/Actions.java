@@ -19,10 +19,9 @@ public class Actions {
     public static final Action COMMON_ATTACK = register (
         "common_attack",
         "common attack",
-        (a, t) -> 
         new ActionEffect()
         .addEffect(
-            Math.max(a.ATK() - t.DEF(), 1),
+            (a, t) ->Math.max(a.ATK() - t.DEF(), 1),
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
@@ -32,9 +31,9 @@ public class Actions {
     public static final Action HEAVY_ATTACK = register(
         "heavy_attack",
         "heavy attack",
-        (a, t) ->
         new ActionEffect()
-        .addEffect(Math.max(a.ATK() * 2 - t.DEF(), 1),
+        .addEffect(
+            (a, t) -> Math.max(a.ATK() * 2 - t.DEF(), 1),
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
@@ -44,9 +43,9 @@ public class Actions {
     public static final Action HEALING = register(
         "healing",
         "healing",
-        (a, t) ->
         new ActionEffect()
-        .addEffect(a.ATK() * 1,
+        .addEffect(
+            (a, t) -> a.ATK() * 1,
             1,
             EffectType.HEALING,
             Recipient.ACTOR
@@ -56,27 +55,38 @@ public class Actions {
     public static final Action GOD_BLESSING = register(
         "god_blessing",
         "god blessing",
-        (a, t) ->
         new ActionEffect()
-        .addEffect(a.ATK() / 2,
+        .addEffect(
+            (a, t) -> a.ATK() / 2,
             99,
             EffectType.HEALING,
             Recipient.ACTOR
         )
-        .addEffect(Math.max(a.ATK() / 2 - t.DEF(), 1),
+        .addEffect(
+            (a, t) -> Math.max(a.ATK() / 2 - t.DEF(), 1),
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
-
+    );
+    public static final Action GOD_PUNISHMENT = register(
+        "god_punishment",
+        "god's punishment",
+        new ActionEffect()
+        .addEffect(
+            (a, t) -> Math.max(a.ATK() * 99 - t.DEF(), 1),
+            99,
+            EffectType.DAMAGE,
+            Recipient.TARGET
+        )
     );
 
     // 当实现一个接口需要大量没有实际意义的默认方法时，可以重新考虑接口的职责是否过多
-    private static Action register(String id, String name,  ActionExecutor executor) {
+    private static Action register(String id, String name,  ActionEffect effect) {
         if(ACTION_TEMPLATE.containsKey(id)) {
             throw new IllegalArgumentException("Duplicate action: " + id);
         }
-        Action action = new Action(id, name, executor);
+        Action action = new Action(id, name, effect);
         // 加入注册表
         ACTION_TEMPLATE.put(id, action);
         return action;

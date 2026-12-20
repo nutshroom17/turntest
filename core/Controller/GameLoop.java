@@ -32,18 +32,16 @@ public class GameLoop{
 
     public int update() throws IOException  {
         while(true) {
-            // 内部变量防止储存上一次的信息
-            //
-            CombatResult result = combat.act();
-            output.render(result);
-
-
-            // 胜负检测
+            // 战斗前进行胜负检测
             if(combat.isDefeat()) {
                 return 0;
             } else if(combat.isWin()) {
                 return 1;
             }
+            // 内部变量防止储存上一次的信息
+            //
+            CombatResult result = combat.act();
+            output.render(result);
         }
     }
 }

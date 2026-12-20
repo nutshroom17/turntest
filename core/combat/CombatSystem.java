@@ -22,6 +22,11 @@ public class CombatSystem {
     public CombatSystem(List<Entity> entities) {
         this.battleAct = new Battle();
         this.entities = entities;
+        // 排除死亡个体
+        this.entities = this.getActiveList();
+        // 开局判断是否胜利
+        this.isWin(this.entities);
+        this.isDefeat(this.entities);
     }
 
     public boolean isDefeat() {
@@ -89,16 +94,15 @@ public class CombatSystem {
      * 2>每次只取得一个结果
      */
     public CombatResult act() throws IOException {
+        // 每次战斗获得还活着的实体
+        List<Entity> activeList = getActiveList();
         // 胜利或战败时无法combat
         if (isWin() || isDefeat()) {
             throw new IllegalStateException("Combat finished.");
         }
-
         CombatResult result;
         // 根据下标取得行动者
         Entity actor = getCurrentActor();
-        // 获得还活着的实体
-        List<Entity> activeList = getActiveList();
         // actor选择行动类型
         CombatOption combatOption = actor.selectCombatOption();
         // actor选择行动选项
@@ -120,29 +124,6 @@ public class CombatSystem {
         if (!isWin(activeList) && !isDefeat(activeList)) {
             advanceTurn();
         }
-
-        // for(Entity actor : activeList) {
-        //     // 注意顺序
-        //     // 行动判定
-        //     if(!actor.isDead()) {
-        //         CombatOption combatOption = actor.selectCombatOption();
-        //         Action action = actor.selectAction();
-        //         List<Entity> targets = actor.selectTargetFrom(activeList, action);
-
-        //         switch (combatOption) {
-        //             case BATTLE -> {
-        //                 results.add(battle(actor, targets, action));
-        //             }
-        //             case ITEM -> {
-        //                 System.out.println("developing");
-        //             }
-        //         }
-        //         // 死亡检测
-        //         if(isWin(activeList) || isDefeat(activeList)) {
-        //             break;
-        //         }
-        //     }
-        // }
         return result;
     }
 

@@ -4,7 +4,7 @@ import action.ActionEffect.EffectType;
 import action.ActionEffect.Recipient;
 
 public record Effect(
-    int amount,
+    ActionCalculator calculator,
     int range,
     EffectType type,
     Recipient recipient

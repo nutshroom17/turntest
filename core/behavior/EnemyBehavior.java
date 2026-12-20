@@ -12,13 +12,12 @@ import entity.Entity;
 import java.io.IOException;
 
 public class EnemyBehavior implements Behavior {
-    ConsoleInput input;
+    private String name;
     public EnemyBehavior() {
-        input = new ConsoleInput();
     }
     @Override
     public EnemyBehavior setName(String name) {
-        input.setName(name);
+        this.name = name;
         return this;
     }
 
@@ -36,7 +35,6 @@ public class EnemyBehavior implements Behavior {
         for(Entity target : entities) {
             if(!target.getType().equals(type) && !target.isDead()) {
                 targets.add(target);
-                break;
             }
         }
         return List.copyOf(targets);

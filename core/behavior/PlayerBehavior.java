@@ -39,7 +39,6 @@ public class PlayerBehavior implements Behavior {
         for(Entity target : entities) {
             if(!target.getType().equals(type) && !target.isDead()) {
                 targets.add(target);
-                break;
             }
         }
         return List.copyOf(targets);

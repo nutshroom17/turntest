@@ -7,7 +7,8 @@ public enum ActionOption{
     COMMON_ATTACK("1", Actions.COMMON_ATTACK),
     HEAVY_ATTACK("2", Actions.HEAVY_ATTACK),
     HEALING("3", Actions.HEALING),
-    GOD_BLESSING("4", Actions.GOD_BLESSING);
+    GOD_BLESSING("4", Actions.GOD_BLESSING),
+    GOD_PUNISHMENT("5", Actions.GOD_PUNISHMENT);
 
     private final String id;
     private final Action action;

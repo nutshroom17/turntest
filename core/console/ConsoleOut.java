@@ -23,6 +23,11 @@ public class ConsoleOut {
                     case DAMAGE -> {
                         System.out.println("  > " + effectResult.recipient().name() + " take " + effectResult.amount() + " damage.");
                         System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP());
+                        if(effectResult.recipient().HP() == 0) {
+                            System.out.println("*****************");
+                            System.out.println(effectResult.recipient().name() + " dead.");
+                            System.out.println("*****************");
+                        }
                     }
                     case HEALING -> {
                         System.out.println("  > " + effectResult.recipient().name() + " get " + effectResult.amount() + " healing.");
