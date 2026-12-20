@@ -25,7 +25,7 @@ public class ConsoleInput {
         Map<String, String> list = new HashMap<>();
         // enum.values() 可以取所有值
         for (ActionOption phase : ActionOption.values()) {
-            list.put(phase.getText(), phase.name());
+            list.put(phase.getId(), phase.getAction().getName());
         }
         return list;
     }
@@ -33,7 +33,7 @@ public class ConsoleInput {
     public Map<String, String> getCombatOptions() {
         Map<String, String> list = new HashMap<>();
         for (CombatOption phase : CombatOption.values()) {
-            list.put(phase.getText(), phase.name());
+            list.put(phase.getId(), phase.getName());
         }
         return list;
     }
@@ -60,10 +60,21 @@ public class ConsoleInput {
             return this.reader;
     }
 
+    // 统一处理输入流关闭检测
+    private String readInput() throws IOException {
+        String text = reader.readLine();
+
+        if(text == null) {
+            throw new EOFException("Input closed");
+        }
+
+        return text;
+    }
+
     public CombatOption selectCombatOption() throws IOException {
         while(true) {
             printCombatOption();
-            String text = reader.readLine();
+            String text = readInput();
             CombatOption option = CombatOption.getByText(text);
             if(option != null) {
                 return option;
@@ -79,13 +90,9 @@ public class ConsoleInput {
             // 获取 action 列表
             printActionList();
 
-            String text = reader.readLine();
-            // 处理无限循环
-            if(text == null) {
-                throw new EOFException("Input closed");
-            }
+            String text = readInput();
             // 获取选项
-            ActionOption option = ActionOption.getByText(text);
+            ActionOption option = ActionOption.getById(text);
             if(option != null) {
                 // 返回对应action
                 return option.getAction();

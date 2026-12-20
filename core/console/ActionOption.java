@@ -9,22 +9,22 @@ public enum ActionOption{
     HEALING("3", Actions.HEALING),
     GOD_BLESSING("4", Actions.GOD_BLESSING);
 
-    private final String text;
+    private final String id;
     private final Action action;
 
-    ActionOption(String text, Action action) {
-        this.text = text;
+    ActionOption(String id, Action action) {
+        this.id = id;
         this.action = action;
     }
-    public String getText() {
-        return text;
+    public String getId() {
+        return id;
     }
     public Action getAction() {
         return action;
     }
-    public static ActionOption getByText(String text) {
+    public static ActionOption getById(String id) {
         for (ActionOption option : ActionOption.values()) {
-            if (option.text.equals(text)) {
+            if (option.id.equals(id)) {
                 return option;
             }
         }

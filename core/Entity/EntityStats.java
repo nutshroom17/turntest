@@ -6,7 +6,6 @@ public class EntityStats {
     private int ATK;
     private int DEF;
     private int speed;
-    private boolean isActive;
 
     public EntityStats(EntityPreset preset) {
         MaxHP = preset.getBaseHP();
@@ -14,14 +13,19 @@ public class EntityStats {
         this.ATK = preset.getBaseATK();
         this.DEF = preset.getBaseDEF();
         this.speed = preset.getBaseSpeed();
-        this.isActive = true;
     }
 
-    public void takeDamage(int damage) {
-        HP = Math.max(HP - damage, 0);
+    public int takeDamage(int damage) {
+        // 暂时允许伤害溢出
+        int actualDamage = Math.max(damage, 0);
+        HP = Math.max(HP - actualDamage, 0);
+        return actualDamage;
     }
-    public void heal(int healing) {
+    
+    public int heal(int healing) {
+        int actualHealing = Math.max(healing, 0);
         HP = Math.min(HP + healing, MaxHP);
+        return actualHealing;
     }
     public int getHP() {
         return HP;

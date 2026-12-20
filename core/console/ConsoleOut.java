@@ -12,7 +12,9 @@ public class ConsoleOut {
     public void render(CombatResult result) {
         try{
             System.out.println("> " + result.actor().getName() + " active.");
+            
             for(EffectResult effectResult : result.effectResults()) {
+                System.out.println(" > " + result.actor().getName() + " used " + result.actionName() + " on " + effectResult.recipient().getName());
                 switch (effectResult.type()) {
                     case DAMAGE -> {
                         System.out.println("  > " + effectResult.recipient().getName() + " take " + effectResult.amount() + " damage.");

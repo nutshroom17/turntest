@@ -17,11 +17,11 @@ public class Entity implements EntityInfo {
     public ActionEffectInfo execute(Entity target, Action action) {
         return action.execute(this, target);
     }
-    public void takeDamage(int damage) {
-        stats.takeDamage(damage);
+    public int takeDamage(int damage) {
+        return stats.takeDamage(damage);
     }
-    public void heal(int healing) {
-        stats.heal(healing);
+    public int heal(int healing) {
+        return stats.heal(healing);
     }
     // 角色名
     @Override

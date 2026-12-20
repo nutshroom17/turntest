@@ -20,7 +20,6 @@ import combat.CombatSystem.CombatResult;
 public class GameLoop{
     List<Entity> entities;
     EntityManager entityManager;
-    CombatResult result;
     CombatSystem combat;
     ConsoleInput input;
     ConsoleOut output;
@@ -35,12 +34,14 @@ public class GameLoop{
         output = new ConsoleOut();
     }
 
-    public int update() {
+    public int update() throws IOException  {
         while(true) {
-            // 控制台推进
-            stepByInput(actor, target);
+            // 内部变量防止储存上一次的信息
+            CombatResult result = stepByInput(actor, target);
             output.render(result);
-            if(entityManager.isPlayerDead(target)) {
+
+            // 死亡检测
+            if(entityManager.isPlayerDead(actor)) {
                 return 0;
             } else if(entityManager.isTargetDead(target)) {
                 return 1;
@@ -48,17 +49,20 @@ public class GameLoop{
         }
     }
 
-    public void stepByInput(Entity actor, Entity target) {
-        try{
-            CombatOption combatPhase = input.selectCombatOption();
+    public CombatResult stepByInput(Entity actor, Entity target) throws IOException {
+        while(true) {
+            CombatOption option = input.selectCombatOption();
+            // 在此处检测Item
+            if(option == CombatOption.ITEM) {
+                System.out.println("===============");
+                System.out.println("Sorry. \"" + option.getName() + "\" developing.");
+                System.out.println("===============");
+                System.out.println();
+                continue;
+            }
             Action action = input.selectAction();
             // 战斗
-            result = combat.actByInput(actor, target, combatPhase, action);
-        } catch (IOException e) {
-            System.out.println(e);
-            System.out.println("===============");
-            System.out.println("Invalid input.");
-            System.out.println("===============");
+            return combat.actByInput(actor, target, option, action);
         }
     }
 }

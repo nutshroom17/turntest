@@ -25,6 +25,7 @@ public class CombatSystem {
 
     // 内部record 储存结果
     public record CombatResult(
+        String actionName,
         EntityInfo actor,
         EntityInfo target,
         List<EffectResult> effectResults) {}
@@ -47,6 +48,7 @@ public class CombatSystem {
         List<EffectResult> effectResults = new ArrayList<>();
         /**
          * [控制台] 最后留下一点打出来好看。。。
+         * 12/20: 也许这里取一张快照比较好。不过不用控制台的话应该也没必要。。。暂时为了debug方便而保留
          */
         System.out.println("========================");
         System.out.println(actor.getName() + " current HP: " + actor.getHP());
@@ -57,7 +59,6 @@ public class CombatSystem {
 
         // actor 行动
         ActionEffectInfo effectInfo = actor.execute(target, action);
-        System.out.println(" > " + actor.getName() + " used " + effectInfo.getName() + " on " + target.getName());
         for(Effect effect : effectInfo.getEffects()) {
             // 外部调用enum的 switch(status) case
             // 判断效果目标
@@ -68,18 +69,18 @@ public class CombatSystem {
             // 对目标施加效果
             switch (effect.type()) {
                 case DAMAGE -> {
-                    recipient.takeDamage(effect.amount());
-                    effectResults.add(new EffectResult(effect.amount(), effect.type(), recipient));
+                    int actualAmoumt = recipient.takeDamage(effect.amount());
+                    effectResults.add(new EffectResult(actualAmoumt, effect.type(), recipient));
                 }
                 case HEALING -> {
-                    recipient.heal(effect.amount());
-                    effectResults.add(new EffectResult(effect.amount(), effect.type(), recipient));
+                    int actualAmoumt = recipient.heal(effect.amount());
+                    effectResults.add(new EffectResult(actualAmoumt, effect.type(), recipient));
                 }
             }
             
         }
         turn++;
-        return new CombatResult(actor, target, effectResults);
+        return new CombatResult(action.getName(), actor, target, effectResults);
     }
 
 }

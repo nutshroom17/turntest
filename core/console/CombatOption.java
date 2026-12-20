@@ -1,19 +1,24 @@
 package console;
 
 public enum CombatOption{
-    BATTLE("1"),
-    ITEM("2");
+    BATTLE("1", "fight it!"),
+    ITEM("2", "use item.");
 
-    private final String text;
-    CombatOption(String text) {
-        this.text = text;
+    private final String id;
+    private final String name;
+    CombatOption(String id, String name) {
+        this.id = id;
+        this.name = name;
     }
-    public String getText() {
-        return text;
+    public String getId() {
+        return id;
     }
-    public static CombatOption getByText(String text) {
+    public String getName() {
+        return name;
+    }
+    public static CombatOption getByText(String id) {
         for (CombatOption phase : CombatOption.values()) {
-            if (phase.text.equals(text)) {
+            if (phase.id.equals(id)) {
                 return phase;
             }
         }
