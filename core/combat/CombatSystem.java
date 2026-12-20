@@ -1,5 +1,6 @@
 package combat;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -11,7 +12,8 @@ import combat.Result.*;
 import console.CombatOption;
 
 public class CombatSystem {
-    List<Entity> entities;
+    private List<Entity> entities;
+    private int currentIndex = 0;
     private int round = 1;
     private Battle battleAct;
     private boolean win = false;
@@ -62,40 +64,90 @@ public class CombatSystem {
         return newList;
     }
 
-    public List<CombatResult> act() {
-        List<Entity> activeList = getActiveList();
-        List<CombatResult> results = new ArrayList<>();
-        for(Entity actor : activeList) {
-            // 注意顺序
-            // 行动判定
-            if(!actor.isDead()) {
-                for(Entity target : activeList) {
-                    if(!target.isDead() && !actor.getType().equals(target.getType())) {
-                        CombatOption combatOption = actor.getBehavior().selectCombatOption();
-                        Action action = actor.getBehavior().selectAction();
-
-                        switch (combatOption) {
-                            case BATTLE -> {
-                                results.add(battle(actor, target, action));
-                            }
-                            case ITEM -> {
-                                System.out.println("developing");
-                            }
-                        }
-                        // 死亡检测
-                        if(isWin(activeList) || isDefeat(activeList)) {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        round++;
-        return results;
+    // 实时行动对象
+    private Entity getCurrentActor() {
+        // 根据行动顺序下标取得行动者
+        return entities.get(currentIndex);
     }
 
-    public CombatResult battle(Entity actor, Entity target, Action action) {
-        return this.battleAct.battle(actor, target, action);
+    // 回合内推进（代替for循环）为下一轮取actor准备
+    private void advanceTurn() {
+        do {
+            // 行动顺序下标推进一位
+            currentIndex++;
+            // 若回合完成，下标刷新并进行下回合
+            if (currentIndex >= entities.size()) {
+                currentIndex = 0;
+                round++;
+            }
+        // 若下一个行动者死亡，则行动顺序下标再+1，跳过下一个行动者
+        } while (entities.get(currentIndex).isDead());
+    }
+
+    /**
+     * 1>通过下标逐个取得actor
+     * 2>每次只取得一个结果
+     */
+    public CombatResult act() throws IOException {
+        // 胜利或战败时无法combat
+        if (isWin() || isDefeat()) {
+            throw new IllegalStateException("Combat finished.");
+        }
+
+        CombatResult result;
+        // 根据下标取得行动者
+        Entity actor = getCurrentActor();
+        // 获得还活着的实体
+        List<Entity> activeList = getActiveList();
+        // actor选择行动类型
+        CombatOption combatOption = actor.selectCombatOption();
+        // actor选择行动选项
+        Action action = actor.selectAction();
+        // 根据activeList和action取得目标（通过action范围取得之机能未实现）
+        List<Entity> targets = actor.selectTargetFrom(activeList, action);
+
+        switch (combatOption) {
+            case BATTLE -> {
+                result = battle(actor, targets, action);
+            }
+            case ITEM -> {
+                System.out.println("developing");
+                result = null;
+            }
+            default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
+        }
+
+        if (!isWin(activeList) && !isDefeat(activeList)) {
+            advanceTurn();
+        }
+
+        // for(Entity actor : activeList) {
+        //     // 注意顺序
+        //     // 行动判定
+        //     if(!actor.isDead()) {
+        //         CombatOption combatOption = actor.selectCombatOption();
+        //         Action action = actor.selectAction();
+        //         List<Entity> targets = actor.selectTargetFrom(activeList, action);
+
+        //         switch (combatOption) {
+        //             case BATTLE -> {
+        //                 results.add(battle(actor, targets, action));
+        //             }
+        //             case ITEM -> {
+        //                 System.out.println("developing");
+        //             }
+        //         }
+        //         // 死亡检测
+        //         if(isWin(activeList) || isDefeat(activeList)) {
+        //             break;
+        //         }
+        //     }
+        // }
+        return result;
+    }
+
+    public CombatResult battle(Entity actor, List<Entity> targets, Action action) {
+        return this.battleAct.battle(actor, targets, action);
     }
 
     public int getRound() {

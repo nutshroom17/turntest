@@ -20,8 +20,9 @@ public class ConsoleInput {
         this.actions = getActionList();
     }
 
-    public void setName(String name) {
+    public ConsoleInput setName(String name) {
         this.name = name;
+        return this;
     }
     private Map<String, String> getActionList() {
         Map<String, String> list = new HashMap<>();
@@ -78,15 +79,15 @@ public class ConsoleInput {
             printCombatOption();
             String text = readInput();
             CombatOption option = CombatOption.getByText(text);
-            if(option != null) {
-                return option;
-            }
             if(option == CombatOption.ITEM) {
                 System.out.println("===============");
                 System.out.println("Sorry. \"" + option.getName() + "\" developing.");
                 System.out.println("===============");
                 System.out.println();
                 continue;
+            }
+            if(option != null) {
+                return option;
             }
             System.out.println("===============");
             System.out.println("Invalid combat action.");

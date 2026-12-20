@@ -34,10 +34,8 @@ public class GameLoop{
         while(true) {
             // 内部变量防止储存上一次的信息
             //
-            List<CombatResult> results = combat.act();
-            for(CombatResult result : results) {
-                output.render(result);
-            }
+            CombatResult result = combat.act();
+            output.render(result);
 
 
             // 胜负检测
@@ -48,34 +46,4 @@ public class GameLoop{
             }
         }
     }
-
-    // public CombatResult stepByInput(Entity actor, Entity target) throws IOException {
-    //     while(true) {
-
-    //         CombatOption option = input.selectCombatOption();
-    //         // 在此处检测Item
-    //         if(option == CombatOption.ITEM) {
-    //             System.out.println("===============");
-    //             System.out.println("Sorry. \"" + option.getName() + "\" developing.");
-    //             System.out.println("===============");
-    //             System.out.println();
-    //             continue;
-    //         }
-    //         Action action = input.selectAction();
-    //         // 战斗
-    //         return actByInput(option, action);
-    //     }
-    // }
-
-    // public CombatResult actByInput(CombatOption combatPhase, Action action) {
-    //     switch (combatPhase) {
-    //         case BATTLE -> {
-    //             return combat.battle(action);
-    //         }
-    //         case ITEM -> {
-    //             System.out.println("developing");
-    //         }
-    //     }
-    //     return null;
-    // }
 }

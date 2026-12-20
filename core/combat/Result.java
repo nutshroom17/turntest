@@ -16,7 +16,7 @@ public class Result {
     public record CombatResult(
         String actionName,
         EntitySnapshot actor,
-        EntitySnapshot target,
+        List<EntitySnapshot> targets,
         List<EffectResult> effectResults,
         List<EntitySnapshot> beforeAction
     ) {}

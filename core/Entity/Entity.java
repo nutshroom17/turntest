@@ -1,8 +1,12 @@
 package entity;
 
+import java.io.IOException;
+import java.util.List;
+
 import action.Action;
 import action.ActionEffectInfo;
 import behavior.Behavior;
+import console.CombatOption;
 
 public class Entity implements EntityInfo {
     private final EntityStats stats;
@@ -14,8 +18,7 @@ public class Entity implements EntityInfo {
         this.type = preset.getType();
         // 以后可以传入成长属性，装备等
         this.stats = new EntityStats(preset);
-        this.behavior = behavior;
-        behavior.setName(this.name);
+        this.behavior = behavior.setName(name);
     }
 
     public int takeDamage(int damage) {
@@ -26,6 +29,18 @@ public class Entity implements EntityInfo {
     }
     public Behavior getBehavior() {
         return behavior;
+    }
+
+    public CombatOption selectCombatOption() throws IOException {
+        return this.behavior.selectCombatOption();
+    };
+
+    public Action selectAction() throws IOException {
+        return this.behavior.selectAction();
+    };
+
+    public List<Entity> selectTargetFrom(List<Entity> entities, Action action) {
+        return this.behavior.selectTargetFrom(entities, action, this.type);
     }
 
     // 角色名

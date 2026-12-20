@@ -18,11 +18,14 @@ public class ActionEffect implements ActionEffectInfo {
         this.effects = new ArrayList<>();
     }
 
-    public ActionEffect addEffect(int amount, EffectType effectType, Recipient recipient) {
+    public ActionEffect addEffect(int amount, int range, EffectType effectType, Recipient recipient) {
         if(amount < 0) {
             throw new IllegalArgumentException("Invalid effect amount.");
         }
-        effects.add(new Effect(amount, effectType, recipient));
+        if(range <= 0) {
+            throw new IllegalArgumentException("Invalid effect range.");
+        }
+        effects.add(new Effect(amount, range, effectType, recipient));
         return this;
     }
 

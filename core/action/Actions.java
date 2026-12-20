@@ -23,6 +23,7 @@ public class Actions {
         new ActionEffect()
         .addEffect(
             Math.max(a.ATK() - t.DEF(), 1),
+            1,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
@@ -34,6 +35,7 @@ public class Actions {
         (a, t) ->
         new ActionEffect()
         .addEffect(Math.max(a.ATK() * 2 - t.DEF(), 1),
+            1,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
@@ -45,6 +47,7 @@ public class Actions {
         (a, t) ->
         new ActionEffect()
         .addEffect(a.ATK() * 1,
+            1,
             EffectType.HEALING,
             Recipient.ACTOR
         )
@@ -56,10 +59,12 @@ public class Actions {
         (a, t) ->
         new ActionEffect()
         .addEffect(a.ATK() / 2,
+            99,
             EffectType.HEALING,
             Recipient.ACTOR
         )
         .addEffect(Math.max(a.ATK() / 2 - t.DEF(), 1),
+            1,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
