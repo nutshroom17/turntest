@@ -1,7 +1,7 @@
 package console;
 
-import combat.CombatSystem.CombatResult;
-import combat.CombatSystem.EffectResult;
+import combat.Result.CombatResult;
+import combat.Result.EffectResult;
 
 import entity.EntityInfo;
 import entity.EntitySnapshot;

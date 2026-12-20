@@ -14,7 +14,7 @@ import console.ActionOption;
 import console.CombatOption;
 import console.ConsoleInput;
 import console.ConsoleOut;
-import combat.CombatSystem.CombatResult;
+import combat.Result.CombatResult;
  
 
 public class GameLoop{
@@ -62,7 +62,19 @@ public class GameLoop{
             }
             Action action = input.selectAction();
             // 战斗
-            return combat.actByInput(actor, target, option, action);
+            return actByInput(actor, target, option, action);
         }
+    }
+
+    public CombatResult actByInput(Entity actor, Entity target, CombatOption combatPhase, Action action) {
+        switch (combatPhase) {
+            case BATTLE -> {
+                return combat.battle(actor, target, action);
+            }
+            case ITEM -> {
+                System.out.println("developing");
+            }
+        }
+        return null;
     }
 }
