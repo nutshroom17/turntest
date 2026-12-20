@@ -9,6 +9,7 @@ import action.ActionEffect.Recipient;
 import entity.Entity;
 import entity.EntityInfo;
 
+// 沿用物品注册表的设计
 public class Actions {
 
     private static final Map<String, Action> ACTION_TEMPLATE = new HashMap<>();
@@ -65,25 +66,11 @@ public class Actions {
 
     );
 
-    private static Action register(String id, String name,  Action execute) {
+    private static Action register(String id, String name,  ActionExecutor executor) {
         if(ACTION_TEMPLATE.containsKey(id)) {
             throw new IllegalArgumentException("Duplicate action: " + id);
         }
-        // 注册Action信息
-        Action action = new Action() {
-            @Override
-            public ActionEffectInfo execute(EntityInfo a, EntityInfo t) {
-                return execute.execute(a, t);
-            }
-            @Override
-            public String getId() {
-                return id;
-            }
-            @Override
-            public String getName() {
-                return name;
-            }
-        };
+        Action action = new Action(id, name, executor);
         // 加入注册表
         ACTION_TEMPLATE.put(id, action);
         return action;

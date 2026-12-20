@@ -16,17 +16,21 @@ public class EntityStats {
     }
 
     public int takeDamage(int damage) {
-        // 暂时允许伤害溢出
-        int actualDamage = Math.max(damage, 0);
-        HP = Math.max(HP - actualDamage, 0);
-        return actualDamage;
+        // 暂时允许返回溢出伤害
+        int calculatedDamage = Math.max(damage, 0);
+        int actualDamage = Math.min(calculatedDamage, HP);
+        HP -= actualDamage;
+        return calculatedDamage;
     }
-    
+
     public int heal(int healing) {
-        int actualHealing = Math.max(healing, 0);
-        HP = Math.min(HP + healing, MaxHP);
-        return actualHealing;
+        // 暂时允许返回溢出治疗
+        int calculatedHealing = Math.max(healing, 0);
+        int actualHealing = Math.min(calculatedHealing, MaxHP - HP);
+        HP += actualHealing;
+        return calculatedHealing;
     }
+
     public int getHP() {
         return HP;
     }

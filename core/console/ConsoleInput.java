@@ -25,7 +25,7 @@ public class ConsoleInput {
         Map<String, String> list = new HashMap<>();
         // enum.values() 可以取所有值
         for (ActionOption phase : ActionOption.values()) {
-            list.put(phase.getId(), phase.getAction().getName());
+            list.put(phase.getId(), phase.getAction().name());
         }
         return list;
     }

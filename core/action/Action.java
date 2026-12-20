@@ -2,13 +2,13 @@ package action;
 
 import entity.EntityInfo;
 
-@FunctionalInterface
-public interface Action {
-    ActionEffectInfo execute(EntityInfo actor, EntityInfo target);
-    default String getId() {
-        return "";
-    }
-    default String getName() {
-        return "";
+public record Action(
+    String id,
+    String name,
+    ActionExecutor executor
+) {
+    // 委托executor
+    public ActionEffectInfo execute(EntityInfo actor, EntityInfo target) {
+        return executor.execute(actor, target);
     }
 }

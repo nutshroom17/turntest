@@ -80,7 +80,7 @@ public class CombatSystem {
             
         }
         turn++;
-        return new CombatResult(action.getName(), actor, target, effectResults);
+        return new CombatResult(action.name(), actor, target, effectResults);
     }
 
 }

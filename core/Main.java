@@ -1,3 +1,4 @@
+import java.io.EOFException;
 import java.io.IOException;
 
 import controller.GameLoop;
@@ -17,8 +18,14 @@ public class Main{
                 System.out.println("You win.");
             }
             System.out.println("==================");
+            // EOF是IO的子类，应当先捕获EOF
+        }catch (EOFException e) {
+            System.out.println();
+            System.out.println("==================");
+            System.out.println("Input closed.");
+            System.out.println("==================");
         } catch(IOException e) {
             e.printStackTrace();
-        }
+        } 
     }
 }
