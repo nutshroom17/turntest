@@ -8,7 +8,7 @@ import entity.EntityPreset;
 public class CombatTest {
     public static void main(String[] args) {
         CombatSystem combat = new CombatSystem();
-        Entity player = new Entity("You", EntityPreset.WARRIOR);
+        Entity player = new Entity("You", EntityPreset.WITCH);
         Entity slime = new Entity("Slime", EntityPreset.MONSTER);
 
         // combat.battle(player, slime, Actions.COMMON_ATTACK);

@@ -13,7 +13,7 @@ public class EntityManager {
 
         this.entities.add(new Entity(
             "You",
-            EntityPreset.WARRIOR
+            EntityPreset.WITCH
         ));
         this.entities.add(new Entity(
             "Slime",

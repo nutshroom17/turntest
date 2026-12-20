@@ -52,4 +52,16 @@ public class Entity implements EntityInfo {
     public boolean isDead() {
         return stats.getHP() == 0;
     }
+
+    @Override
+    public EntitySnapshot takeSnapshot() {
+        EntitySnapshot snapshot = new EntitySnapshot(
+            this.name,
+            this.type,
+            this.stats.getHP(),
+            this.stats.getATK(),
+            this.stats.getDEF()
+        );
+        return snapshot;
+    }
 }

@@ -21,10 +21,10 @@ public class Actions {
         "common attack",
         (a, t) -> 
         new ActionEffect()
-        .setEffect(
+        .addEffect(
             Math.max(a.getATK() - t.getDEF(), 1),
-            ActionEffect.EffectType.DAMAGE,
-            ActionEffect.Recipient.TARGET
+            EffectType.DAMAGE,
+            Recipient.TARGET
         )
     );
 
@@ -33,9 +33,9 @@ public class Actions {
         "heavy attack",
         (a, t) ->
         new ActionEffect()
-        .setEffect(Math.max(a.getATK() * 2 - t.getDEF(), 1),
-            ActionEffect.EffectType.DAMAGE,
-            ActionEffect.Recipient.TARGET
+        .addEffect(Math.max(a.getATK() * 2 - t.getDEF(), 1),
+            EffectType.DAMAGE,
+            Recipient.TARGET
         )
     );
 
@@ -44,9 +44,9 @@ public class Actions {
         "healing",
         (a, t) ->
         new ActionEffect()
-        .setEffect(a.getATK() * 1,
-            ActionEffect.EffectType.HEALING,
-            ActionEffect.Recipient.ACTOR
+        .addEffect(a.getATK() * 1,
+            EffectType.HEALING,
+            Recipient.ACTOR
         )
     );
 
@@ -55,17 +55,18 @@ public class Actions {
         "god blessing",
         (a, t) ->
         new ActionEffect()
-        .setEffect(a.getATK() / 2,
-            ActionEffect.EffectType.HEALING,
-            ActionEffect.Recipient.ACTOR
+        .addEffect(a.getATK() / 2,
+            EffectType.HEALING,
+            Recipient.ACTOR
         )
-        .setEffect(Math.max(a.getATK() / 2 - t.getDEF(), 1),
+        .addEffect(Math.max(a.getATK() / 2 - t.getDEF(), 1),
             EffectType.DAMAGE,
             Recipient.TARGET
         )
 
     );
 
+    // 当实现一个接口需要大量没有实际意义的默认方法时，可以重新考虑接口的职责是否过多
     private static Action register(String id, String name,  ActionExecutor executor) {
         if(ACTION_TEMPLATE.containsKey(id)) {
             throw new IllegalArgumentException("Duplicate action: " + id);

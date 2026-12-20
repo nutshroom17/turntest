@@ -14,4 +14,6 @@ public interface EntityInfo {
     public int getDEF();
 
     public boolean isDead();
+
+    public EntitySnapshot takeSnapshot();
 }

@@ -12,6 +12,7 @@ import action.ActionEffectInfo;
 import action.Actions;
 import entity.Entity;
 import entity.EntityInfo;
+import entity.EntitySnapshot;
 
 public class CombatSystem {
     private int turn = 1;
@@ -20,15 +21,16 @@ public class CombatSystem {
     public record EffectResult(
         int amount,
         EffectType type,
-        Entity recipient
+        EntitySnapshot recipient
     ) {}
 
     // 内部record 储存结果
     public record CombatResult(
         String actionName,
-        EntityInfo actor,
-        EntityInfo target,
-        List<EffectResult> effectResults) {}
+        EntitySnapshot actor,
+        EntitySnapshot target,
+        List<EffectResult> effectResults,
+        List<EntitySnapshot> beforeAction) {}
 
     // 控制台操作接口
     public CombatResult actByInput(Entity actor, Entity target, CombatOption combatPhase, Action action) {
@@ -43,16 +45,26 @@ public class CombatSystem {
         return null;
     }
 
+    // 获取战斗前快照
+    public List<EntitySnapshot> beforeBattle(EntityInfo actor, EntityInfo target) {
+        List<EntitySnapshot> list = new ArrayList<>();
+        list.add(actor.takeSnapshot());
+        list.add(target.takeSnapshot());
+        return list;
+    }
+
+    // 行动：Battle
     public CombatResult battle(Entity actor, Entity target, Action action) {
         // 准备收集行动结果
         List<EffectResult> effectResults = new ArrayList<>();
+        List<EntitySnapshot> beforeBattle = beforeBattle(actor, target);
         /**
          * [控制台] 最后留下一点打出来好看。。。
          * 12/20: 也许这里取一张快照比较好。不过不用控制台的话应该也没必要。。。暂时为了debug方便而保留
          */
-        System.out.println("========================");
-        System.out.println(actor.getName() + " current HP: " + actor.getHP());
-        System.out.println(target.getName() + " current HP: " + target.getHP());
+        // System.out.println("========================");
+        // System.out.println(actor.getName() + " current HP: " + actor.getHP());
+        // System.out.println(target.getName() + " current HP: " + target.getHP());
         /**
          * [控制台]
          */
@@ -69,18 +81,24 @@ public class CombatSystem {
             // 对目标施加效果
             switch (effect.type()) {
                 case DAMAGE -> {
-                    int actualAmoumt = recipient.takeDamage(effect.amount());
-                    effectResults.add(new EffectResult(actualAmoumt, effect.type(), recipient));
+                    int calculatedAmount = recipient.takeDamage(effect.amount());
+                    effectResults.add(new EffectResult(calculatedAmount, effect.type(), recipient.takeSnapshot()));
                 }
                 case HEALING -> {
-                    int actualAmoumt = recipient.heal(effect.amount());
-                    effectResults.add(new EffectResult(actualAmoumt, effect.type(), recipient));
+                    int calculatedAmount = recipient.heal(effect.amount());
+                    effectResults.add(new EffectResult(calculatedAmount, effect.type(), recipient.takeSnapshot()));
                 }
             }
             
         }
         turn++;
-        return new CombatResult(action.name(), actor, target, effectResults);
+        return new CombatResult(
+            action.name(),
+            actor.takeSnapshot(),
+            target.takeSnapshot(),
+            effectResults,
+            beforeBattle
+        );
     }
 
 }

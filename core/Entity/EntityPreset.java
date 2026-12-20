@@ -1,7 +1,7 @@
 package entity;
 
 public enum EntityPreset {
-    WARRIOR("player", 20, 5, 2, 1),
+    WITCH("player", 20, 5, 2, 1),
     MONSTER("enemy",15, 5, 1, 0);
 
     private final String type;
