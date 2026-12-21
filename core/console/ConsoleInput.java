@@ -125,7 +125,10 @@ public class ConsoleInput {
             System.out.println("===============");
 
             String text = readInput();
-            int selected = Integer.parseInt(text);
+            int selected = 0;
+            if(!text.isBlank()) {
+                selected = Integer.parseInt(text);
+            }
             // 获取选项
             if(selected != 0 && selected <= hands.size()) {
                 // 返回对应action

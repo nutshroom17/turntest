@@ -19,7 +19,6 @@ import combat.Result.CombatResult;
  
 
 public class GameLoop{
-    List<Entity> entities;
     EntityManager entityManager;
     CombatSystem combat;
     ConsoleInput input;
@@ -28,27 +27,31 @@ public class GameLoop{
     GameSession session;
     public GameLoop() {
         entityManager = new EntityManager();
-        entities = entityManager.getEntities();
-        // combat = new CombatSystem(entities);
         output = new ConsoleOut();
         scenario = new Danjon3Remaster();
         session = new GameSession(entityManager, scenario);
     }
 
     public int update() throws IOException {
-        while(true) {
-        // while(true) {
-        //     combat();
-        //     break;
-        // }
-            if(session.sessionStart()) {
-                return 1;
-            }
-            combat = new CombatSystem(entities);
-            if(combat() == 1) {
-                session.sessionOver();
-            }
+        while(!session.isClear()) {
+
+            // 开始当前关卡
+            session.startStage();
+
+            // 设置新战斗
+            combat = new CombatSystem(entityManager.combatLineup());
+
+            // 开始战斗
+            int outcome = combat();
+
+            // 玩家嗝屁判定
+            if(outcome == 0) return 0;
+
+            // 推进关卡
+            session.advanceStage();
         }
+        // 全清空且没嗝屁自动判赢
+        return 1;
     }
 
     public int combat() throws IOException {

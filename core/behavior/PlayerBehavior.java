@@ -2,20 +2,23 @@ package behavior;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.EnumMap;
 
 import console.ConsoleInput;
-import deck.Deck;
 import console.CombatOption;
 import action.Action;
-
+import card.Deck;
 import entity.Entity;
+import equipment.EquipmentSet;
 
 import java.io.IOException;
 
 public class PlayerBehavior implements Behavior {
     private final ConsoleInput input;
-    private final Deck deck;
+    private Deck deck;
     private String name;
+    private List<Action> equipmentCards;
     public PlayerBehavior(ConsoleInput input) {
         this.input = input;
         this.deck = new Deck();
@@ -23,6 +26,11 @@ public class PlayerBehavior implements Behavior {
     @Override
     public PlayerBehavior setName(String name) {
         this.name = name;
+        return this;
+    }
+    @Override
+    public PlayerBehavior setDeck(Deck deck) {
+        this.deck = deck;
         return this;
     }
 

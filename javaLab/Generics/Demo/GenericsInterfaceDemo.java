@@ -17,7 +17,7 @@ public class GenericsInterfaceDemo {
     public void execute() {
         System.out.println("======================");
         System.out.println("[demo4]");
-        for(Enemy entity : entitiesBox.getEntities(Enemy.class)) {
+        for(Enemy entity : entitiesBox.combatLineup(Enemy.class)) {
             godsPunishment.apply(entity);
         }
         System.out.println("======================");

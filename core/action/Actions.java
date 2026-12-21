@@ -153,6 +153,13 @@ public class Actions {
     }
 
     public static Action getById(String id) {
-        return ACTION_TEMPLATE.get(id);
+        if(id == null || id.equals("")) {
+            throw new IllegalArgumentException("Invalid id: Actions.getById;");
+        }
+        Action action = ACTION_TEMPLATE.get(id);
+        if(action == null) {
+            throw new IllegalArgumentException("Unregistered action.");
+        }
+        return action;
     }
 }

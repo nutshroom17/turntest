@@ -26,8 +26,8 @@ public class ExtendsDemo {
     public void execute() {
         System.out.println("======================");
         System.out.println("[demo3]");
-        List<Enemy> enemies = getEntities(Enemy.class);
-        List<Player> players = getEntities(Player.class);
+        List<Enemy> enemies = combatLineup(Enemy.class);
+        List<Player> players = combatLineup(Player.class);
         System.out.println("[Enemy list]");
         for (Enemy enemy : enemies) {
             System.out.println("  [now entity] " + enemy.getName() + " [type] " + enemy.getClass().toString());
@@ -39,7 +39,7 @@ public class ExtendsDemo {
         System.out.println("======================");
     }
 
-    public <T extends Entity> List<T> getEntities(Class<T> type) {
+    public <T extends Entity> List<T> combatLineup(Class<T> type) {
         List<T> resultList = new ArrayList<>();
         for (Entity entity : entities) {
             if(type.isInstance(entity)) {

@@ -17,24 +17,23 @@ public class Danjon3Remaster {
     }
     public boolean scenario1() {
         try {
-            EntitySnapshot player = this.entityManager.getPlayer();
+            // EntitySnapshot player = this.entityManager.getPlayer();
             List<EntitySnapshot> enemies = this.entityManager.getEnemies();
-            System.out.println("Today is a beautiful day.");
-            Thread.sleep(2000);
-            System.out.println(player.name() + " is walking around the woods.");
-            Thread.sleep(2000);
-            System.out.println("The undergrowth over there sounds like strange.");
-            Thread.sleep(2000);
+            // System.out.println("Today is a beautiful day.");
+            // Thread.sleep(2000);
+            // System.out.println(player.name() + " is walking around the woods.");
+            // Thread.sleep(2000);
+            // System.out.println("The undergrowth over there sounds like strange.");
+            // Thread.sleep(2000);
             for(EntitySnapshot e : enemies) {
                 System.out.println("The " + e.name() + " appeared.");
-                Thread.sleep(2000);
+                Thread.sleep(1500);
                 if(!e.spawn().equals("")) {
                     System.out.println(e.spawn());
-                    Thread.sleep(2000);
+                    Thread.sleep(1500);
                 }
             }
-            System.out.println("That's time to protect the peace of the world.");
-            Thread.sleep(2000);
+            // System.out.println("That's time to protect the peace of the world.");
             return true;
         } catch(InterruptedException e) {
             return false;
@@ -42,24 +41,15 @@ public class Danjon3Remaster {
     }
     public boolean scenario2() {
         try {
-            EntitySnapshot player = this.entityManager.getPlayer();
             List<EntitySnapshot> enemies = this.entityManager.getEnemies();
-            System.out.println("Today is a beautiful day.");
-            Thread.sleep(2000);
-            System.out.println(player.name() + " is walking around the woods.");
-            Thread.sleep(2000);
-            System.out.println("The undergrowth over there sounds like strange.");
-            Thread.sleep(2000);
             for(EntitySnapshot e : enemies) {
                 System.out.println("The " + e.name() + " appeared.");
-                Thread.sleep(2000);
+                Thread.sleep(1500);
                 if(!e.spawn().equals("")) {
                     System.out.println(e.spawn());
-                    Thread.sleep(2000);
+                    Thread.sleep(1500);
                 }
             }
-            System.out.println("That's time to protect the peace of the world.");
-            Thread.sleep(2000);
             return true;
         } catch(InterruptedException e) {
             return false;

@@ -52,7 +52,7 @@ public class Items {
         ItemDefinition item = ITEM_TEMPLATE.get(id);
         if(item == null) {
             // item 注册检测
-            throw new IllegalArgumentException("Invalid id: Items.getById;");
+            throw new IllegalArgumentException("Unregistered item.");
         }
         return item;
     }

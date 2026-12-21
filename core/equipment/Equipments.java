@@ -1,0 +1,63 @@
+package equipment;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+
+import equipment.Equipment.*;
+
+public class Equipments {
+    public static final Map<String, EquipmentDefinition> EQUIP_TEMPLATE = new HashMap<>();
+    public Equipments() {}
+
+    public static final EquipmentDefinition WOOD_STAFF = register(
+        new EquipmentDefinition(
+            "wood_staff",
+            "wood staff",
+            EquipmentSlot.WEAPON,
+            new ArrayList<>(
+                List.of(1)
+            )
+        )
+    );
+
+    public static final EquipmentDefinition COMMON_WITCH_HAT = register(
+        new EquipmentDefinition(
+            "common_witch_hat",
+            "common witch hat",
+            EquipmentSlot.HEAD,
+            new ArrayList<>(
+                List.of(1)
+            )
+        )
+    );
+    public static final EquipmentDefinition DARK_SWORD = register(
+        new EquipmentDefinition(
+            "22",
+            "dark sword",
+            EquipmentSlot.WEAPON,
+            new ArrayList<>(
+                List.of(1)
+            )
+        )
+    );
+    private static EquipmentDefinition register(EquipmentDefinition definition) {
+        if(EQUIP_TEMPLATE.containsKey(definition.id())) {
+            throw new IllegalArgumentException("Duplicate action: " + definition.id());
+        }
+        EQUIP_TEMPLATE.put(definition.id(), definition);
+        return definition;
+    }
+
+    public static EquipmentDefinition getById(String id) {
+        if(id == null || id.equals("")) {
+            throw new IllegalArgumentException("Invalid id: Equipments.getById;");
+        }
+        EquipmentDefinition definition = EQUIP_TEMPLATE.get(id);
+        if(definition == null) {
+            throw new IllegalArgumentException("Unregistered equipment.");
+        }
+        return definition;
+    }
+}

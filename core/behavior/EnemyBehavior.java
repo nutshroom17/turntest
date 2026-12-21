@@ -7,7 +7,9 @@ import console.ConsoleInput;
 import console.CombatOption;
 import action.Action;
 import action.Actions;
+import card.Deck;
 import entity.Entity;
+import equipment.EquipmentSet;
 
 import java.io.IOException;
 
@@ -20,7 +22,10 @@ public class EnemyBehavior implements Behavior {
         this.name = name;
         return this;
     }
-
+    @Override
+    public EnemyBehavior setDeck(Deck deck) {
+        return this;
+    }
     @Override
     public CombatOption selectCombatOption() {
         return CombatOption.BATTLE;
