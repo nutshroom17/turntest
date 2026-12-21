@@ -23,15 +23,11 @@ public class EnemyBehavior implements Behavior {
         return this;
     }
     @Override
-    public EnemyBehavior setDeck(Deck deck) {
-        return this;
-    }
-    @Override
     public CombatOption selectCombatOption() {
         return CombatOption.BATTLE;
     };
     @Override
-    public Action selectAction() throws IOException {
+    public Action selectAction(Deck deck) throws IOException {
         return Actions.COMMON_ATTACK;
     };
     @Override

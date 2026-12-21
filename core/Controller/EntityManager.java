@@ -3,13 +3,14 @@ package controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import action.Action;
 import action.Actions;
 import entity.Entity;
+import entity.Sofia;
+import entity.Enemy;
 import entity.EntityPreset;
 import entity.EntitySnapshot;
 import behavior.EnemyBehavior;
-import behavior.PlayerBehavior;
+import behavior.SofiaBehavior;
 import console.ConsoleInput;
 import equipment.Equipment;
 import equipment.Equipments;
@@ -21,10 +22,10 @@ public class EntityManager {
     public EntityManager() {
         this.entities = new ArrayList<>();
         this.input = new ConsoleInput();
-        player = new Entity(
+        player = new Sofia(
             "You",
             EntityPreset.WITCH,
-            new PlayerBehavior(this.input)
+            new SofiaBehavior(this.input)
         );
         this.entities.add(player);
     }
@@ -40,12 +41,11 @@ public class EntityManager {
         clean();
         recoverPlayer();
 
-        player.equip(
-            new Equipment(Equipments.DARK_SWORD)
-            .insert(Actions.GOD_PUNISHMENT)
-        );
+        Equipment mrQuin = new Equipment(Equipments.DARK_SWORD);
+        mrQuin.insert(Actions.RAILGUN);
+        player.equip(mrQuin);
 
-        this.entities.add(new Entity(
+        this.entities.add(new Enemy(
             "Alien",
             EntityPreset.ALIEN,
             new EnemyBehavior()
@@ -56,7 +56,7 @@ public class EntityManager {
     public EntityManager secondRound() {
         clean();
         recoverPlayer();
-        this.entities.add(new Entity(
+        this.entities.add(new Enemy(
             "Demon King",
             EntityPreset.DEMON_KING,
             new EnemyBehavior()

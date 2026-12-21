@@ -14,23 +14,17 @@ import equipment.EquipmentSet;
 
 import java.io.IOException;
 
-public class PlayerBehavior implements Behavior {
+public class SofiaBehavior implements Behavior {
     private final ConsoleInput input;
     private Deck deck;
     private String name;
-    private List<Action> equipmentCards;
-    public PlayerBehavior(ConsoleInput input) {
+    public SofiaBehavior(ConsoleInput input) {
         this.input = input;
         this.deck = new Deck();
     }
     @Override
-    public PlayerBehavior setName(String name) {
+    public SofiaBehavior setName(String name) {
         this.name = name;
-        return this;
-    }
-    @Override
-    public PlayerBehavior setDeck(Deck deck) {
-        this.deck = deck;
         return this;
     }
 
@@ -40,7 +34,7 @@ public class PlayerBehavior implements Behavior {
         return input.selectCombatOption();
     };
     @Override
-    public Action selectAction() throws IOException {
+    public Action selectAction(Deck deck) throws IOException {
         this.input.setName(this.name);
         List<Action> hands = deck.draw(3);
         

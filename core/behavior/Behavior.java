@@ -12,8 +12,7 @@ import card.Deck;
 
 public interface Behavior {
     Behavior setName(String name);
-    Behavior setDeck(Deck deck);
     CombatOption selectCombatOption() throws IOException ;
-    Action selectAction() throws IOException;
+    Action selectAction(Deck deck) throws IOException;
     List<Entity> selectTargetFrom(List<Entity> entities, Action action, String type);
 }

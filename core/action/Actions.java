@@ -141,6 +141,13 @@ public class Actions {
         )
     );
 
+    public static final Action RAILGUN = register(
+            "railgun",
+            "railgun",
+            new ActionEffect()
+            .addEffect((e, r) -> 32767, 1, 1, EffectType.DAMAGE, Recipient.TARGET)
+        );
+
     // 当实现一个接口需要大量没有实际意义的默认方法时，可以重新考虑接口的职责是否过多
     private static Action register(String id, String name,  ActionEffect effect) {
         if(ACTION_TEMPLATE.containsKey(id)) {

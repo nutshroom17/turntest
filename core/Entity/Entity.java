@@ -5,76 +5,70 @@ import java.util.List;
 import java.util.Map;
 
 import action.Action;
-import action.ActionEffectInfo;
 import behavior.Behavior;
-import card.Deck;
 import console.CombatOption;
 import equipment.Equipment;
-import equipment.EquipmentSet;
 import equipment.Equipment.EquipmentSlot;
 
-public class Entity implements EntityInfo {
+public abstract class Entity implements EntityInfo {
     private final EntityStats stats;
     private final EntityPreset preset;
-    private Deck deck;
     private String name;
     private String type;
     private Behavior behavior;
-    private EquipmentSet equipmentSet;
     public Entity(String name, EntityPreset preset, Behavior behavior) {
         this.name = name;
         this.preset = preset;
-        this.equipmentSet = new EquipmentSet();
         this.type = preset.getType();
-        // 以后可以传入成长属性，装备等
         this.stats = new EntityStats(preset);
         this.behavior = behavior.setName(name);
     }
 
-    // 委托stats
+    // 受到伤害
     public Map<String, Integer> takeDamage(int damage) {
         return stats.takeDamage(damage);
     }
+    // 获得治疗
     public Map<String, Integer> heal(int healing) {
         return stats.heal(healing);
     }
+    // 获得护盾
     public Map<String, Integer> shieldUp(int healing) {
         return stats.shieldUp(healing);
     }
 
-    // 委托behavior
+    // 获取行为
     public Behavior getBehavior() {
         return behavior;
     }
+    // 选择战斗选项
     public CombatOption selectCombatOption() throws IOException {
         return this.behavior.selectCombatOption();
     }
+    // 选择卡牌
     public Action selectAction() throws IOException {
-        // 每次行动重新组建手牌
-        this.deck = new Deck();
-        // 获得装备卡槽
-        this.equipmentSet.setEquiomentCards(deck);
-        // 组建临时卡组
-        this.behavior.setDeck(deck);
-        return this.behavior.selectAction();
+        return this.behavior.selectAction(null);
     }
+    // 索敌（暂时通用）
     public List<Entity> selectTargetFrom(List<Entity> entities, Action action) {
         return this.behavior.selectTargetFrom(entities, action, this.type);
     }
 
-
-    // 委托equipmentSet
+    // 装备
     public Equipment equip(Equipment equipment) {
-        return equipmentSet.equip(equipment);
+        return null;
     }
+    // 卸下指定部位
     public Equipment unequip(EquipmentSlot slot) {
-        return equipmentSet.unequip(slot);
+        return null;
     }
+    // 获取指定装备栏装备信息
     public Equipment getEquipment(EquipmentSlot slot) {
-        return equipmentSet.getEquipment(slot);
+        return null;
     }
+    // 装备栏是否为空
     public boolean isEquipped(EquipmentSlot slot) {
-        return equipmentSet.isEquipped(slot);
+        return false;
     }
 
     // 角色名
@@ -107,6 +101,7 @@ public class Entity implements EntityInfo {
         return stats.getHP() == 0;
     }
 
+    // 实体快照
     public EntitySnapshot takeSnapshot() {
         EntitySnapshot snapshot = new EntitySnapshot(
             this.name,
