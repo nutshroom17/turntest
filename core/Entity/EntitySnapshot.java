@@ -5,7 +5,8 @@ public record EntitySnapshot(
     String type,
     int HP,
     int ATK,
-    int SHD
+    int SHD,
+    String spawn
 ) {
 
 }

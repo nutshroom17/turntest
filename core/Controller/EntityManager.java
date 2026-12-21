@@ -5,6 +5,7 @@ import java.util.List;
 
 import entity.Entity;
 import entity.EntityPreset;
+import entity.EntitySnapshot;
 import behavior.EnemyBehavior;
 import behavior.PlayerBehavior;
 import console.ConsoleInput;
@@ -12,51 +13,62 @@ import console.ConsoleInput;
 public class EntityManager {
     private ConsoleInput input;
     private final List<Entity> entities;
+    private final Entity player;
     public EntityManager() {
         this.entities = new ArrayList<>();
         this.input = new ConsoleInput();
-
-        this.entities.add(new Entity(
+        player = new Entity(
             "You",
             EntityPreset.WITCH,
             new PlayerBehavior(this.input)
-        ));
-        this.entities.add(new Entity(
-            "Slime",
-            EntityPreset.MONSTER,
-            new EnemyBehavior()
-        ));
-        this.entities.add(new Entity(
-            "Goblin",
-            EntityPreset.MONSTER,
-            new EnemyBehavior()
-        ));
+        );
+        this.entities.add(player);
     }
 
-    // 目前只能取第一组战斗
-    public Entity getActor() {
-        for(Entity entity : entities) {
-            if(entity != null) {
-                return entity;
-            }
-        }
-        throw new IllegalArgumentException("No entity.");
+    private void clean() {
+        this.player.heal(999);
+        this.entities.removeIf(e -> e.isDead() && !e.getType().equals("player"));
+    }
+
+    public EntityManager firstRound() {
+        clean();
+        this.entities.add(new Entity(
+            "Alien",
+            EntityPreset.ALIEN,
+            new EnemyBehavior()
+        ));
+        return this;
+    }
+
+    public EntityManager secondRound() {
+        clean();
+        this.entities.add(new Entity(
+            "Demon King",
+            EntityPreset.DEMON_KING,
+            new EnemyBehavior()
+        ));
+        return this;
     }
 
     public List<Entity> getEntities() {
         return this.entities;
     }
 
-    public boolean isPlayerDead(Entity e) {
-        if(e.getType().equals("player") && e.getHP() == 0) {
-            return true;
-        }
-        return false;
+    public List<EntitySnapshot> getSnapshots() {
+        List<EntitySnapshot> snapshots = this.entities.stream()
+        .map(Entity::takeSnapshot)
+        .toList();
+        return List.copyOf(snapshots);
     }
-    public boolean isTargetDead(Entity e) {
-        if(!e.getType().equals("player") && e.getHP() == 0) {
-            return true;
-        }
-        return false;
+
+    public List<EntitySnapshot> getEnemies() {
+        // List.Of / copyOf 不可变
+        List<EntitySnapshot> enemies = new ArrayList<>(getSnapshots());
+        enemies.removeIf(e -> e.type().equals("player"));
+        return List.copyOf(enemies);
+    }
+
+    public EntitySnapshot getPlayer() {
+        return this.player.takeSnapshot();
     }
 }

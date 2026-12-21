@@ -11,11 +11,13 @@ import console.CombatOption;
 
 public class Entity implements EntityInfo {
     private final EntityStats stats;
+    private final EntityPreset preset;
     private String name;
     private String type;
     private Behavior behavior;
     public Entity(String name, EntityPreset preset, Behavior behavior) {
         this.name = name;
+        this.preset = preset;
         this.type = preset.getType();
         // 以后可以传入成长属性，装备等
         this.stats = new EntityStats(preset);
@@ -83,7 +85,8 @@ public class Entity implements EntityInfo {
             this.type,
             this.stats.getHP(),
             this.stats.getATK(),
-            this.stats.getSHD()
+            this.stats.getSHD(),
+            this.preset.getSpawn()
         );
         return snapshot;
     }

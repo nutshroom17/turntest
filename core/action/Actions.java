@@ -88,7 +88,7 @@ public class Actions {
         )
     );
 
-    public static final Action SHEILD_ATTACK = register(
+    public static final Action SHIELD_ATTACK = register(
         "shield_attack",
         "shield attack",
         new ActionEffect()
@@ -108,9 +108,9 @@ public class Actions {
         )
     );
 
-    public static final Action SHEILD_IMPACT = register(
-        "gain_impact",
-        "gain impact",
+    public static final Action SHIELD_IMPACT = register(
+        "shield_impact",
+        "shield impact",
         new ActionEffect()
         .addEffect(
             (a, r) -> a.SHD(),
@@ -150,7 +150,7 @@ public class Actions {
         // 加入注册表
         ACTION_TEMPLATE.put(id, action);
         return action;
-    } 
+    }
 
     public static Action getById(String id) {
         return ACTION_TEMPLATE.get(id);

@@ -26,10 +26,10 @@ public class Deck {
         this.add(Actions.GAIN_SHIELD);
         this.add(Actions.GOD_BLESSING);
         this.add(Actions.GOD_BLESSING);
-        this.add(Actions.SHEILD_ATTACK);
-        this.add(Actions.SHEILD_ATTACK);
-        this.add(Actions.SHEILD_ATTACK);
-        this.add(Actions.SHEILD_IMPACT);
+        this.add(Actions.SHIELD_ATTACK);
+        this.add(Actions.SHIELD_ATTACK);
+        this.add(Actions.SHIELD_ATTACK);
+        this.add(Actions.SHIELD_IMPACT);
     }
 
     public int size() {
