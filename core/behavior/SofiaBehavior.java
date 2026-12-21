@@ -16,11 +16,10 @@ import java.io.IOException;
 
 public class SofiaBehavior implements Behavior {
     private final ConsoleInput input;
-    private Deck deck;
     private String name;
     public SofiaBehavior(ConsoleInput input) {
         this.input = input;
-        this.deck = new Deck();
+
     }
     @Override
     public SofiaBehavior setName(String name) {

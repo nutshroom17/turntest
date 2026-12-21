@@ -55,4 +55,20 @@ public class Danjon3Remaster {
             return false;
         }
     }
+    public boolean scenario3() {
+        try {
+            List<EntitySnapshot> enemies = this.entityManager.getEnemies();
+            for(EntitySnapshot e : enemies) {
+                System.out.println("The " + e.name() + " appeared.");
+                Thread.sleep(1500);
+                if(!e.spawn().equals("")) {
+                    System.out.println(e.spawn());
+                    Thread.sleep(1500);
+                }
+            }
+            return true;
+        } catch(InterruptedException e) {
+            return false;
+        }
+    }
 }

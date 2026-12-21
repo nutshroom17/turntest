@@ -21,7 +21,7 @@ public class Actions {
         "common attack",
         new ActionEffect()
         .addEffect(
-            (a, r) -> a.ATK() + 2,
+            (a, r) -> a.ATK() + 3,
             1,
             1,
             EffectType.DAMAGE,
@@ -34,8 +34,20 @@ public class Actions {
         "heavy attack",
         new ActionEffect()
         .addEffect(
-            (a, r) -> a.ATK() + 4,
+            (a, r) -> a.ATK() + 5,
             1,
+            1,
+            EffectType.DAMAGE,
+            Recipient.TARGET
+        )
+    );
+    public static final Action SWEEP = register(
+        "sweep",
+        "sweep",
+        new ActionEffect()
+        .addEffect(
+            (a, r) -> a.ATK() + 2,
+            3,
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
@@ -60,15 +72,15 @@ public class Actions {
         "god blessing",
         new ActionEffect()
         .addEffect(
-            (a, r) -> a.ATK() + 2,
-            99,
-            1,
+            (a, r) -> a.ATK() + 1,
+            3,
+            2,
             EffectType.HEALING,
             Recipient.ACTOR
         )
         .addEffect(
-            (a, r) -> a.ATK() + 1,
-            2,
+            (a, r) -> a.ATK() + 2,
+            1,
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
@@ -93,14 +105,14 @@ public class Actions {
         "shield attack",
         new ActionEffect()
         .addEffect(
-            (a, r) -> a.ATK() + 1,
+            (a, r) -> a.ATK() + 2,
             1,
             1,
             EffectType.DAMAGE,
             Recipient.TARGET
         )
         .addEffect(
-            (a, r) -> 2,
+            (a, r) -> 1,
             1,
             1,
             EffectType.SHIELD_UP,

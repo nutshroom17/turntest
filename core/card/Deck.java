@@ -13,10 +13,10 @@ public class Deck {
     private List<Action> cards;
     public Deck() {
         this.cards = new ArrayList<>();
-        build();
+        init();
     }
 
-    public void build() {
+    private void init() {
         // Action RAILGUN = new Action(
         //     "rail_gun",
         //     "railgun",

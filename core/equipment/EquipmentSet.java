@@ -40,4 +40,30 @@ public class EquipmentSet {
             }
         });
     }
+
+    public EquipmentStats getBonusStats() {
+        int totalHP = 0;
+        int totalATK = 0;
+        int totalSHD = 0;
+        for (Equipment equipment : equipped.values()) {
+            totalHP += equipment.getStats().bonusHP();
+            totalATK += equipment.getStats().bonusATK();
+            totalSHD += equipment.getStats().bonusSHD();
+        }
+        return new EquipmentStats(totalHP, totalATK, totalSHD);
+    }
+    public int getBonusATK() {
+        int total = 0;
+        for (Equipment equipment : equipped.values()) {
+            total += equipment.getStats().bonusATK();
+        }
+        return total;
+    }
+    public int getBonusSHD() {
+        int total = 0;
+        for (Equipment equipment : equipped.values()) {
+            total += equipment.getStats().bonusSHD();
+        }
+        return total;
+    }
 }

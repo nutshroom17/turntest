@@ -14,11 +14,12 @@ import behavior.SofiaBehavior;
 import console.ConsoleInput;
 import equipment.Equipment;
 import equipment.Equipments;
+import equipment.Equipment.EquipmentSlot;
 
 public class EntityManager {
     private ConsoleInput input;
     private final List<Entity> entities;
-    private final Entity player;
+    private final Sofia player;
     public EntityManager() {
         this.entities = new ArrayList<>();
         this.input = new ConsoleInput();
@@ -37,13 +38,26 @@ public class EntityManager {
         this.entities.removeIf(e -> e.isDead() && !e.getType().equals("player"));
     }
 
-    public EntityManager firstRound() {
+    public EntityManager round1() {
         clean();
         recoverPlayer();
 
-        Equipment mrQuin = new Equipment(Equipments.DARK_SWORD);
-        mrQuin.insert(Actions.RAILGUN);
-        player.equip(mrQuin);
+        this.entities.add(new Enemy(
+            "Slime",
+            EntityPreset.MONSTER,
+            new EnemyBehavior()
+        ));
+        return this;
+    }
+
+    public EntityManager round2() {
+        clean();
+
+        Equipment myHat = new Equipment(Equipments.COMMON_WITCH_HAT);
+        myHat.insert(Actions.HEALING);
+        player.equip(myHat);
+
+        recoverPlayer();
 
         this.entities.add(new Enemy(
             "Alien",
@@ -53,14 +67,33 @@ public class EntityManager {
         return this;
     }
 
-    public EntityManager secondRound() {
+    public EntityManager round3() {
         clean();
+
+        player.getEquipment(EquipmentSlot.HEAD)
+        .remove(Actions.HEALING);
+
+        player.getEquipment(EquipmentSlot.HEAD)
+        .insert(Actions.GOD_BLESSING);
+
+        Equipment mrQuin = new Equipment(Equipments.DARK_SWORD);
+        mrQuin.insert(Actions.SWEEP);
+        player.equip(mrQuin);
+
         recoverPlayer();
+        
         this.entities.add(new Enemy(
             "Demon King",
             EntityPreset.DEMON_KING,
             new EnemyBehavior()
         ));
+
+        this.entities.add(new Enemy(
+            "Goblin",
+            EntityPreset.MONSTER,
+            new EnemyBehavior()
+        ));
+
         return this;
     }
 

@@ -18,6 +18,11 @@ public class Equipments {
             EquipmentSlot.WEAPON,
             new ArrayList<>(
                 List.of(1)
+            ),
+            new EquipmentStats(
+                0,
+                2,
+                2
             )
         )
     );
@@ -29,9 +34,15 @@ public class Equipments {
             EquipmentSlot.HEAD,
             new ArrayList<>(
                 List.of(1)
+            ),
+            new EquipmentStats(
+                3,
+                0,
+                1
             )
         )
     );
+    
     public static final EquipmentDefinition DARK_SWORD = register(
         new EquipmentDefinition(
             "22",
@@ -39,6 +50,11 @@ public class Equipments {
             EquipmentSlot.WEAPON,
             new ArrayList<>(
                 List.of(1)
+            ),
+            new EquipmentStats(
+                2,
+                2,
+                0
             )
         )
     );

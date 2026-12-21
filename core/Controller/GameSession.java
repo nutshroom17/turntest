@@ -16,12 +16,16 @@ public class GameSession {
     public void startStage() {
         switch (stage) {
             case 1 -> {
-                entityManager.firstRound();
+                entityManager.round1();
                 scenario.scenario1();
             }
             case 2 -> {
-                entityManager.secondRound();
+                entityManager.round2();
                 scenario.scenario2();
+            }
+            case 3 -> {
+                entityManager.round3();
+                scenario.scenario3();
             }
             default -> throw new IllegalStateException();
         }
@@ -34,6 +38,6 @@ public class GameSession {
 
     // 所有关卡清空
     public boolean isClear() {
-        return stage > 2;
+        return stage > 3;
     }
 }

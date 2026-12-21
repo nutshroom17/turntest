@@ -3,16 +3,18 @@ package entity;
     // 只读接口
 public interface EntityInfo {
     
-    public String getName();
+    String getName();
 
-    public String getType();
+    String getType();
     
-    public int getHP();
+    int getHP();
 
-    public int getATK();
+    int getMaxHP();
 
-    public int getSHD();
+    int getATK();
 
-    public boolean isDead();
+    int getSHD();
+
+    boolean isDead();
 
 }

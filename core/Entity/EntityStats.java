@@ -1,8 +1,11 @@
 package entity;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import equipment.Equipment.*;
 
 public class EntityStats {
     private final int MaxSHD = 99;
@@ -28,6 +31,7 @@ public class EntityStats {
         shieldDamages.put("SHD_DMG", actualDamage);
         return Map.copyOf(shieldDamages);
     }
+
     public Map<String, Integer> takeDamage(int damage) {
         Map<String, Integer> damages = new HashMap<>();
         int calculatedDamage = Math.max(damage, 0);
@@ -44,10 +48,10 @@ public class EntityStats {
         return Map.copyOf(damages);
     }
 
-    public Map<String, Integer> heal(int healing) {
+    public Map<String, Integer> heal(int healing, int enhancedHP) {
         Map<String, Integer> healings = new HashMap<>();
         int calculatedHealing = Math.max(healing, 0);
-        int actualHealing = Math.min(calculatedHealing, MaxHP - HP);
+        int actualHealing = Math.min(calculatedHealing, enhancedHP - HP);
         this.HP += actualHealing;
         healings.put("HEAL", actualHealing);
         return Map.copyOf(healings);
@@ -61,6 +65,13 @@ public class EntityStats {
         shields.put("SHD_UP", actualShieldUp);
         return Map.copyOf(shields);
     }
+
+    // HP修正
+    public void adaptHP(int currentMaxHP) {
+        if(this.HP > currentMaxHP) {
+            HP = currentMaxHP;
+        }
+    }
     public int getHP() {
         return HP;
     }
@@ -71,6 +82,9 @@ public class EntityStats {
 
     public int getSHD() {
         return SHD;
+    }
+    public int getMaxHP() {
+        return MaxHP;
     }
 
     // public void setSHD(int SHD) {

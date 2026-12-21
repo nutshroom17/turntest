@@ -10,12 +10,10 @@ import equipment.EquipmentSet;
 import equipment.Equipment.EquipmentSlot;
 
 public class Sofia extends Entity {
-    private Behavior behavior;
     private EquipmentSet equipmentSet;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
-        this.behavior = behavior.setName(name);
     }
 
     @Override
@@ -23,7 +21,7 @@ public class Sofia extends Entity {
         // 每次行动重新组建手牌
         Deck deck = buildDeck();
         // 传入临时卡组
-        return this.behavior.selectAction(deck);
+        return getBehavior().selectAction(deck);
     }
 
     // 构建临时卡组
@@ -35,15 +33,35 @@ public class Sofia extends Entity {
 
     // 委托equipmentSet
     public Equipment equip(Equipment equipment) {
-        return equipmentSet.equip(equipment);
+        Equipment equiped = equipmentSet.equip(equipment);
+        super.adaptHP(getMaxHP());
+        return equiped;
     }
     public Equipment unequip(EquipmentSlot slot) {
-        return equipmentSet.unequip(slot);
+        Equipment unequiped = equipmentSet.unequip(slot);
+        super.adaptHP(getMaxHP());
+        return unequiped;
     }
     public Equipment getEquipment(EquipmentSlot slot) {
         return equipmentSet.getEquipment(slot);
     }
     public boolean isEquipped(EquipmentSlot slot) {
         return equipmentSet.isEquipped(slot);
+    }
+
+    @Override
+    public int getMaxHP() {
+        return super.getMaxHP() + equipmentSet.getBonusStats().bonusHP();
+    }
+
+    @Override
+    public int getATK() {
+        return super.getATK() + equipmentSet.getBonusStats().bonusATK();
+    }
+
+    @Override
+    public int getSHD() {
+        // 今后要不要区分临时盾和半永久盾？
+        return super.getSHD() + equipmentSet.getBonusStats().bonusSHD();
     }
 }

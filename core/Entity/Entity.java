@@ -15,7 +15,7 @@ public abstract class Entity implements EntityInfo {
     private final EntityPreset preset;
     private String name;
     private String type;
-    private Behavior behavior;
+    protected Behavior behavior;
     public Entity(String name, EntityPreset preset, Behavior behavior) {
         this.name = name;
         this.preset = preset;
@@ -30,7 +30,7 @@ public abstract class Entity implements EntityInfo {
     }
     // 获得治疗
     public Map<String, Integer> heal(int healing) {
-        return stats.heal(healing);
+        return stats.heal(healing, getMaxHP());
     }
     // 获得护盾
     public Map<String, Integer> shieldUp(int healing) {
@@ -53,22 +53,9 @@ public abstract class Entity implements EntityInfo {
     public List<Entity> selectTargetFrom(List<Entity> entities, Action action) {
         return this.behavior.selectTargetFrom(entities, action, this.type);
     }
-
-    // 装备
-    public Equipment equip(Equipment equipment) {
-        return null;
-    }
-    // 卸下指定部位
-    public Equipment unequip(EquipmentSlot slot) {
-        return null;
-    }
-    // 获取指定装备栏装备信息
-    public Equipment getEquipment(EquipmentSlot slot) {
-        return null;
-    }
-    // 装备栏是否为空
-    public boolean isEquipped(EquipmentSlot slot) {
-        return false;
+    // HP修正
+    public void adaptHP(int currentMaxHP) {
+        this.stats.adaptHP(currentMaxHP);
     }
 
     // 角色名
@@ -85,6 +72,11 @@ public abstract class Entity implements EntityInfo {
     @Override
     public int getHP() {
         return stats.getHP();
+    }
+
+    @Override
+    public int getMaxHP() {
+        return stats.getMaxHP();
     }
 
     @Override
