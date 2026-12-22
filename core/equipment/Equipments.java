@@ -3,11 +3,13 @@ package equipment;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import entity.sofia.BonusStats;
+
 import java.util.HashMap;
 
 import equipment.Equipment.EquipmentDefinition;
 import equipment.Equipment.EquipmentSlot;
-import entity.stats.BonusStats;
 
 public class Equipments {
     public static final Map<String, EquipmentDefinition> EQUIP_TEMPLATE = new HashMap<>();

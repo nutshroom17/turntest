@@ -1,4 +1,4 @@
-package behavior;
+package entity.sofia;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -9,6 +9,7 @@ import console.ConsoleInput;
 import console.CombatOption;
 import action.Action;
 import card.Deck;
+import entity.Behavior;
 import entity.Entity;
 import equipment.EquipmentSet;
 
@@ -35,8 +36,7 @@ public class SofiaBehavior implements Behavior {
     @Override
     public Action selectAction(Deck deck) throws IOException {
         this.input.setName(this.name);
-        List<Action> hands = deck.draw(3);
-        
+        List<Action> hands = deck.draw(10);
         return this.input.selectCard(hands);
     };
     @Override

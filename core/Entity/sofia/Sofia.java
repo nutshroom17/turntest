@@ -1,35 +1,44 @@
-package entity;
+package entity.sofia;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import action.Action;
-import behavior.Behavior;
 import card.Deck;
 import equipment.Equipment;
 import equipment.EquipmentSet;
 import equipment.Equipment.EquipmentSlot;
-import entity.stats.BonusStats;
+import entity.Behavior;
+import entity.Entity;
+import entity.data.EntityPreset;
 
 public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
+    private Deck deck;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
+        this.deck = new Deck();
     }
 
     @Override
     public Action selectAction() throws IOException {
-        // 每次行动重新组建手牌
-        Deck deck = buildDeck();
-        // 传入临时卡组
         return getBehavior().selectAction(deck);
     }
 
-    // 构建临时卡组
-    private Deck buildDeck() {
-        Deck deck = new Deck();
-        this.equipmentSet.addCardsTo(deck);
-        return deck;
+    public void addCard(Action card) {
+        this.deck.add(card);
+    }
+
+    public void removeCard(Action card) {
+        this.deck.remove(card);
+    }
+
+    @Override
+    public void recover() {
+        super.recover();
+        this.deck.buildDrawPile();;
     }
 
     // 委托equipmentSet

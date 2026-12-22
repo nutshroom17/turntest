@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import action.ActionEffect.EffectType;
-import entity.EntitySnapshot;
+import entity.data.EntitySnapshot;
 
 public class Result {
 

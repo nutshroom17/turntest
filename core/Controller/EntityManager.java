@@ -3,14 +3,15 @@ package controller;
 import java.util.ArrayList;
 import java.util.List;
 
+import action.Action;
 import action.Actions;
 import entity.Entity;
-import entity.Sofia;
-import entity.Enemy;
-import entity.EntityPreset;
-import entity.EntitySnapshot;
-import behavior.EnemyBehavior;
-import behavior.SofiaBehavior;
+import entity.data.EntityPreset;
+import entity.data.EntitySnapshot;
+import entity.enemy.Enemy;
+import entity.enemy.EnemyBehavior;
+import entity.sofia.Sofia;
+import entity.sofia.SofiaBehavior;
 import console.ConsoleInput;
 import equipment.Equipment;
 import equipment.Equipments;
@@ -39,6 +40,10 @@ public class EntityManager {
     }
 
     public EntityManager round1() {
+
+        player.addCard(Actions.COMMON_ATTACK);
+        player.addCard(Actions.SHIELD_ATTACK);
+        player.addCard(Actions.GAIN_SHIELD);
         
         Equipment cheater = new Equipment(Equipments.WOOD_STAFF);
         cheater.insert(Actions.GOD_BLESSING, 1);
@@ -75,6 +80,10 @@ public class EntityManager {
 
     public EntityManager round3() {
         clean();
+
+        player.removeCard(Actions.COMMON_ATTACK);
+
+        player.addCard(Actions.GOD_PUNISHMENT);
 
         player.getEquipment(EquipmentSlot.HEAD)
         .remove(1);

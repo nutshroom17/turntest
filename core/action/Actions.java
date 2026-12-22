@@ -7,7 +7,7 @@ import java.util.Map;
 import action.ActionEffect.EffectType;
 import action.ActionEffect.Recipient;
 import entity.Entity;
-import entity.EntityInfo;
+import entity.data.EntityInfo;
 
 // 沿用物品注册表的设计
 public class Actions {

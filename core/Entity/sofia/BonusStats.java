@@ -1,4 +1,4 @@
-package entity.stats;
+package entity.sofia;
 
 public record BonusStats(
     int bonusHP,

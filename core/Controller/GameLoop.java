@@ -8,7 +8,7 @@ import java.util.List;
 import action.Actions;
 import action.Action;
 import entity.Entity;
-import entity.EntityPreset;
+import entity.data.EntityPreset;
 import combat.CombatSystem;
 import console.ActionOption;
 import console.CombatOption;

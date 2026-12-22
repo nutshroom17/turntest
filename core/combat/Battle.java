@@ -13,8 +13,8 @@ import console.CombatOption;
 import action.ActionEffectInfo;
 import action.Actions;
 import entity.Entity;
-import entity.EntityInfo;
-import entity.EntitySnapshot;
+import entity.data.EntityInfo;
+import entity.data.EntitySnapshot;
 import combat.Result.CombatResult;
 import combat.Result.EffectResult;
 

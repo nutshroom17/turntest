@@ -1,4 +1,4 @@
-package entity;
+package entity.data;
 
     // 只读接口
 public interface EntityInfo {

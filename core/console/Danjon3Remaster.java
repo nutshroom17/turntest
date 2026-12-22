@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import controller.EntityManager;
-import entity.EntitySnapshot;
 import entity.Entity;
+import entity.data.EntitySnapshot;
 
 public class Danjon3Remaster {
     EntityManager entityManager;

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 import action.Action;
+import action.Actions;
 
 public class ConsoleInput {
     BufferedReader reader;
@@ -116,6 +117,12 @@ public class ConsoleInput {
 
     public Action selectCard(List<Action> hands) throws IOException {
         while(true) {
+            if(hands.isEmpty()) {
+                System.out.println("===============");
+                System.out.println("Nothing can do.");
+                System.out.println("===============");
+                return Actions.EMPTY;
+            }
             // 获取手牌列表
             System.out.println("===============");
             System.out.println("[?] choose action for " + name);

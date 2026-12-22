@@ -2,9 +2,8 @@ package console;
 
 import combat.Result.CombatResult;
 import combat.Result.EffectResult;
-
-import entity.EntityInfo;
-import entity.EntitySnapshot;
+import entity.data.EntityInfo;
+import entity.data.EntitySnapshot;
 
 public class ConsoleOut {
 

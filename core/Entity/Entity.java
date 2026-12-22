@@ -5,13 +5,15 @@ import java.util.List;
 import java.util.Map;
 
 import action.Action;
-import behavior.Behavior;
 import console.CombatOption;
-import entity.stats.EntityStats;
 import equipment.Equipment;
 import equipment.Equipment.EquipmentSlot;
 import equipment.EquipmentSet;
-import entity.stats.BonusStats;
+import entity.data.EntityInfo;
+import entity.data.EntityPreset;
+import entity.data.EntitySnapshot;
+import entity.data.EntityStats;
+import entity.sofia.BonusStats;
 
 public abstract class Entity implements EntityInfo {
     private final EntityStats stats;

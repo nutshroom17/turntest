@@ -1,4 +1,4 @@
-package behavior;
+package entity.enemy;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -8,6 +8,7 @@ import console.CombatOption;
 import action.Action;
 import action.Actions;
 import card.Deck;
+import entity.Behavior;
 import entity.Entity;
 import equipment.EquipmentSet;
 

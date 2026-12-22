@@ -8,9 +8,9 @@ import java.util.List;
 
 import equipment.Equipment;
 import equipment.Equipment.EquipmentSlot;
-import entity.stats.BonusStats;
 import action.Action;
 import card.Deck;
+import entity.sofia.BonusStats;
 
 public class EquipmentSet {
 
@@ -34,10 +34,10 @@ public class EquipmentSet {
         return equipped.containsKey(slot);
     }
 
-    public void addCardsTo(Deck deck) {
+    public void addCardsTo(List<Action> cards) {
         equipped.forEach((slot, equepment) -> {
             for(Action card : equepment.getCards()) {
-                deck.add(card);
+                cards.add(card);
             }
         });
     }

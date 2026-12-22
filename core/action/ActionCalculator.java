@@ -1,6 +1,6 @@
 package action;
 
-import entity.EntitySnapshot;
+import entity.data.EntitySnapshot;
 
 @FunctionalInterface
 public interface ActionCalculator {

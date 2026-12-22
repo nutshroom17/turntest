@@ -1,7 +1,6 @@
-package behavior;
+package entity;
 
 import console.CombatOption;
-import entity.Entity;
 import equipment.EquipmentSet;
 
 import java.io.IOException;

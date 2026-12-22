@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import entity.EntityInfo;
-import entity.EntitySnapshot;
+import entity.data.EntityInfo;
+import entity.data.EntitySnapshot;
 
 public record Action(
     String id,

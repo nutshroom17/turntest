@@ -1,4 +1,4 @@
-package entity;
+package entity.data;
 
 public enum EntityPreset {
     WITCH("player", 10, 0, 1, 1, ""),

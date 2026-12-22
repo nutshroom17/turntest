@@ -6,9 +6,8 @@ import java.util.Objects;
 
 import action.Action;
 import action.Actions;
-import entity.stats.BonusStats;
-
 import card.Socket;
+import entity.sofia.BonusStats;
 public class Equipment {
     // 查询确信stats也能表示初始属性
     public enum EquipmentSlot {
@@ -46,7 +45,7 @@ public class Equipment {
         }
     }
 
-    public void insert(Action card, int socketNo) {
+    public boolean insert(Action card, int socketNo) {
         if(card == null) {
             throw new NullPointerException("Invalid card.");
         }
@@ -54,7 +53,7 @@ public class Equipment {
             throw new IllegalArgumentException("No socket here.");
         }
 
-        sockets.get(socketNo - 1).insert(card);
+        return sockets.get(socketNo - 1).insert(card);
     }
 
     // public Action remove(String id) {

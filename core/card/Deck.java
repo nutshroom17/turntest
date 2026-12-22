@@ -10,38 +10,23 @@ import action.ActionEffect.EffectType;
 import action.ActionEffect.Recipient;
 
 public class Deck {
-    private List<Action> cards;
+    private final List<Action> cards;
+    private List<Action> drawPile;
     public Deck() {
         this.cards = new ArrayList<>();
-        init();
+        buildDrawPile();
+        // init();
     }
 
-    private void init() {
-        // Action RAILGUN = new Action(
-        //     "rail_gun",
-        //     "railgun",
-        //     new ActionEffect()
-        //     .addEffect((e, r) -> 32767, 1, 1, EffectType.DAMAGE, Recipient.TARGET)
-        // );
-        // this.add(RAILGUN);
-        // this.add(RAILGUN);
-        // this.add(RAILGUN);
-        this.add(Actions.COMMON_ATTACK);
-        // this.add(Actions.COMMON_ATTACK);
-        // this.add(Actions.COMMON_ATTACK);
-        // this.add(Actions.HEAVY_ATTACK);
-        // this.add(Actions.HEALING);
-        // this.add(Actions.HEALING);
-        // this.add(Actions.HEALING);
-        // this.add(Actions.GAIN_SHIELD);
-        // this.add(Actions.GAIN_SHIELD);
-        this.add(Actions.GAIN_SHIELD);
-        // this.add(Actions.GOD_BLESSING);
-        // this.add(Actions.GOD_BLESSING);
-        this.add(Actions.SHIELD_ATTACK);
-        // this.add(Actions.SHIELD_ATTACK);
-        // this.add(Actions.SHIELD_ATTACK);
-        // this.add(Actions.SHIELD_IMPACT);
+    // private void init() {
+    //     this.add(Actions.COMMON_ATTACK);
+    //     this.add(Actions.GAIN_SHIELD);
+    //     this.add(Actions.SHIELD_ATTACK);
+    // }
+
+    public void buildDrawPile() {
+        drawPile = new ArrayList<>(cards);
+        Collections.shuffle(drawPile);
     }
 
     public int size() {
@@ -49,7 +34,14 @@ public class Deck {
     }
 
     public void add(Action action) {
-        this.cards.add(action);
+        cards.add(action);
+    }
+
+    public void remove(Action action) {
+        cards.remove(action);
+        if(drawPile.contains(action)) {
+            drawPile.remove(action);
+        }
     }
 
     public List<Action> getCards() {
@@ -57,12 +49,21 @@ public class Deck {
     }
 
     public List<Action> draw(int size) {
-        if(size <= 0 || size > cards.size()) {
+        if(size <= 0) {
             throw new IllegalArgumentException("Invalid hand size.");
         }
-        List<Action> pool = new ArrayList<>(this.cards);
-        Collections.shuffle(pool);
-        List<Action> hands = pool.subList(0, size);
+        List<Action> hands = new ArrayList<>();
+        
+        while(hands.size() < size) {
+            if(drawPile.isEmpty()) {
+                buildDrawPile();
+                if(drawPile.isEmpty()) break;
+            }
+            int drawnSize = Math.min(size - hands.size(), drawPile.size());
+            List<Action> drawn = this.drawPile.subList(0, drawnSize);
+            hands.addAll(drawn);
+            drawn.clear();
+        }
 
         return List.copyOf(hands);
     }

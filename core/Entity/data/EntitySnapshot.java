@@ -1,4 +1,4 @@
-package entity;
+package entity.data;
 
 public record EntitySnapshot(
     String name,

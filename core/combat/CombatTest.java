@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import action.Actions;
 import console.ConsoleInput;
 import entity.Entity;
-import entity.EntityPreset;
+import entity.data.EntityPreset;
 
 // public class CombatTest {
 //     public static void main(String[] args) {

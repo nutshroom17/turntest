@@ -1,11 +1,11 @@
-package entity.stats;
+package entity.data;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import entity.EntityPreset;
+import entity.sofia.BonusStats;
 
 public class EntityStats {
     private final int MaxSHD = 99;
