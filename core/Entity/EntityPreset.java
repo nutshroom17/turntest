@@ -1,7 +1,7 @@
 package entity;
 
 public enum EntityPreset {
-    WITCH("player", 10, 1, 1, 1, ""),
+    WITCH("player", 10, 0, 1, 1, ""),
     MONSTER("enemy",5, 0, 0, 0,""),
     ALIEN("enemy",7, 1, 0, 0,"It seems like not T**opi."),
     DEMON_KING("enemy",10, 2, 2, 0,"Your Daddy right here is The Demon King!"),

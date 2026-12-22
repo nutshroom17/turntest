@@ -9,18 +9,43 @@ import equipment.Equipment.*;
 
 public class EntityStats {
     private final int MaxSHD = 99;
-    private final int MaxHP;
+    private EntityPreset preset;
+    private int MaxHP;
     private int HP;
     private int ATK;
     private int SHD;
     private int speed;
+    private int initialSHD;
 
     public EntityStats(EntityPreset preset) {
-        MaxHP = preset.getBaseHP();
+        this.preset = preset;
+        this.MaxHP = preset.getBaseHP();
         this.HP = preset.getBaseHP();
         this.ATK = preset.getBaseATK();
         this.SHD = preset.getBaseSHD();
         this.speed = preset.getBaseSpeed();
+        this.initialSHD = 0;
+    }
+
+    public void adaptBonus(BonusStats bonusStats){
+        // 半永久属性
+        MaxHP = Math.max(preset.getBaseHP() + bonusStats.bonusHP(), 1);
+        ATK = preset.getBaseATK() + bonusStats.bonusATK();
+        initialSHD = bonusStats.bonusSHD();
+
+        // 临时属性
+        if(HP > MaxHP) {
+            HP = MaxHP;
+        }
+        SHD = preset.getBaseSHD() + initialSHD;
+        if(SHD > MaxSHD) {
+            SHD = MaxSHD;
+        }
+    }
+
+    public void recover() {
+        HP = MaxHP;
+        SHD = preset.getBaseSHD() + initialSHD;
     }
 
     public Map<String, Integer> removeSHD(int shieldDamage) {
@@ -48,10 +73,10 @@ public class EntityStats {
         return Map.copyOf(damages);
     }
 
-    public Map<String, Integer> heal(int healing, int enhancedHP) {
+    public Map<String, Integer> heal(int healing) {
         Map<String, Integer> healings = new HashMap<>();
         int calculatedHealing = Math.max(healing, 0);
-        int actualHealing = Math.min(calculatedHealing, enhancedHP - HP);
+        int actualHealing = Math.min(calculatedHealing, MaxHP - HP);
         this.HP += actualHealing;
         healings.put("HEAL", actualHealing);
         return Map.copyOf(healings);
@@ -66,12 +91,6 @@ public class EntityStats {
         return Map.copyOf(shields);
     }
 
-    // HP修正
-    public void adaptHP(int currentMaxHP) {
-        if(this.HP > currentMaxHP) {
-            HP = currentMaxHP;
-        }
-    }
     public int getHP() {
         return HP;
     }

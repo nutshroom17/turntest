@@ -19,7 +19,7 @@ public class Equipments {
             new ArrayList<>(
                 List.of(1)
             ),
-            new EquipmentStats(
+            new BonusStats(
                 0,
                 2,
                 2
@@ -35,7 +35,7 @@ public class Equipments {
             new ArrayList<>(
                 List.of(1)
             ),
-            new EquipmentStats(
+            new BonusStats(
                 3,
                 0,
                 1
@@ -51,10 +51,26 @@ public class Equipments {
             new ArrayList<>(
                 List.of(1)
             ),
-            new EquipmentStats(
+            new BonusStats(
                 2,
                 2,
                 0
+            )
+        )
+    );
+
+    public static final EquipmentDefinition DOMINATOR = register(
+        new EquipmentDefinition(
+            "32767",
+            "dominator",
+            EquipmentSlot.WEAPON,
+            new ArrayList<>(
+                List.of(1)
+            ),
+            new BonusStats(
+                999,
+                999,
+                999
             )
         )
     );

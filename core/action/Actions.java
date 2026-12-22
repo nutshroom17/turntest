@@ -75,15 +75,15 @@ public class Actions {
             (a, r) -> a.ATK() + 1,
             3,
             2,
-            EffectType.HEALING,
-            Recipient.ACTOR
+            EffectType.DAMAGE,
+            Recipient.TARGET
         )
         .addEffect(
             (a, r) -> a.ATK() + 2,
             1,
             1,
-            EffectType.DAMAGE,
-            Recipient.TARGET
+            EffectType.HEALING,
+            Recipient.ACTOR
         )
     );
 

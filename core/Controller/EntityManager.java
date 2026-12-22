@@ -40,7 +40,11 @@ public class EntityManager {
 
     public EntityManager round1() {
         clean();
-        recoverPlayer();
+        player.recover();
+
+        Equipment cheater = new Equipment(Equipments.DOMINATOR);
+        cheater.insert(Actions.RAILGUN);
+        player.equip(cheater);
 
         this.entities.add(new Enemy(
             "Slime",
@@ -53,11 +57,13 @@ public class EntityManager {
     public EntityManager round2() {
         clean();
 
+        player.unequip(EquipmentSlot.WEAPON);
+
         Equipment myHat = new Equipment(Equipments.COMMON_WITCH_HAT);
         myHat.insert(Actions.HEALING);
         player.equip(myHat);
 
-        recoverPlayer();
+        player.recover();
 
         this.entities.add(new Enemy(
             "Alien",
@@ -80,7 +86,7 @@ public class EntityManager {
         mrQuin.insert(Actions.SWEEP);
         player.equip(mrQuin);
 
-        recoverPlayer();
+        player.recover();
         
         this.entities.add(new Enemy(
             "Demon King",

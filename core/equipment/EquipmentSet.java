@@ -41,7 +41,7 @@ public class EquipmentSet {
         });
     }
 
-    public EquipmentStats getBonusStats() {
+    public BonusStats getBonusStats() {
         int totalHP = 0;
         int totalATK = 0;
         int totalSHD = 0;
@@ -50,7 +50,7 @@ public class EquipmentSet {
             totalATK += equipment.getStats().bonusATK();
             totalSHD += equipment.getStats().bonusSHD();
         }
-        return new EquipmentStats(totalHP, totalATK, totalSHD);
+        return new BonusStats(totalHP, totalATK, totalSHD);
     }
     public int getBonusATK() {
         int total = 0;

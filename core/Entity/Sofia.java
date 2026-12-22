@@ -34,12 +34,17 @@ public class Sofia extends Entity {
     // 委托equipmentSet
     public Equipment equip(Equipment equipment) {
         Equipment equiped = equipmentSet.equip(equipment);
-        super.adaptHP(getMaxHP());
+        // 穿上装备重新计算属性
+        resetBonusStats(equipmentSet.getBonusStats());
+        // 测试用log
+        System.out.println(equipment.getName());
+        System.out.println(equipmentSet.getBonusStats());
         return equiped;
     }
     public Equipment unequip(EquipmentSlot slot) {
         Equipment unequiped = equipmentSet.unequip(slot);
-        super.adaptHP(getMaxHP());
+        // 卸下装备重新计算属性
+        resetBonusStats(equipmentSet.getBonusStats());
         return unequiped;
     }
     public Equipment getEquipment(EquipmentSlot slot) {
@@ -49,19 +54,19 @@ public class Sofia extends Entity {
         return equipmentSet.isEquipped(slot);
     }
 
-    @Override
-    public int getMaxHP() {
-        return super.getMaxHP() + equipmentSet.getBonusStats().bonusHP();
-    }
+    // @Override
+    // public int getMaxHP() {
+    //     return super.getMaxHP() + equipmentSet.getBonusStats().bonusHP();
+    // }
 
-    @Override
-    public int getATK() {
-        return super.getATK() + equipmentSet.getBonusStats().bonusATK();
-    }
+    // @Override
+    // public int getATK() {
+    //     return super.getATK() + equipmentSet.getBonusStats().bonusATK();
+    // }
 
-    @Override
-    public int getSHD() {
-        // 今后要不要区分临时盾和半永久盾？
-        return super.getSHD() + equipmentSet.getBonusStats().bonusSHD();
-    }
+    // @Override
+    // public int getSHD() {
+    //     // 今后要不要区分临时盾和半永久盾？
+    //     return super.getSHD() + equipmentSet.getBonusStats().bonusSHD();
+    // }
 }

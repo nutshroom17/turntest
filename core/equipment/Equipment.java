@@ -8,13 +8,14 @@ import action.Action;
 import action.Actions;
 public class Equipment {
     // 查询确信stats也能表示初始属性
-    public record EquipmentStats(
+    public record BonusStats(
         int bonusHP,
         int bonusATK,
         int bonusSHD
     ) {
-        public EquipmentStats {
-            if (bonusATK < 0 || bonusSHD < 0) throw new IllegalArgumentException("Invalid equipment stats");
+        public static final BonusStats EMPTY = new BonusStats(0, 0, 0);
+        public BonusStats {
+            if (bonusSHD < 0) throw new IllegalArgumentException("Invalid equipment stats");
         }
     }
     public enum EquipmentSlot {
@@ -22,12 +23,13 @@ public class Equipment {
         HEAD
     }
 
+    
     public record EquipmentDefinition(
         String id,
         String name,
         EquipmentSlot slot,
         List<Integer> sockets,
-        EquipmentStats stats
+        BonusStats stats
     ) {
         public EquipmentDefinition {
             if (id == null || id.isBlank()) throw new IllegalArgumentException("Invalid equipment id");
@@ -88,7 +90,7 @@ public class Equipment {
         return List.copyOf(cards);
     }
 
-    public EquipmentStats getStats() {
+    public BonusStats getStats() {
         return definition.stats();
     }
 

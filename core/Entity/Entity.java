@@ -9,16 +9,20 @@ import behavior.Behavior;
 import console.CombatOption;
 import equipment.Equipment;
 import equipment.Equipment.EquipmentSlot;
+import equipment.Equipment.BonusStats;
+import equipment.EquipmentSet;
 
 public abstract class Entity implements EntityInfo {
     private final EntityStats stats;
     private final EntityPreset preset;
     private String name;
     private String type;
-    protected Behavior behavior;
+    private BonusStats bonusStats;
+    private Behavior behavior;
     public Entity(String name, EntityPreset preset, Behavior behavior) {
         this.name = name;
         this.preset = preset;
+        this.bonusStats = BonusStats.EMPTY;
         this.type = preset.getType();
         this.stats = new EntityStats(preset);
         this.behavior = behavior.setName(name);
@@ -30,11 +34,15 @@ public abstract class Entity implements EntityInfo {
     }
     // 获得治疗
     public Map<String, Integer> heal(int healing) {
-        return stats.heal(healing, getMaxHP());
+        return stats.heal(healing);
     }
     // 获得护盾
     public Map<String, Integer> shieldUp(int healing) {
         return stats.shieldUp(healing);
+    }
+    // 刷新状态
+    public void recover() {
+        this.stats.recover();
     }
 
     // 获取行为
@@ -53,9 +61,10 @@ public abstract class Entity implements EntityInfo {
     public List<Entity> selectTargetFrom(List<Entity> entities, Action action) {
         return this.behavior.selectTargetFrom(entities, action, this.type);
     }
-    // HP修正
-    public void adaptHP(int currentMaxHP) {
-        this.stats.adaptHP(currentMaxHP);
+
+    protected void resetBonusStats(BonusStats bonusStats) {
+        this.bonusStats = bonusStats;
+        this.stats.adaptBonus(bonusStats);
     }
 
     // 角色名
