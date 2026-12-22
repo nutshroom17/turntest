@@ -4,11 +4,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import action.Action;
-import card.Deck;
-import equipment.Equipment;
-import equipment.EquipmentSet;
-import equipment.Equipment.EquipmentSlot;
+import asset.card.Deck;
+import asset.definition.ActionDefinition;
+import asset.equipment.Equipment;
+import asset.equipment.EquipmentSet;
+import asset.equipment.Equipment.EquipmentSlot;
+import asset.item.ItemInventory;
 import entity.Behavior;
 import entity.Entity;
 import entity.data.EntityPreset;
@@ -16,24 +17,27 @@ import entity.data.EntityPreset;
 public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
     private Deck deck;
+    // 暂时没有区分战斗状态与非战斗状态
+    private ItemInventory inventory;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
         this.deck = new Deck();
+        this.inventory = new ItemInventory();
         // 初始化装备卡槽加入卡组
         this.equipmentSet.addCardsTo(deck);
     }
 
     @Override
-    public Action selectAction() throws IOException {
+    public ActionDefinition selectAction() throws IOException {
         return getBehavior().selectAction(deck);
     }
 
-    public void addCard(Action card) {
+    public void addCard(ActionDefinition card) {
         this.deck.add(card);
     }
 
-    public void removeCard(Action card) {
+    public void removeCard(ActionDefinition card) {
         this.deck.remove(card);
     }
 
@@ -47,13 +51,17 @@ public class Sofia extends Entity {
     public Equipment equip(Equipment equipment) {
         Equipment replaced = equipmentSet.equip(equipment);
         // 穿上装备重新计算属性
-        resetBonusStats(equipmentSet.getBonusStats());;
-        // 后续监听卡槽插拔
-        equipment.bindDeck(deck);
+        resetBonusStats(equipmentSet.getBonusStats());
+        // 重复穿戴同一装备时不重置绑定
+        if (equipmentSet.getEquipment(equipment.getSlot()) == equipment) {
+            return null;
+        }
         // 替换掉的解绑
         if (replaced != null) {
             replaced.unbindDeck();
         }
+        // 后续监听卡槽插拔
+        equipment.bindDeck(deck);
         // 测试用log
         System.out.println(equipment.getName());
         System.out.println(equipmentSet.getBonusStats());

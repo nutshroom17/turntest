@@ -3,8 +3,11 @@ package controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import action.Action;
-import action.Actions;
+import asset.action.Actions;
+import asset.definition.ActionDefinition;
+import asset.equipment.Equipment;
+import asset.equipment.Equipments;
+import asset.equipment.Equipment.EquipmentSlot;
 import entity.Entity;
 import entity.data.EntityPreset;
 import entity.data.EntitySnapshot;
@@ -13,9 +16,7 @@ import entity.enemy.EnemyBehavior;
 import entity.sofia.Sofia;
 import entity.sofia.SofiaBehavior;
 import console.ConsoleInput;
-import equipment.Equipment;
-import equipment.Equipments;
-import equipment.Equipment.EquipmentSlot;
+import asset.definition.EquipmentDefinition;
 
 public class EntityManager {
     private ConsoleInput input;

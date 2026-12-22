@@ -1,17 +1,17 @@
 package entity;
 
 import console.CombatOption;
-import equipment.EquipmentSet;
 
 import java.io.IOException;
 import java.util.List;
 
-import action.Action;
-import card.Deck;
+import asset.card.Deck;
+import asset.definition.ActionDefinition;
+import asset.equipment.EquipmentSet;
 
 public interface Behavior {
     Behavior setName(String name);
     CombatOption selectCombatOption() throws IOException ;
-    Action selectAction(Deck deck) throws IOException;
-    List<Entity> selectTargetFrom(List<Entity> entities, Action action, String type);
+    ActionDefinition selectAction(Deck deck) throws IOException;
+    List<Entity> selectTargetFrom(List<Entity> entities, ActionDefinition action, String type);
 }

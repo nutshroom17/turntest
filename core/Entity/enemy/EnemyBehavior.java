@@ -1,16 +1,18 @@
 package entity.enemy;
 
 import java.util.List;
+
+import asset.action.Actions;
+import asset.card.Deck;
+import asset.definition.ActionDefinition;
+import asset.equipment.EquipmentSet;
+
 import java.util.ArrayList;
 
 import console.ConsoleInput;
 import console.CombatOption;
-import action.Action;
-import action.Actions;
-import card.Deck;
 import entity.Behavior;
 import entity.Entity;
-import equipment.EquipmentSet;
 
 import java.io.IOException;
 
@@ -28,11 +30,11 @@ public class EnemyBehavior implements Behavior {
         return CombatOption.BATTLE;
     };
     @Override
-    public Action selectAction(Deck deck) throws IOException {
+    public ActionDefinition selectAction(Deck deck) throws IOException {
         return Actions.COMMON_ATTACK;
     };
     @Override
-    public List<Entity> selectTargetFrom(List<Entity> entities, Action action, String type) {
+    public List<Entity> selectTargetFrom(List<Entity> entities, ActionDefinition action, String type) {
         List<Entity> targets = new ArrayList<>();
         for(Entity target : entities) {
             if(!target.getType().equals(type) && !target.isDead()) {

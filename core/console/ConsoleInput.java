@@ -8,8 +8,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import action.Action;
-import action.Actions;
+import asset.action.Actions;
+import asset.definition.ActionDefinition;
 
 public class ConsoleInput {
     BufferedReader reader;
@@ -97,7 +97,7 @@ public class ConsoleInput {
         }
     }
     
-    public Action selectAction() throws IOException {
+    public ActionDefinition selectAction() throws IOException {
         while(true) {
             // 获取 action 列表
             printActionList();
@@ -115,7 +115,7 @@ public class ConsoleInput {
         }
     }
 
-    public Action selectCard(List<Action> hands) throws IOException {
+    public ActionDefinition selectCard(List<ActionDefinition> hands) throws IOException {
         while(true) {
             if(hands.isEmpty()) {
                 System.out.println("===============");

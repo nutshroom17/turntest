@@ -1,7 +1,7 @@
 package console;
 
-import action.Actions;
-import action.Action;
+import asset.action.Actions;
+import asset.definition.ActionDefinition;
 
 public enum ActionOption{
     COMMON_ATTACK("1", Actions.COMMON_ATTACK),
@@ -12,16 +12,16 @@ public enum ActionOption{
     GOD_PUNISHMENT("6", Actions.GOD_PUNISHMENT);
 
     private final String id;
-    private final Action action;
+    private final ActionDefinition action;
 
-    ActionOption(String id, Action action) {
+    ActionOption(String id, ActionDefinition action) {
         this.id = id;
         this.action = action;
     }
     public String getId() {
         return id;
     }
-    public Action getAction() {
+    public ActionDefinition getAction() {
         return action;
     }
     public static ActionOption getById(String id) {

@@ -4,11 +4,11 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import action.Action;
+import asset.definition.ActionDefinition;
+import asset.equipment.Equipment;
+import asset.equipment.EquipmentSet;
+import asset.equipment.Equipment.EquipmentSlot;
 import console.CombatOption;
-import equipment.Equipment;
-import equipment.Equipment.EquipmentSlot;
-import equipment.EquipmentSet;
 import entity.data.EntityInfo;
 import entity.data.EntityPreset;
 import entity.data.EntitySnapshot;
@@ -55,11 +55,11 @@ public abstract class Entity implements EntityInfo {
         return this.behavior.selectCombatOption();
     }
     // 选择卡牌
-    public Action selectAction() throws IOException {
+    public ActionDefinition selectAction() throws IOException {
         return this.behavior.selectAction(null);
     }
     // 索敌（暂时通用）
-    public List<Entity> selectTargetFrom(List<Entity> entities, Action action) {
+    public List<Entity> selectTargetFrom(List<Entity> entities, ActionDefinition action) {
         return this.behavior.selectTargetFrom(entities, action, this.type);
     }
 

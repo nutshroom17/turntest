@@ -1,10 +1,10 @@
-package items;
+package asset.items;
 
 import java.util.Map;
 
-import items.inventory.ItemInventory;
-import items.inventory.ItemInventory.ItemInfo;
-import items.item.Items;
+import asset.item.ItemInventory;
+import asset.item.Items;
+import asset.item.ItemInventory.ItemInfo;
 
 public class InventoryTest {
     public static void main(String[] args) {

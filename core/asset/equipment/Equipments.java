@@ -1,15 +1,15 @@
-package equipment;
+package asset.equipment;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import asset.definition.EquipmentDefinition;
+import asset.equipment.Equipment.EquipmentSlot;
+import effect.Effect;
 import entity.sofia.BonusStats;
 
 import java.util.HashMap;
-
-import equipment.Equipment.EquipmentDefinition;
-import equipment.Equipment.EquipmentSlot;
 
 public class Equipments {
     public static final Map<String, EquipmentDefinition> EQUIP_TEMPLATE = new HashMap<>();
@@ -27,7 +27,8 @@ public class Equipments {
                 0,
                 2,
                 2
-            )
+            ),
+            new Effect()
         )
     );
 
@@ -43,7 +44,8 @@ public class Equipments {
                 3,
                 0,
                 1
-            )
+            ),
+            new Effect()
         )
     );
     
@@ -59,7 +61,8 @@ public class Equipments {
                 5,
                 2,
                 3
-            )
+            ),
+            new Effect()
         )
     );
 
@@ -75,7 +78,8 @@ public class Equipments {
                 999,
                 999,
                 999
-            )
+            ),
+            new Effect()
         )
     );
     private static EquipmentDefinition register(EquipmentDefinition definition) {

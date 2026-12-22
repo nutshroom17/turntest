@@ -1,18 +1,18 @@
-package action;
+package effect;
 
 import java.util.Objects;
 
-import action.ActionEffect.EffectType;
-import action.ActionEffect.Recipient;
+import effect.Effect.EffectType;
+import effect.Effect.Recipient;
 
-public record Effect(
-    ActionCalculator calculator,
+public record EffectDefinition(
+    EffectCalculator calculator,
     int range,
     int times,
     EffectType type,
     Recipient recipient
 ) {
-    public Effect {
+    public EffectDefinition {
         if (range <= 0 || times <= 0) {
             throw new IllegalArgumentException("Invalid effect.");
         }

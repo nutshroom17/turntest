@@ -1,22 +1,19 @@
-package action;
+package asset.definition;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
-import entity.data.EntityInfo;
-import entity.data.EntitySnapshot;
+import effect.EffectInfo;
 
-public record Action(
+public record ActionDefinition (
     String id,
     String name,
     int level,
-    ActionEffectInfo actionEffect
-) {
+    EffectInfo actionEffect
+
+) implements Card {
+    
     // 构造器隐式拥有与组件相同的参数
-    public Action {
+    public ActionDefinition {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Invalid id");
         }

@@ -1,17 +1,17 @@
-package card;
+package asset.card;
 
-import action.Action;
-import action.Actions;
+import asset.action.Actions;
+import asset.definition.ActionDefinition;
 
 public class Socket {
     private final int level;
-    private Action card;
+    private ActionDefinition card;
 
     public Socket(int level) {
         this.level = level;
     }
 
-    public boolean insert(Action card) {
+    public boolean insert(ActionDefinition card) {
         if(card == null) {
             throw new NullPointerException("Invalid card for socket.");
         }
@@ -27,8 +27,8 @@ public class Socket {
         return true;
     }
 
-    public Action remove() {
-        Action removed = this.card;
+    public ActionDefinition remove() {
+        ActionDefinition removed = this.card;
         this.card = null;
         return removed;
     }
@@ -36,7 +36,7 @@ public class Socket {
     public int getLevel() {
         return level;
     }
-    public Action getCard() {
+    public ActionDefinition getCard() {
         return card;
     }
     public boolean isEmpty() {

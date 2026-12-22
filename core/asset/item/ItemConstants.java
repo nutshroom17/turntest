@@ -1,4 +1,4 @@
-package items.item;
+package asset.item;
 
 public class ItemConstants {
     // 暂存场所

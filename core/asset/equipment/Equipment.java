@@ -1,33 +1,21 @@
-package equipment;
+package asset.equipment;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import action.Action;
-import action.Actions;
-import card.Deck;
-import card.Socket;
+import asset.action.Actions;
+import asset.card.Deck;
+import asset.card.Socket;
+import asset.definition.ActionDefinition;
 import entity.sofia.BonusStats;
+import asset.definition.EquipmentDefinition;
+
 public class Equipment {
     // 查询确信stats也能表示初始属性
     public enum EquipmentSlot {
         WEAPON,
         HEAD
-    }
-    public record EquipmentDefinition(
-        String id,
-        String name,
-        EquipmentSlot slot,
-        List<Integer> socketStats,
-        BonusStats stats
-    ) {
-        public EquipmentDefinition {
-            if (id == null || id.isBlank()) throw new IllegalArgumentException("Invalid equipment id");
-            if (name == null || name.isBlank()) throw new IllegalArgumentException("Invalid equipment name");
-            Objects.requireNonNull(slot);
-            socketStats = List.copyOf(socketStats);
-        }
     }
 
     private final EquipmentDefinition definition;
@@ -61,7 +49,7 @@ public class Equipment {
         boundDeck = null;
     }
 
-    public boolean insert(Action card, int socketNo) {
+    public boolean insert(ActionDefinition card, int socketNo) {
         if(card == null) {
             throw new NullPointerException("Invalid card.");
         }
@@ -80,11 +68,11 @@ public class Equipment {
     //     return remove(Actions.getById(id));
     // }
 
-    public Action remove(int socketNo) {
+    public ActionDefinition remove(int socketNo) {
         if(socketNo <= 0 || socketNo > sockets.size()) {
             throw new IllegalArgumentException("No socket here.");
         }
-        Action removed = sockets.get(socketNo - 1).remove();
+        ActionDefinition removed = sockets.get(socketNo - 1).remove();
         if(removed == null) {
             throw new NullPointerException("No card in this socket.");
         }
@@ -95,11 +83,10 @@ public class Equipment {
         return removed;
     }
 
-    public List<Action> removeAll() {
-        List<Action> salvage = new ArrayList<>();
+    public List<ActionDefinition> removeAll() {
+        List<ActionDefinition> salvage = new ArrayList<>();
          for (int i = 0; i < sockets.size(); i++) {
-            Socket removed = sockets.get(i);
-            if(removed != null) {
+            if(!sockets.get(i).isEmpty()) {
                 // 复用remove逻辑
                 salvage.add(remove(i + 1));
             }
@@ -115,8 +102,8 @@ public class Equipment {
         return definition.slot();
     }
 
-    public List<Action> getCards() {
-        List<Action> cards = new ArrayList<>();
+    public List<ActionDefinition> getCards() {
+        List<ActionDefinition> cards = new ArrayList<>();
         for(Socket socket : sockets) {
             if (!socket.isEmpty()) {
                 cards.add(socket.getCard());
@@ -126,13 +113,13 @@ public class Equipment {
     }
 
     public void addCardTo(Deck deck) {
-        for(Action card : getCards()) {
+        for(ActionDefinition card : getCards()) {
             deck.add(card);
         }
     }
 
     public void removeCardFrom(Deck deck) {
-        for(Action card : getCards()) {
+        for(ActionDefinition card : getCards()) {
             deck.remove(card);
         }
     }

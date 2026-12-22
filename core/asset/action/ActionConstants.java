@@ -1,4 +1,4 @@
-package action;
+package asset.action;
 
 public class ActionConstants {
     public static final int COMMON_ATTACK_BASSIC = 1;

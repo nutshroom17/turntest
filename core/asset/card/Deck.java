@@ -1,17 +1,18 @@
-package card;
+package asset.card;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import action.Action;
-import action.ActionEffect;
-import action.Actions;
-import action.ActionEffect.EffectType;
-import action.ActionEffect.Recipient;
+
+import asset.action.Actions;
+import asset.definition.ActionDefinition;
+import effect.Effect;
+import effect.Effect.EffectType;
+import effect.Effect.Recipient;
 
 public class Deck {
-    private final List<Action> cards;
-    private List<Action> drawPile;
+    private final List<ActionDefinition> cards;
+    private List<ActionDefinition> drawPile;
     public Deck() {
         this.cards = new ArrayList<>();
         buildDrawPile();
@@ -26,25 +27,25 @@ public class Deck {
         return cards.size();
     }
 
-    public void add(Action action) {
+    public void add(ActionDefinition action) {
         cards.add(action);
         drawPile.add(action);
     }
 
-    public void remove(Action action) {
+    public void remove(ActionDefinition action) {
         cards.remove(action);
         // drawPile.remove(action);
     }
 
-    public List<Action> getCards() {
+    public List<ActionDefinition> getCards() {
         return List.copyOf(cards);
     }
 
-    public List<Action> draw(int size) {
+    public List<ActionDefinition> draw(int size) {
         if(size <= 0) {
             throw new IllegalArgumentException("Invalid hand size.");
         }
-        List<Action> hands = new ArrayList<>();
+        List<ActionDefinition> hands = new ArrayList<>();
         
         while(hands.size() < size) {
             if(drawPile.isEmpty()) {
@@ -52,7 +53,7 @@ public class Deck {
                 if(drawPile.isEmpty()) break;
             }
             int drawnSize = Math.min(size - hands.size(), drawPile.size());
-            List<Action> drawn = this.drawPile.subList(0, drawnSize);
+            List<ActionDefinition> drawn = this.drawPile.subList(0, drawnSize);
             hands.addAll(drawn);
             drawn.clear();
         }

@@ -1,6 +1,11 @@
-package items.item;
+package asset.item;
 
 import java.util.List;
+
+import asset.definition.Item;
+import asset.definition.ItemDefinition;
+import effect.Effect;
+
 import java.util.ArrayList;
 
 /**
@@ -18,7 +23,7 @@ import java.util.ArrayList;
  * [12] isEmpty() <br>
  * [13] getSpace() <br>
  */
-public class ItemStack {
+public class ItemStack implements Stack {
     private final ItemDefinition item;
     private int quantity;
     
@@ -40,24 +45,28 @@ public class ItemStack {
     }
 
     // 创建多组物品时（不用该方法创建时默认最大创建一组）
-    public static List<ItemStack> split(ItemDefinition item, int quantity) {
-        if(quantity < 0) {
-            throw new IllegalArgumentException("Invalid quantity: ItemStock.split;");
-        }
-        // 最大数量为 0 时返回空list
-        if(item.maxStack() == 0) {
-            return List.of();
-        }
+    public static List<ItemStack> split(Item item, int quantity) {
         List<ItemStack> stacks = new ArrayList<>();
-        // 保存当前，随时更新
-        int currentQuantity = quantity;
-        while(currentQuantity > 0) {
-            // Math.min(currentQuantity, item.maxStack()) 防止触发非法检查机制
-            stacks.add(new ItemStack(item, Math.min(currentQuantity, item.maxStack())));
-            // 更新剩余数量
-            currentQuantity -= item.maxStack();
+        if(item instanceof ItemDefinition itemDef) {
+            if(quantity < 0) {
+                throw new IllegalArgumentException("Invalid quantity: ItemStock.split;");
+            }
+            // 最大数量为 0 时返回空list
+            if(itemDef.maxStack() == 0) {
+                return List.of();
+            }
+
+            // 保存当前，随时更新
+            int currentQuantity = quantity;
+            while(currentQuantity > 0) {
+                // Math.min(currentQuantity, item.maxStack()) 防止触发非法检查机制
+                stacks.add(new ItemStack(itemDef, Math.min(currentQuantity, itemDef.maxStack())));
+                // 更新剩余数量
+                currentQuantity -= itemDef.maxStack();
+                return stacks;
+            }
         }
-        return stacks;
+        throw new IllegalStateException("Ivalid item for spliting.");
     }
 
     // 增加数量
@@ -116,5 +125,8 @@ public class ItemStack {
 
     public int getSpace() {
         return item.maxStack() - quantity;
+    }
+    public boolean isUnique() {
+        return item.unique();
     }
 }

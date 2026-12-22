@@ -1,12 +1,12 @@
-package items.inventory;
+package asset.item;
 
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import items.item.ItemDefinition;
-import items.item.ItemStack;
+import asset.definition.Item;
+import asset.definition.ItemDefinition;
 
 /**
  * [1] add(id, quantity)      -> return added <br>
@@ -15,6 +15,7 @@ import items.item.ItemStack;
  * [4] remove(item, quantity) -> return nothing <br>
  * [5] merge(id, quantity)    -> return merged <br>
  * [6] merge(item, quantity)  -> return merged <br>
+ *  removeAll(id)
  */
 public class ItemInventory {
     private final List<ItemStack> itemStacks;
@@ -23,6 +24,10 @@ public class ItemInventory {
         this.itemStacks = new ArrayList<>();
     }
 
+    // // 装备用add接口
+    // public int add(Item item) {
+    //     itemStacks.add(new ItemStack(item, 1));
+    // }
     // id 用add接口
     public int add(String id, int quantity) {
         if(id == null || id.equals("")) {
@@ -31,7 +36,7 @@ public class ItemInventory {
         return add(ItemStack.split(id, quantity));
     }
     // items 用add接口
-    public int add(ItemDefinition item, int quantity) {
+    public int add(Item item, int quantity) {
         return add(ItemStack.split(item, quantity));
     }
 
@@ -66,7 +71,7 @@ public class ItemInventory {
         if (currentQuantity == 0) {
             return mergedQuantity;
         }
-        // 检查最大数量，询问是否可添加
+        // 检查最大容量，询问是否可添加
         if(!checkCapacity()) {
             // 若不可追加，则返回已获取数量
             return newStack.getQuantity() - currentQuantity;
@@ -79,6 +84,8 @@ public class ItemInventory {
 
     // 同类合并处理 内部版
     private int merge(ItemStack newStack) {
+        // unique物品不合并
+        if(newStack.isUnique()) return 0;
         return merge(newStack.getItem(), newStack.getQuantity());
     }
 
@@ -91,6 +98,8 @@ public class ItemInventory {
         if(quantity < 0) {
             throw new IllegalArgumentException("Invalid quantity: ItemInventory.merge;");
         }
+        // unique物品不合并
+        if(item.unique()) return 0;
         int mergedQuantity = 0;
         // 查找背包，询问所有格子是否可合并
         for(ItemStack currentStack : itemStacks) {
@@ -117,7 +126,7 @@ public class ItemInventory {
     }
 
     // items 用移除接口
-    public void remove(ItemDefinition item, int quantity) {
+    public void remove(Item item, int quantity) {
         remove(item.id(), quantity);
     }
 

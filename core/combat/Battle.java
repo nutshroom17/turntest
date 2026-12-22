@@ -5,13 +5,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import action.Action;
-import action.ActionEffect.EffectType;
-import action.Effect;
+import asset.action.Actions;
+import asset.definition.ActionDefinition;
 import console.ActionOption;
 import console.CombatOption;
-import action.ActionEffectInfo;
-import action.Actions;
+import effect.EffectDefinition;
+import effect.EffectInfo;
+import effect.Effect.EffectType;
 import entity.Entity;
 import entity.data.EntityInfo;
 import entity.data.EntitySnapshot;
@@ -21,7 +21,7 @@ import combat.Result.EffectResult;
 public class Battle {
 
     // 行动：Battle
-    public CombatResult battle(Entity actor, List<Entity> targets, Action action) {
+    public CombatResult battle(Entity actor, List<Entity> targets, ActionDefinition action) {
         // 准备收集行动结果
         List<EffectResult> effectResults = new ArrayList<>();
         List<EntitySnapshot> targeSnapshots = new ArrayList<>();
@@ -35,9 +35,9 @@ public class Battle {
         beforeBattle.addAll(takeSnapshots(targets));
 
         // actor 行动
-        List<Effect> effects = action.actionEffect().getEffects();
+        List<EffectDefinition> effects = action.actionEffect().getEffects();
 
-        for(Effect effect : effects) {
+        for(EffectDefinition effect : effects) {
 
             List<Entity> recipients = switch (effect.recipient()) {
                 case ACTOR -> List.of(actor);

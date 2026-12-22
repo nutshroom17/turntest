@@ -1,15 +1,17 @@
-package equipment;
+package asset.equipment;
 
 import java.util.Map;
 import java.util.Objects;
+
+import asset.card.Deck;
+import asset.definition.ActionDefinition;
+import asset.equipment.Equipment;
+import asset.equipment.Equipment.EquipmentSlot;
+
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 
-import equipment.Equipment;
-import equipment.Equipment.EquipmentSlot;
-import action.Action;
-import card.Deck;
 import entity.sofia.BonusStats;
 
 public class EquipmentSet {
@@ -36,10 +38,7 @@ public class EquipmentSet {
 
     public void addCardsTo(Deck deck) {
         equipped.forEach((slot, equipment) -> {
-            for(Action card : equipment.getCards()) {
-                equipment.bindDeck(deck);
-                deck.add(card);
-            }
+            equipment.bindDeck(deck);
         });
     }
 

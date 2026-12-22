@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import action.Action;
+import asset.definition.ActionDefinition;
 import entity.Entity;
 
 import combat.Result.*;
@@ -103,7 +103,7 @@ public class CombatSystem {
         // actor选择行动类型
         CombatOption combatOption = actor.selectCombatOption();
         // actor选择行动选项
-        Action action = actor.selectAction();
+        ActionDefinition action = actor.selectAction();
         // 根据activeList和action取得目标（通过action范围取得之机能未实现）
         List<Entity> targets = actor.selectTargetFrom(activeList, action);
 
@@ -124,7 +124,7 @@ public class CombatSystem {
         return result;
     }
 
-    public CombatResult battle(Entity actor, List<Entity> targets, Action action) {
+    public CombatResult battle(Entity actor, List<Entity> targets, ActionDefinition action) {
         return this.battleAct.battle(actor, targets, action);
     }
 
