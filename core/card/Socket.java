@@ -27,7 +27,9 @@ public class Socket {
     public int getLevel() {
         return level;
     }
-
+    public Action getCard() {
+        return card;
+    }
     public boolean isEmpty() {
         return card == null;
     }

@@ -41,7 +41,7 @@ public class EntityManager {
     public EntityManager round1() {
         
         Equipment cheater = new Equipment(Equipments.DOMINATOR);
-        cheater.insert(Actions.EMPTY, 1);
+        cheater.insert(Actions.RAILGUN, 1);
         player.equip(cheater);
 
         clean();

@@ -30,18 +30,16 @@ public class Equipment {
         }
     }
 
-    private EquipmentDefinition definition;
-    private List<Action> cards;
-    private List<Socket> sockets;
+    private final EquipmentDefinition definition;
+    private final List<Socket> sockets;
     public Equipment(EquipmentDefinition definition) {
         this.definition = definition;
         this.sockets = new ArrayList<>();
-        this.initSotkets(sockets);
-        cards = new ArrayList<>();
+        this.initSotkets();
     }
 
     // 初始化插槽
-    private void initSotkets(List<Socket> sockets) {
+    private void initSotkets() {
         for(int level : this.definition.socketStats()) {
             Socket socket = new Socket(level);
             this.sockets.add(socket);
@@ -93,16 +91,13 @@ public class Equipment {
     }
 
     public List<Action> getCards() {
-        List<Action> showCards = new ArrayList<>();
+        List<Action> cards = new ArrayList<>();
         for(Socket socket : sockets) {
-            Action showed = socket.remove();
-            if(showed == null) {
-                showCards.add(Actions.EMPTY);
-                continue;
+            if (!socket.isEmpty()) {
+                cards.add(socket.getCard());
             }
-            showCards.add(showed);
         }
-        return List.copyOf(showCards);
+        return List.copyOf(cards);
     }
 
     public BonusStats getStats() {
