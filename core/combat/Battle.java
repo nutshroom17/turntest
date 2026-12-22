@@ -57,6 +57,7 @@ public class Battle {
                     boolean wasAlive = !recipient.isDead();
 
                     Map<String, Integer> calculatedAmount;
+                    
                     switch (effect.type()) {
                         case DAMAGE -> {
                             calculatedAmount = recipient.takeDamage(amount);
@@ -75,7 +76,7 @@ public class Battle {
                     boolean killed = wasAlive && recipient.isDead();
                     effectResults.add(new EffectResult(calculatedAmount, effect.type(), recipient.takeSnapshot(), killed));
                 }
-
+                
             }
 
         }

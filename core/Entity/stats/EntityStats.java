@@ -1,11 +1,11 @@
-package entity;
+package entity.stats;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import equipment.Equipment.*;
+import entity.EntityPreset;
 
 public class EntityStats {
     private final int MaxSHD = 99;
@@ -37,7 +37,6 @@ public class EntityStats {
         if(HP > MaxHP) {
             HP = MaxHP;
         }
-        SHD = preset.getBaseSHD() + initialSHD;
         if(SHD > MaxSHD) {
             SHD = MaxSHD;
         }
@@ -45,9 +44,15 @@ public class EntityStats {
 
     public void recover() {
         HP = MaxHP;
-        SHD = preset.getBaseSHD() + initialSHD;
+        resetShield();
     }
 
+    private void resetShield() {
+        SHD = Math.min(
+            preset.getBaseSHD() + initialSHD,
+            MaxSHD
+        );
+    }
     public Map<String, Integer> removeSHD(int shieldDamage) {
         Map<String, Integer> shieldDamages = new HashMap<>();
         int calculatedSheildDamage = Math.max(shieldDamage, 0);

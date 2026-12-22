@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
-import equipment.Equipment.*;
+import equipment.Equipment.EquipmentDefinition;
+import equipment.Equipment.EquipmentSlot;
+import entity.stats.BonusStats;
 
 public class Equipments {
     public static final Map<String, EquipmentDefinition> EQUIP_TEMPLATE = new HashMap<>();

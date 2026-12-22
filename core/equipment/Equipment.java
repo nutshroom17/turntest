@@ -6,72 +6,82 @@ import java.util.Objects;
 
 import action.Action;
 import action.Actions;
+import entity.stats.BonusStats;
+
+import card.Socket;
 public class Equipment {
     // 查询确信stats也能表示初始属性
-    public record BonusStats(
-        int bonusHP,
-        int bonusATK,
-        int bonusSHD
-    ) {
-        public static final BonusStats EMPTY = new BonusStats(0, 0, 0);
-        public BonusStats {
-            if (bonusSHD < 0) throw new IllegalArgumentException("Invalid equipment stats");
-        }
-    }
     public enum EquipmentSlot {
         WEAPON,
         HEAD
     }
-
-    
     public record EquipmentDefinition(
         String id,
         String name,
         EquipmentSlot slot,
-        List<Integer> sockets,
+        List<Integer> socketStats,
         BonusStats stats
     ) {
         public EquipmentDefinition {
             if (id == null || id.isBlank()) throw new IllegalArgumentException("Invalid equipment id");
             if (name == null || name.isBlank()) throw new IllegalArgumentException("Invalid equipment name");
             Objects.requireNonNull(slot);
-            sockets = List.copyOf(sockets);
+            socketStats = List.copyOf(socketStats);
         }
     }
 
     private EquipmentDefinition definition;
     private List<Action> cards;
+    private List<Socket> sockets;
     public Equipment(EquipmentDefinition definition) {
         this.definition = definition;
+        this.sockets = new ArrayList<>();
+        this.initSotkets(sockets);
         cards = new ArrayList<>();
     }
 
-    public void insert(Action card) {
+    // 初始化插槽
+    private void initSotkets(List<Socket> sockets) {
+        for(int level : this.definition.socketStats()) {
+            Socket socket = new Socket(level);
+            this.sockets.add(socket);
+        }
+    }
+
+    public void insert(Action card, int socketNo) {
         if(card == null) {
             throw new NullPointerException("Invalid card.");
         }
-        if(!isSpace()) {
-            throw new IllegalStateException(definition.name() + " has no space to insert.");
+        if(socketNo <= 0 || socketNo > sockets.size()) {
+            throw new IllegalArgumentException("No socket here.");
         }
-        cards.add(card);
+        sockets.get(socketNo - 1).insert(card);
     }
 
-    public Action remove(String id) {
-        return remove(Actions.getById(id));
-    }
+    // public Action remove(String id) {
+    //     return remove(Actions.getById(id));
+    // }
 
-    public Action remove(Action card) {
-        if(cards.isEmpty()) {
-            throw new IllegalArgumentException(definition.name() + " has no cards.");
+    public Action remove(int socketNo) {
+        if(socketNo <= 0 || socketNo > sockets.size()) {
+            throw new IllegalArgumentException("No socket here.");
         }
-        cards.remove(card);
-        return card;
+        Action removed = sockets.get(socketNo - 1).remove();
+        if(removed == null) {
+            throw new NullPointerException("No card in this socket.");
+        }
+        return removed;
     }
 
     public List<Action> removeAll() {
-        List<Action> salvage = List.copyOf(cards);
-        cards.clear();
-        return salvage;
+        List<Action> salvage = new ArrayList<>();
+        for(Socket socket : sockets) {
+            Action removed = socket.remove();
+            if(removed != null) {
+                salvage.add(removed);
+            }
+        }
+        return List.copyOf(salvage);
     }
 
     public String getName() {
@@ -82,12 +92,17 @@ public class Equipment {
         return definition.slot();
     }
 
-    public boolean isSpace() {
-        return definition.sockets().size() > cards.size();
-    }
-
     public List<Action> getCards() {
-        return List.copyOf(cards);
+        List<Action> showCards = new ArrayList<>();
+        for(Socket socket : sockets) {
+            Action showed = socket.remove();
+            if(showed == null) {
+                showCards.add(Actions.EMPTY);
+                continue;
+            }
+            showCards.add(showed);
+        }
+        return List.copyOf(showCards);
     }
 
     public BonusStats getStats() {

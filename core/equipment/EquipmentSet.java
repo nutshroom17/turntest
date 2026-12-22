@@ -7,7 +7,8 @@ import java.util.EnumMap;
 import java.util.List;
 
 import equipment.Equipment;
-import equipment.Equipment.*;
+import equipment.Equipment.EquipmentSlot;
+import entity.stats.BonusStats;
 import action.Action;
 import card.Deck;
 
@@ -51,19 +52,5 @@ public class EquipmentSet {
             totalSHD += equipment.getStats().bonusSHD();
         }
         return new BonusStats(totalHP, totalATK, totalSHD);
-    }
-    public int getBonusATK() {
-        int total = 0;
-        for (Equipment equipment : equipped.values()) {
-            total += equipment.getStats().bonusATK();
-        }
-        return total;
-    }
-    public int getBonusSHD() {
-        int total = 0;
-        for (Equipment equipment : equipped.values()) {
-            total += equipment.getStats().bonusSHD();
-        }
-        return total;
     }
 }

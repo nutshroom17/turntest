@@ -16,6 +16,12 @@ public class Actions {
 
     public Actions() {}
 
+    public static final Action EMPTY = register (
+        "empty",
+        "do nothing",
+        new ActionEffect()
+    );
+
     public static final Action COMMON_ATTACK = register (
         "common_attack",
         "common attack",

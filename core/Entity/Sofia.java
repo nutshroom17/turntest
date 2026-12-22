@@ -8,6 +8,7 @@ import card.Deck;
 import equipment.Equipment;
 import equipment.EquipmentSet;
 import equipment.Equipment.EquipmentSlot;
+import entity.stats.BonusStats;
 
 public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
@@ -41,12 +42,14 @@ public class Sofia extends Entity {
         System.out.println(equipmentSet.getBonusStats());
         return equiped;
     }
+
     public Equipment unequip(EquipmentSlot slot) {
         Equipment unequiped = equipmentSet.unequip(slot);
         // 卸下装备重新计算属性
         resetBonusStats(equipmentSet.getBonusStats());
         return unequiped;
     }
+    
     public Equipment getEquipment(EquipmentSlot slot) {
         return equipmentSet.getEquipment(slot);
     }

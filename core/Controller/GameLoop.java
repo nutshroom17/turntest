@@ -33,6 +33,7 @@ public class GameLoop{
     }
 
     public int update() throws IOException {
+        // 关卡循环
         while(!session.isClear()) {
 
             // 开始当前关卡
@@ -55,9 +56,11 @@ public class GameLoop{
     }
 
     public int combat() throws IOException {
+        // 战斗循环
         while(true) {
             // 内部变量防止储存上一次的信息
             CombatResult result = combat.act();
+                // System.out.println(result);
             output.render(result);
             // 战斗前进行胜负检测
             if(combat.isDefeat()) {

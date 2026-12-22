@@ -7,22 +7,21 @@ import java.util.Map;
 import action.Action;
 import behavior.Behavior;
 import console.CombatOption;
+import entity.stats.EntityStats;
 import equipment.Equipment;
 import equipment.Equipment.EquipmentSlot;
-import equipment.Equipment.BonusStats;
 import equipment.EquipmentSet;
+import entity.stats.BonusStats;
 
 public abstract class Entity implements EntityInfo {
     private final EntityStats stats;
     private final EntityPreset preset;
     private String name;
     private String type;
-    private BonusStats bonusStats;
     private Behavior behavior;
     public Entity(String name, EntityPreset preset, Behavior behavior) {
         this.name = name;
         this.preset = preset;
-        this.bonusStats = BonusStats.EMPTY;
         this.type = preset.getType();
         this.stats = new EntityStats(preset);
         this.behavior = behavior.setName(name);
@@ -63,7 +62,7 @@ public abstract class Entity implements EntityInfo {
     }
 
     protected void resetBonusStats(BonusStats bonusStats) {
-        this.bonusStats = bonusStats;
+        // BonusStats.EMPTY
         this.stats.adaptBonus(bonusStats);
     }
 

@@ -118,7 +118,7 @@ public class CombatSystem {
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
         }
         updateOutcome();
-        if (!win && !defeat) {
+        if (!win && !defeat && result != null) {
             advanceTurn();
         }
         return result;

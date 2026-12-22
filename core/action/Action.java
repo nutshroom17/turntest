@@ -26,4 +26,5 @@ public record Action(
         //如果传入的对象为null，抛出空指针异常，否则原样返回
         Objects.requireNonNull(actionEffect);
     }
+    
 }
