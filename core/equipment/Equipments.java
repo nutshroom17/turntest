@@ -35,7 +35,7 @@ public class Equipments {
             "common witch hat",
             EquipmentSlot.HEAD,
             new ArrayList<>(
-                List.of(1)
+                List.of(2)
             ),
             new BonusStats(
                 3,
@@ -51,12 +51,12 @@ public class Equipments {
             "dark sword",
             EquipmentSlot.WEAPON,
             new ArrayList<>(
-                List.of(1)
+                List.of(2,2)
             ),
             new BonusStats(
+                5,
                 2,
-                2,
-                0
+                3
             )
         )
     );
@@ -67,7 +67,7 @@ public class Equipments {
             "dominator",
             EquipmentSlot.WEAPON,
             new ArrayList<>(
-                List.of(1)
+                List.of(99)
             ),
             new BonusStats(
                 999,

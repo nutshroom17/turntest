@@ -11,11 +11,20 @@ public class Socket {
         this.level = level;
     }
 
-    public void insert(Action card) {
+    public boolean insert(Action card) {
+        if(card == null) {
+            throw new NullPointerException("Invalid card for socket.");
+        }
+        if(card.level() > level) {
+            System.out.println("Socket level not enough: lv." + level + " < " + card.name() + " lv." + card.level());
+            return false;
+        }
         if(!isEmpty()) {
-            throw new IllegalStateException("This socket has no space to insert.");
+            System.out.println("This socket has no space to insert.");
+            return false;
         }
         this.card = card;
+        return true;
     }
 
     public Action remove() {

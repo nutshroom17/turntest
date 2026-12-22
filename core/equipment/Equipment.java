@@ -53,6 +53,7 @@ public class Equipment {
         if(socketNo <= 0 || socketNo > sockets.size()) {
             throw new IllegalArgumentException("No socket here.");
         }
+
         sockets.get(socketNo - 1).insert(card);
     }
 

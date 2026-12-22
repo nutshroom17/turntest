@@ -19,12 +19,14 @@ public class Actions {
     public static final Action EMPTY = register (
         "empty",
         "do nothing",
+        0,
         new ActionEffect()
     );
 
     public static final Action COMMON_ATTACK = register (
         "common_attack",
         "common attack",
+        1,
         new ActionEffect()
         .addEffect(
             (a, r) -> a.ATK() + 3,
@@ -38,6 +40,7 @@ public class Actions {
     public static final Action HEAVY_ATTACK = register(
         "heavy_attack",
         "heavy attack",
+        2,
         new ActionEffect()
         .addEffect(
             (a, r) -> a.ATK() + 5,
@@ -50,6 +53,7 @@ public class Actions {
     public static final Action SWEEP = register(
         "sweep",
         "sweep",
+        2,
         new ActionEffect()
         .addEffect(
             (a, r) -> a.ATK() + 2,
@@ -63,6 +67,7 @@ public class Actions {
     public static final Action HEALING = register(
         "healing",
         "healing",
+        1,
         new ActionEffect()
         .addEffect(
             (a, r) -> a.ATK() + 3,
@@ -76,9 +81,10 @@ public class Actions {
     public static final Action GOD_BLESSING = register(
         "god_blessing",
         "god blessing",
+        2,
         new ActionEffect()
         .addEffect(
-            (a, r) -> a.ATK() + 1,
+            (a, r) -> Math.min(a.ATK() + 1, 3),
             3,
             2,
             EffectType.DAMAGE,
@@ -96,6 +102,7 @@ public class Actions {
     public static final Action GAIN_SHIELD = register(
         "gain_shield",
         "gain shield",
+        1,
         new ActionEffect()
         .addEffect(
             (a, r) -> 3,
@@ -109,6 +116,7 @@ public class Actions {
     public static final Action SHIELD_ATTACK = register(
         "shield_attack",
         "shield attack",
+        1,
         new ActionEffect()
         .addEffect(
             (a, r) -> a.ATK() + 2,
@@ -129,6 +137,7 @@ public class Actions {
     public static final Action SHIELD_IMPACT = register(
         "shield_impact",
         "shield impact",
+        2,
         new ActionEffect()
         .addEffect(
             (a, r) -> a.SHD(),
@@ -142,6 +151,7 @@ public class Actions {
     public static final Action GOD_PUNISHMENT = register(
         "god_punishment",
         "god's punishment",
+        0,
         new ActionEffect()
         .addEffect(
             (a, r) -> 99,
@@ -162,16 +172,17 @@ public class Actions {
     public static final Action RAILGUN = register(
             "railgun",
             "railgun",
+            99,
             new ActionEffect()
             .addEffect((e, r) -> 32767, 1, 1, EffectType.DAMAGE, Recipient.TARGET)
         );
 
     // 当实现一个接口需要大量没有实际意义的默认方法时，可以重新考虑接口的职责是否过多
-    private static Action register(String id, String name,  ActionEffect effect) {
+    private static Action register(String id, String name, int level,  ActionEffect effect) {
         if(ACTION_TEMPLATE.containsKey(id)) {
             throw new IllegalArgumentException("Duplicate action: " + id);
         }
-        Action action = new Action(id, name, effect);
+        Action action = new Action(id, name, level, effect);
         // 加入注册表
         ACTION_TEMPLATE.put(id, action);
         return action;

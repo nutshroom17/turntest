@@ -40,8 +40,8 @@ public class EntityManager {
 
     public EntityManager round1() {
         
-        Equipment cheater = new Equipment(Equipments.DOMINATOR);
-        cheater.insert(Actions.RAILGUN, 1);
+        Equipment cheater = new Equipment(Equipments.WOOD_STAFF);
+        cheater.insert(Actions.GOD_BLESSING, 1);
         player.equip(cheater);
 
         clean();
@@ -84,6 +84,7 @@ public class EntityManager {
 
         Equipment mrQuin = new Equipment(Equipments.DARK_SWORD);
         mrQuin.insert(Actions.SWEEP, 1);
+        mrQuin.insert(Actions.HEAVY_ATTACK, 2);
         player.equip(mrQuin);
 
         player.recover();
@@ -95,8 +96,8 @@ public class EntityManager {
         ));
 
         this.entities.add(new Enemy(
-            "Goblin",
-            EntityPreset.MONSTER,
+            "takopi",
+            EntityPreset.ALIEN,
             new EnemyBehavior()
         ));
 

@@ -12,6 +12,7 @@ import entity.EntitySnapshot;
 public record Action(
     String id,
     String name,
+    int level,
     ActionEffectInfo actionEffect
 ) {
     // 构造器隐式拥有与组件相同的参数

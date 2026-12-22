@@ -3,8 +3,8 @@ package entity;
 public enum EntityPreset {
     WITCH("player", 10, 0, 1, 1, ""),
     MONSTER("enemy",5, 0, 0, 0,""),
-    ALIEN("enemy",7, 1, 0, 0,"It seems like not T**opi."),
-    DEMON_KING("enemy",10, 2, 2, 0,"Your Daddy right here is The Demon King!"),
+    ALIEN("enemy",8, 1, 2, 0,"It seems like not T**opi."),
+    DEMON_KING("enemy",15, 3, 5, 0,"Your Daddy right here is The Demon King!"),
     TEST("enemy",0, 0, 1, 0,"");
 
     private final String type;

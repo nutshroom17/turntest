@@ -9,6 +9,7 @@ import entity.Entity;
 
 public class Danjon3Remaster {
     EntityManager entityManager;
+    EntitySnapshot player;
     public Danjon3Remaster() {
         
     }
@@ -27,12 +28,15 @@ public class Danjon3Remaster {
             // Thread.sleep(2000);
             for(EntitySnapshot e : enemies) {
                 System.out.println("The " + e.name() + " appeared.");
+                System.out.println("HP " + e.HP() + " SHD " + e.SHD());
                 Thread.sleep(1500);
                 if(!e.spawn().equals("")) {
                     System.out.println(e.spawn());
                     Thread.sleep(1500);
                 }
             }
+            player = this.entityManager.getPlayer();
+            System.out.println(player.name() + "HP " + player.HP() + " SHD " + player.SHD());
             // System.out.println("That's time to protect the peace of the world.");
             return true;
         } catch(InterruptedException e) {
@@ -44,12 +48,15 @@ public class Danjon3Remaster {
             List<EntitySnapshot> enemies = this.entityManager.getEnemies();
             for(EntitySnapshot e : enemies) {
                 System.out.println("The " + e.name() + " appeared.");
+                System.out.println("HP " + e.HP() + " SHD " + e.SHD());
                 Thread.sleep(1500);
                 if(!e.spawn().equals("")) {
                     System.out.println(e.spawn());
                     Thread.sleep(1500);
                 }
             }
+            player = this.entityManager.getPlayer();
+            System.out.println(player.name() + "HP " + player.HP() + " SHD " + player.SHD());
             return true;
         } catch(InterruptedException e) {
             return false;
@@ -60,12 +67,15 @@ public class Danjon3Remaster {
             List<EntitySnapshot> enemies = this.entityManager.getEnemies();
             for(EntitySnapshot e : enemies) {
                 System.out.println("The " + e.name() + " appeared.");
+                System.out.println("HP " + e.HP() + " SHD " + e.SHD());
                 Thread.sleep(1500);
                 if(!e.spawn().equals("")) {
                     System.out.println(e.spawn());
                     Thread.sleep(1500);
                 }
             }
+            player = this.entityManager.getPlayer();
+            System.out.println(player.name() + " HP " + player.HP() + " SHD " + player.SHD());
             return true;
         } catch(InterruptedException e) {
             return false;
