@@ -10,8 +10,9 @@ import asset.card.Socket;
 import asset.definition.ActionDefinition;
 import entity.sofia.BonusStats;
 import asset.definition.EquipmentDefinition;
+import asset.inventory.InventoryEnrty;
 
-public class Equipment {
+public class Equipment implements InventoryEnrty {
     // 查询确信stats也能表示初始属性
     public enum EquipmentSlot {
         WEAPON,
@@ -93,9 +94,17 @@ public class Equipment {
         }
         return List.copyOf(salvage);
     }
-
+    @Override
+    public String getId() {
+        return definition.id();
+    }
+    @Override
     public String getName() {
         return definition.name();
+    }
+    @Override
+    public int getQuantity() {
+        return 1;
     }
 
     public EquipmentSlot getSlot() {

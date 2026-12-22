@@ -1,12 +1,17 @@
-package asset.item;
+package asset.inventory;
 
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
+import asset.definition.EquipmentDefinition;
 import asset.definition.Item;
 import asset.definition.ItemDefinition;
+import asset.equipment.Equipment;
+import asset.item.ItemStack;
+import asset.item.Items;
 
 /**
  * [1] add(id, quantity)      -> return added <br>
@@ -17,17 +22,28 @@ import asset.definition.ItemDefinition;
  * [6] merge(item, quantity)  -> return merged <br>
  *  removeAll(id)
  */
-public class ItemInventory {
-    private final List<ItemStack> itemStacks;
+public class Inventory {
+    private final List<InventoryEnrty> entries;
     private final int capacity = 32;
-    public ItemInventory() {
-        this.itemStacks = new ArrayList<>();
+    public Inventory() {
+        this.entries = new ArrayList<>();
     }
 
-    // // 装备用add接口
-    // public int add(Item item) {
-    //     itemStacks.add(new ItemStack(item, 1));
-    // }
+
+    public int add(InventoryEnrty item) {
+        if(!checkCapacity()) {
+            return 0;
+        }
+        if(item instanceof Equipment equipment) {
+            entries.add(equipment);
+            return 1;
+        }
+        if(item instanceof ItemStack stack)  {
+            return add(stack);
+        }
+        throw new IllegalStateException("Ivalid item type.");
+    }
+
     // id 用add接口
     public int add(String id, int quantity) {
         if(id == null || id.equals("")) {
@@ -77,7 +93,7 @@ public class ItemInventory {
             return newStack.getQuantity() - currentQuantity;
         }
         // 正式向新槽里追加
-        itemStacks.add(new ItemStack(newStack.getItem(), currentQuantity));
+        entries.add(new ItemStack(newStack.getItem(), currentQuantity));
         // 返回全部数量
         return newStack.getQuantity();
     }
@@ -102,21 +118,23 @@ public class ItemInventory {
         if(item.unique()) return 0;
         int mergedQuantity = 0;
         // 查找背包，询问所有格子是否可合并
-        for(ItemStack currentStack : itemStacks) {
-            if(item.id().equals(currentStack.getId())) {
-                // 堆未满即可合并
-                if(!currentStack.isFull()) {
-                    // 记录剩余量
-                    int remaining = quantity - mergedQuantity;
-                    // 每次合并记录被合并数量
-                    int merged = Math.min(currentStack.getSpace(), remaining);
-                    // 合并
-                    currentStack.add(merged);
-                    // 统计合并数量
-                    mergedQuantity += merged;
-                    // 若靠填充消耗完数量，离开循环
-                    if (mergedQuantity == quantity) {
-                        break;
+        for(InventoryEnrty currentEntry : entries) {
+            if(currentEntry instanceof ItemStack currentStack) {
+                if(item.id().equals(currentStack.getId())) {
+                    // 堆未满即可合并
+                    if(!currentStack.isFull()) {
+                        // 记录剩余量
+                        int remaining = quantity - mergedQuantity;
+                        // 每次合并记录被合并数量
+                        int merged = Math.min(currentStack.getSpace(), remaining);
+                        // 合并
+                        currentStack.add(merged);
+                        // 统计合并数量
+                        mergedQuantity += merged;
+                        // 若靠填充消耗完数量，离开循环
+                        if (mergedQuantity == quantity) {
+                            break;
+                        }
                     }
                 }
             }
@@ -135,34 +153,55 @@ public class ItemInventory {
         if(id == null || quantity < 0) {
             throw new IllegalArgumentException("Invalid operation: ItemInventory.remove();");
         }
-        // 计算当前id的总数
-        int remaining = 0;
-        for(ItemStack stack : itemStacks) {
-            if(id.equals(stack.getId())){
-                remaining += stack.getQuantity();
+        // 移除装备
+        if(Items.getById(id) instanceof EquipmentDefinition) {
+            int remaining = 0;
+            for(InventoryEnrty entry : entries) {
+                if(id.equals(entry.getId())){
+                    remaining += 1;
+                }
+            }
+
+            if(quantity > remaining) {
+                throw new IllegalArgumentException("Remaining not enough: ItemInventory.remove();");
+            }
+
+            for(int i = entries.size() - 1; i >= 0 && i < quantity; i--) {
+                entries.remove(i);
             }
         }
-        if(quantity > remaining) {
-            throw new IllegalArgumentException("Remaining not enough: ItemInventory.remove();");
-        }
-        // [备注] 未来指定格子时，要使用该功能（自动扣除）先遍历寻找第一个不为满的道具堆
-        // for(ItemStack stack : itemStacks) {
-        //     if(id.equals(stack.getId()) && !stack.isFull()){
-        //     }
-        // }
-        int currentQuantity = quantity;
-        // 逆向循环，从最后开始查找
-        for(int i = itemStacks.size() - 1; i >= 0 && currentQuantity > 0; i--) {
-            if(itemStacks.get(i).getId().equals(id)) {
-                ItemStack currentStack = itemStacks.get(i);
-                int removed = Math.min(currentQuantity, currentStack.getQuantity());
-                currentStack.remove(removed);
-                currentQuantity -= removed;
-                // 如果当前堆数量减为 0 ，移除
-                if (currentStack.isEmpty()) {
-                    itemStacks.remove(i);
-                }
 
+        // 移除物品
+        if(Items.getById(id) instanceof ItemDefinition) {
+            // 计算当前id的总数
+            int remaining = 0;
+            for(InventoryEnrty entry : entries) {
+                if(id.equals(entry.getId())){
+                    remaining += entry.getQuantity();
+                }
+            }
+            if(quantity > remaining) {
+                throw new IllegalArgumentException("Remaining not enough: ItemInventory.remove();");
+            }
+            // [备注] 未来指定格子时，要使用该功能（自动扣除）先遍历寻找第一个不为满的道具堆
+            // for(ItemStack stack : entries) {
+            //     if(id.equals(stack.getId()) && !stack.isFull()){
+            //     }
+            // }
+            int currentQuantity = quantity;
+            // 逆向循环，从最后开始查找
+            for(int i = entries.size() - 1; i >= 0 && currentQuantity > 0; i--) {
+                if(entries.get(i).getId().equals(id)) {
+                    ItemStack currentStack = (ItemStack)entries.get(i);
+                    int removed = Math.min(currentQuantity, currentStack.getQuantity());
+                    currentStack.remove(removed);
+                    currentQuantity -= removed;
+                    // 如果当前堆数量减为 0 ，移除
+                    if (currentStack.isEmpty()) {
+                        entries.remove(i);
+                    }
+
+                }
             }
         }
     }
@@ -175,24 +214,24 @@ public class ItemInventory {
         }
         int removed = 0;
         // 
-        for (int i = itemStacks.size() - 1; i >= 0; i--) {
-            ItemStack stack = itemStacks.get(i);
-            if (id.equals(stack.getId())) {
-                removed += stack.getQuantity();
-                itemStacks.remove(i);
+        for (int i = entries.size() - 1; i >= 0; i--) {
+            InventoryEnrty entry = entries.get(i);
+            if (id.equals(entry.getId())) {
+                removed += entry.getQuantity();
+                entries.remove(i);
             }
         }
         return removed;
     }
     private boolean checkCapacity() {
-        if(itemStacks.size() == capacity) {
+        if(entries.size() == capacity) {
             return false;
         }
         return true;
     }
 
     public boolean isEmpty() {
-        return itemStacks.size() == 0;
+        return entries.size() == 0;
     }
     
     // 储存背包可暴露信息
@@ -206,16 +245,23 @@ public class ItemInventory {
     // [待修改] LinkedHashMap
     public Map<Integer, ItemInfo> showStackInfo() {
         // 创建背包试图
-        Map<Integer, ItemInfo> stackInfo = new HashMap<>();
+        Map<Integer, ItemInfo> stackInfo = new LinkedHashMap<>();
         ItemInfo itemInfo;
         if(isEmpty()) {
             return Map.of();
         }
-        for(int i = 0; i < itemStacks.size(); i++) {
-            itemInfo = new ItemInfo(itemStacks.get(i).getId(),itemStacks.get(i).getName(), itemStacks.get(i).getQuantity());
+        for(int i = 0; i < entries.size(); i++) {
+            itemInfo = new ItemInfo(entries.get(i).getId(),entries.get(i).getName(), entries.get(i).getQuantity());
             stackInfo.put(i + 1, itemInfo);
         }
         return stackInfo;
 
+    }
+
+    public InventoryEnrty selectAt(int entryNo, int quantity){
+        if(entryNo > entries.size()) {
+            return null;
+        }
+        return entries.get(entryNo);
     }
 }

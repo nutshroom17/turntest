@@ -9,7 +9,8 @@ import asset.definition.Item;
 import asset.equipment.Equipment;
 import asset.equipment.EquipmentSet;
 import asset.equipment.Equipment.EquipmentSlot;
-import asset.item.ItemInventory;
+import asset.inventory.Inventory;
+import asset.inventory.InventoryEnrty;
 import console.CombatOption;
 import entity.data.EntityInfo;
 import entity.data.EntityPreset;
@@ -60,7 +61,7 @@ public abstract class Entity implements EntityInfo {
     public ActionDefinition selectAction() throws IOException {
         return this.behavior.selectAction(null);
     }
-    public Item selectItem() throws IOException {
+    public InventoryEnrty selectItem() throws IOException {
         return this.behavior.selectItem(null);
     }
     // 索敌（暂时通用）

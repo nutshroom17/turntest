@@ -1,14 +1,13 @@
-package asset.items;
+package asset.inventory;
 
 import java.util.Map;
 
-import asset.item.ItemInventory;
+import asset.inventory.Inventory.ItemInfo;
 import asset.item.Items;
-import asset.item.ItemInventory.ItemInfo;
 
 public class InventoryTest {
     public static void main(String[] args) {
-        ItemInventory mybag = new ItemInventory();
+        Inventory mybag = new Inventory();
 
         // 用注册表添加
         mybag.add(Items.MOONLIGHT_HERB, 3);

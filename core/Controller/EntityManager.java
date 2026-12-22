@@ -8,6 +8,7 @@ import asset.definition.ActionDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.Equipments;
 import asset.equipment.Equipment.EquipmentSlot;
+import asset.inventory.InventoryEnrty;
 import asset.item.Items;
 import entity.Entity;
 import entity.data.EntityPreset;
@@ -18,6 +19,7 @@ import entity.sofia.Sofia;
 import entity.sofia.SofiaBehavior;
 import console.ConsoleInput;
 import asset.definition.EquipmentDefinition;
+import asset.definition.Item;
 
 public class EntityManager {
     private ConsoleInput input;
@@ -48,6 +50,12 @@ public class EntityManager {
         player.addCard(Actions.GAIN_SHIELD);
 
         player.addItem(Items.MOONLIGHT_HERB, 200);
+        
+        Equipment asitem = new Equipment(Equipments.DOMINATOR);
+
+        asitem.insert(Actions.RAILGUN, 1);
+
+        player.addItem(asitem);
         
         Equipment cheater = new Equipment(Equipments.WOOD_STAFF);
         cheater.insert(Actions.GOD_BLESSING, 1);
@@ -86,8 +94,6 @@ public class EntityManager {
         clean();
 
         player.removeCard(Actions.COMMON_ATTACK);
-
-        player.addCard(Actions.GOD_PUNISHMENT);
 
         player.getEquipment(EquipmentSlot.HEAD)
         .remove(1);

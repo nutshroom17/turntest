@@ -7,10 +7,14 @@ import java.util.List;
 import java.util.Objects;
 
 import asset.definition.ActionDefinition;
+import asset.definition.EquipmentDefinition;
 import asset.definition.Item;
 import asset.definition.ItemDefinition;
+import asset.equipment.Equipment;
+import asset.inventory.InventoryEnrty;
+import asset.item.ItemStack;
 import entity.Entity;
-
+import entity.sofia.Sofia;
 import combat.Result.*;
 import console.CombatOption;
 import effect.Effect;
@@ -121,7 +125,7 @@ public class CombatSystem {
                 result = battle(actor, targets, action);
             }
             case ITEM -> {
-                Item item = actor.selectItem();
+                InventoryEnrty item = actor.selectItem();
                 result = useItem(actor, targets, item);
             }
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
@@ -137,12 +141,25 @@ public class CombatSystem {
         return this.battle.battle(actor, targets, action);
     }
 
-    public CombatResult useItem(Entity actor, List<Entity> targets, Item item) {
-        if(item instanceof ItemDefinition itemDef) {
-            return this.useItem.use(actor, targets, itemDef);
+    public CombatResult useItem(Entity actor, List<Entity> targets, InventoryEnrty item) {
+        if(item instanceof ItemStack itemStack) {
+            return this.useItem.use(actor, targets, itemStack.getItem());
         }
         // 装备类待修正
-        return null;
+        if(item instanceof Equipment equipment) {
+            if(actor instanceof Sofia sofia) {
+                sofia.equip(equipment);
+                System.out.println(equipment.getName());
+                return new CombatResult(
+                    equipment.getName(),
+                    actor.takeSnapshot(),
+                    List.of(),
+                    List.of(),
+                    List.of()
+        );
+            }
+        }
+        throw new IllegalStateException("Invalid item.");
     }
 
     public int getRound() {

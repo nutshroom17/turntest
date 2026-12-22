@@ -91,7 +91,22 @@ public class Items {
             )
         )
     );
-
+    public static final Item DOMINATOR = register(
+        new EquipmentDefinition(
+            "32767",
+            "dominator",
+            EquipmentSlot.WEAPON,
+            new ArrayList<>(
+                List.of(99, 99)
+            ),
+            new BonusStats(
+                999,
+                999,
+                999
+            ),
+            new Effect()
+        )
+    );
     private static Item register(Item def) {
         if(ITEM_TEMPLATE.containsKey(def.id())) {
             // 重复注册检测

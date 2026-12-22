@@ -4,6 +4,7 @@ import java.util.List;
 
 import asset.definition.Item;
 import asset.definition.ItemDefinition;
+import asset.inventory.InventoryEnrty;
 import effect.Effect;
 
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import java.util.ArrayList;
  * [12] isEmpty() <br>
  * [13] getSpace() <br>
  */
-public class ItemStack implements Stack {
+public class ItemStack implements InventoryEnrty {
     private final ItemDefinition item;
     private int quantity;
     
@@ -130,4 +131,5 @@ public class ItemStack implements Stack {
     public boolean isUnique() {
         return item.unique();
     }
+
 }

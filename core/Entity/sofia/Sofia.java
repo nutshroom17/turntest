@@ -10,8 +10,10 @@ import asset.definition.Item;
 import asset.equipment.Equipment;
 import asset.equipment.EquipmentSet;
 import asset.equipment.Equipment.EquipmentSlot;
-import asset.item.ItemInventory;
+import asset.inventory.Inventory;
+import asset.inventory.InventoryEnrty;
 import asset.item.ItemStack;
+import asset.item.Items;
 import entity.Behavior;
 import entity.Entity;
 import entity.data.EntityPreset;
@@ -20,12 +22,12 @@ public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
     private Deck deck;
     // 暂时没有区分战斗状态与非战斗状态
-    private ItemInventory inventory;
+    private Inventory inventory;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
         this.deck = new Deck();
-        this.inventory = new ItemInventory();
+        this.inventory = new Inventory();
         // 初始化装备卡槽加入卡组
         this.equipmentSet.addCardsTo(deck);
     }
@@ -33,6 +35,10 @@ public class Sofia extends Entity {
     @Override
     public ActionDefinition selectAction() throws IOException {
         return getBehavior().selectAction(deck);
+    }
+
+    public void addItem(InventoryEnrty item) {
+        inventory.add(item);
     }
 
     public void addItem(Item item, int quantity) {
@@ -56,9 +62,10 @@ public class Sofia extends Entity {
         super.recover();
         this.deck.buildDrawPile();;
     }
-    public Item selectItem() throws IOException {
-        Item item = super.getBehavior().selectItem(inventory);
-        removeItem(item, 1);
+
+    public InventoryEnrty selectItem() throws IOException {
+        InventoryEnrty item = super.getBehavior().selectItem(inventory);
+        removeItem(Items.getById(item.getId()), 1);
         return item;
     }
     // 委托equipmentSet

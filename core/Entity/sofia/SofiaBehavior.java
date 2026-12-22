@@ -8,8 +8,9 @@ import asset.card.Deck;
 import asset.definition.ActionDefinition;
 import asset.definition.Item;
 import asset.equipment.EquipmentSet;
-import asset.item.ItemInventory;
-import asset.item.ItemInventory.ItemInfo;
+import asset.inventory.Inventory;
+import asset.inventory.Inventory.ItemInfo;
+import asset.inventory.InventoryEnrty;
 import asset.item.Items;
 
 import java.util.EnumMap;
@@ -46,10 +47,9 @@ public class SofiaBehavior implements Behavior {
         return this.input.selectCard(hands);
     };
     @Override
-    public Item selectItem(ItemInventory inventory) throws IOException {
+    public InventoryEnrty selectItem(Inventory inventory) throws IOException {
         this.input.setName(this.name);
-        Map<Integer, ItemInfo> items = inventory.showStackInfo();
-        return this.input.selectItem(items);
+        return this.input.selectItem(inventory);
     }
     @Override
     public List<Entity> selectTargetFrom(List<Entity> entities, String type) {

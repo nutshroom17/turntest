@@ -11,8 +11,11 @@ import java.util.Map;
 import asset.action.Actions;
 import asset.definition.ActionDefinition;
 import asset.definition.Item;
+import asset.inventory.Inventory;
+import asset.inventory.InventoryEnrty;
+import asset.inventory.Inventory.ItemInfo;
+import asset.item.ItemStack;
 import asset.item.Items;
-import asset.item.ItemInventory.ItemInfo;
 
 public class ConsoleInput {
     BufferedReader reader;
@@ -111,13 +114,14 @@ public class ConsoleInput {
         }
     }
 
-    public Item selectItem(Map<Integer, ItemInfo> items) throws IOException {
+    public InventoryEnrty selectItem(Inventory inventory) throws IOException {
         while(true) {
-            if(items.isEmpty()) {
+            Map<Integer, ItemInfo> items = inventory.showStackInfo();
+            if(inventory.showStackInfo().size() == 0) {
                 System.out.println("===============");
                 System.out.println("No item.");
                 System.out.println("===============");
-                break;
+                return null;
             }
             // 获取手牌列表
             System.out.println("===============");
@@ -136,14 +140,13 @@ public class ConsoleInput {
             if(selected != 0 && selected <= items.size()) {
                 // 返回对应action
                 
-                return Items.getById(items.get(selected).id());
+                return inventory.selectAt(selected - 1, 1);
             }
             System.out.println("===============");
             System.out.println("Invalid action.");
             System.out.println("===============");
         }
         // 如何设计无物品时返回？
-        return null;
     }
     public ActionDefinition selectCard(List<ActionDefinition> hands) throws IOException {
         while(true) {
