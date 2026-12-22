@@ -15,14 +15,7 @@ public class Deck {
     public Deck() {
         this.cards = new ArrayList<>();
         buildDrawPile();
-        // init();
     }
-
-    // private void init() {
-    //     this.add(Actions.COMMON_ATTACK);
-    //     this.add(Actions.GAIN_SHIELD);
-    //     this.add(Actions.SHIELD_ATTACK);
-    // }
 
     public void buildDrawPile() {
         drawPile = new ArrayList<>(cards);
@@ -35,13 +28,12 @@ public class Deck {
 
     public void add(Action action) {
         cards.add(action);
+        drawPile.add(action);
     }
 
     public void remove(Action action) {
         cards.remove(action);
-        if(drawPile.contains(action)) {
-            drawPile.remove(action);
-        }
+        // drawPile.remove(action);
     }
 
     public List<Action> getCards() {

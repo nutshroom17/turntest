@@ -37,7 +37,7 @@ public class EquipmentSet {
     public void addCardsTo(Deck deck) {
         equipped.forEach((slot, equipment) -> {
             for(Action card : equipment.getCards()) {
-                equipment.setBundDeck(deck);
+                equipment.bindDeck(deck);
                 deck.add(card);
             }
         });

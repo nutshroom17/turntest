@@ -47,13 +47,12 @@ public class Sofia extends Entity {
     public Equipment equip(Equipment equipment) {
         Equipment replaced = equipmentSet.equip(equipment);
         // 穿上装备重新计算属性
-        resetBonusStats(equipmentSet.getBonusStats());
-        // 若是已经插卡的装备，适配卡组
-        equipment.addCardTo(deck);
+        resetBonusStats(equipmentSet.getBonusStats());;
         // 后续监听卡槽插拔
-        equipment.setBundDeck(deck);
+        equipment.bindDeck(deck);
+        // 替换掉的解绑
         if (replaced != null) {
-            replaced.removeCardFrom(deck);
+            replaced.unbindDeck();
         }
         // 测试用log
         System.out.println(equipment.getName());
@@ -65,9 +64,9 @@ public class Sofia extends Entity {
         Equipment unequiped = equipmentSet.unequip(slot);
         // 卸下装备重新计算属性
         resetBonusStats(equipmentSet.getBonusStats());
-        // 若是已经插卡的装备，适配卡组
+        // 解绑卡组
         if(unequiped != null) {
-            unequiped.removeCardFrom(deck);
+            unequiped.unbindDeck();
         }
         return unequiped;
     }

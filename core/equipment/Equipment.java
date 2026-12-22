@@ -32,7 +32,7 @@ public class Equipment {
 
     private final EquipmentDefinition definition;
     private final List<Socket> sockets;
-    private Deck bundDeck;
+    private Deck boundDeck;
     public Equipment(EquipmentDefinition definition) {
         this.definition = definition;
         this.sockets = new ArrayList<>();
@@ -47,8 +47,18 @@ public class Equipment {
         }
     }
 
-    public void setBundDeck(Deck bundDeck) {
-        this.bundDeck = bundDeck;
+    // 绑定卡组
+    public void bindDeck(Deck boundDeck) {
+        this.boundDeck = boundDeck;
+        addCardTo(boundDeck);
+    }
+
+    // 解绑卡组
+    public void unbindDeck() {
+        if (boundDeck == null) return;
+
+        removeCardFrom(boundDeck);
+        boundDeck = null;
     }
 
     public boolean insert(Action card, int socketNo) {
@@ -58,11 +68,12 @@ public class Equipment {
         if(socketNo <= 0 || socketNo > sockets.size()) {
             throw new IllegalArgumentException("No socket here.");
         }
+        boolean inserted = sockets.get(socketNo - 1).insert(card);
         // 若绑定卡组，则随时适配
-        if(this.bundDeck != null) {
-            this.bundDeck.add(card);
+        if(inserted && this.boundDeck != null) {
+            this.boundDeck.add(card);
         }
-        return sockets.get(socketNo - 1).insert(card);
+        return inserted;
     }
 
     // public Action remove(String id) {
@@ -78,18 +89,19 @@ public class Equipment {
             throw new NullPointerException("No card in this socket.");
         }
         // 若绑定卡组，则随时适配
-        if(this.bundDeck != null) {
-            this.bundDeck.remove(removed);
+        if(this.boundDeck != null) {
+            this.boundDeck.remove(removed);
         }
         return removed;
     }
 
     public List<Action> removeAll() {
         List<Action> salvage = new ArrayList<>();
-        for(Socket socket : sockets) {
-            Action removed = socket.remove();
+         for (int i = 0; i < sockets.size(); i++) {
+            Socket removed = sockets.get(i);
             if(removed != null) {
-                salvage.add(removed);
+                // 复用remove逻辑
+                salvage.add(remove(i + 1));
             }
         }
         return List.copyOf(salvage);
