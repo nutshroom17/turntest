@@ -6,10 +6,12 @@ import java.util.List;
 
 import asset.card.Deck;
 import asset.definition.ActionDefinition;
+import asset.definition.Item;
 import asset.equipment.Equipment;
 import asset.equipment.EquipmentSet;
 import asset.equipment.Equipment.EquipmentSlot;
 import asset.item.ItemInventory;
+import asset.item.ItemStack;
 import entity.Behavior;
 import entity.Entity;
 import entity.data.EntityPreset;
@@ -33,6 +35,14 @@ public class Sofia extends Entity {
         return getBehavior().selectAction(deck);
     }
 
+    public void addItem(Item item, int quantity) {
+        inventory.add(item, quantity);
+    }
+
+    public void removeItem(Item item, int quantity) {
+       inventory.remove(item, quantity);
+    }
+
     public void addCard(ActionDefinition card) {
         this.deck.add(card);
     }
@@ -46,7 +56,11 @@ public class Sofia extends Entity {
         super.recover();
         this.deck.buildDrawPile();;
     }
-
+    public Item selectItem() throws IOException {
+        Item item = super.getBehavior().selectItem(inventory);
+        removeItem(item, 1);
+        return item;
+    }
     // 委托equipmentSet
     public Equipment equip(Equipment equipment) {
         Equipment replaced = equipmentSet.equip(equipment);

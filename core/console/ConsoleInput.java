@@ -10,6 +10,9 @@ import java.util.Map;
 
 import asset.action.Actions;
 import asset.definition.ActionDefinition;
+import asset.definition.Item;
+import asset.item.Items;
+import asset.item.ItemInventory.ItemInfo;
 
 public class ConsoleInput {
     BufferedReader reader;
@@ -81,13 +84,6 @@ public class ConsoleInput {
             printCombatOption();
             String text = readInput();
             CombatOption option = CombatOption.getByText(text);
-            if(option == CombatOption.ITEM) {
-                System.out.println("===============");
-                System.out.println("Sorry. \"" + option.getName() + "\" developing.");
-                System.out.println("===============");
-                System.out.println();
-                continue;
-            }
             if(option != null) {
                 return option;
             }
@@ -115,6 +111,40 @@ public class ConsoleInput {
         }
     }
 
+    public Item selectItem(Map<Integer, ItemInfo> items) throws IOException {
+        while(true) {
+            if(items.isEmpty()) {
+                System.out.println("===============");
+                System.out.println("No item.");
+                System.out.println("===============");
+                break;
+            }
+            // 获取手牌列表
+            System.out.println("===============");
+            System.out.println("[?] choose item for " + name);
+            for(int i = 0; i < items.size(); i++) {
+                System.out.println(" > " + (i + 1) + ") " + items.get(i + 1).name() + " remaining: " + items.get(i + 1).quantity());
+            }
+            System.out.println("===============");
+
+            String text = readInput();
+            int selected = 0;
+            if(!text.isBlank()) {
+                selected = Integer.parseInt(text);
+            }
+            // 获取选项
+            if(selected != 0 && selected <= items.size()) {
+                // 返回对应action
+                
+                return Items.getById(items.get(selected).id());
+            }
+            System.out.println("===============");
+            System.out.println("Invalid action.");
+            System.out.println("===============");
+        }
+        // 如何设计无物品时返回？
+        return null;
+    }
     public ActionDefinition selectCard(List<ActionDefinition> hands) throws IOException {
         while(true) {
             if(hands.isEmpty()) {
@@ -146,5 +176,4 @@ public class ConsoleInput {
             System.out.println("===============");
         }
     }
-
 }

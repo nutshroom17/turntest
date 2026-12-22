@@ -2,25 +2,33 @@ package combat;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
 import asset.definition.ActionDefinition;
+import asset.definition.Item;
+import asset.definition.ItemDefinition;
 import entity.Entity;
 
 import combat.Result.*;
 import console.CombatOption;
+import effect.Effect;
+import effect.EffectDefinition;
+import effect.EffectInfo;
 
 public class CombatSystem {
     private List<Entity> entities;
     private int currentIndex = 0;
     private int round = 1;
-    private Battle battleAct;
+    private Battle battle;
+    private UseItem useItem;
     private boolean win = false;
     private boolean defeat = false;
 
     public CombatSystem(List<Entity> entities) {
-        this.battleAct = new Battle();
+        this.battle = new Battle();
+        this.useItem = new UseItem();
         this.entities = entities;
         // 排除死亡个体
         this.entities = this.getActiveList();
@@ -102,18 +110,19 @@ public class CombatSystem {
         Entity actor = getCurrentActor();
         // actor选择行动类型
         CombatOption combatOption = actor.selectCombatOption();
-        // actor选择行动选项
-        ActionDefinition action = actor.selectAction();
-        // 根据activeList和action取得目标（通过action范围取得之机能未实现）
-        List<Entity> targets = actor.selectTargetFrom(activeList, action);
+        List<Entity> targets = actor.selectTargetFrom(activeList);
 
         switch (combatOption) {
             case BATTLE -> {
+                // actor选择行动选项
+                ActionDefinition action = actor.selectAction();
+                // 根据activeList和action取得目标（通过action范围取得之机能未实现）
+
                 result = battle(actor, targets, action);
             }
             case ITEM -> {
-                System.out.println("developing");
-                result = null;
+                Item item = actor.selectItem();
+                result = useItem(actor, targets, item);
             }
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
         }
@@ -125,7 +134,15 @@ public class CombatSystem {
     }
 
     public CombatResult battle(Entity actor, List<Entity> targets, ActionDefinition action) {
-        return this.battleAct.battle(actor, targets, action);
+        return this.battle.battle(actor, targets, action);
+    }
+
+    public CombatResult useItem(Entity actor, List<Entity> targets, Item item) {
+        if(item instanceof ItemDefinition itemDef) {
+            return this.useItem.use(actor, targets, itemDef);
+        }
+        // 装备类待修正
+        return null;
     }
 
     public int getRound() {

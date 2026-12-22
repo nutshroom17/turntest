@@ -48,6 +48,7 @@ public class ItemStack implements Stack {
     public static List<ItemStack> split(Item item, int quantity) {
         List<ItemStack> stacks = new ArrayList<>();
         if(item instanceof ItemDefinition itemDef) {
+            
             if(quantity < 0) {
                 throw new IllegalArgumentException("Invalid quantity: ItemStock.split;");
             }
@@ -63,8 +64,8 @@ public class ItemStack implements Stack {
                 stacks.add(new ItemStack(itemDef, Math.min(currentQuantity, itemDef.maxStack())));
                 // 更新剩余数量
                 currentQuantity -= itemDef.maxStack();
-                return stacks;
             }
+            return stacks;
         }
         throw new IllegalStateException("Ivalid item for spliting.");
     }

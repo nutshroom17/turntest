@@ -197,6 +197,7 @@ public class ItemInventory {
     
     // 储存背包可暴露信息
     public record ItemInfo(
+        String id,
         String name,
         int quantity
     ) {}
@@ -211,7 +212,7 @@ public class ItemInventory {
             return Map.of();
         }
         for(int i = 0; i < itemStacks.size(); i++) {
-            itemInfo = new ItemInfo(itemStacks.get(i).getName(), itemStacks.get(i).getQuantity());
+            itemInfo = new ItemInfo(itemStacks.get(i).getId(),itemStacks.get(i).getName(), itemStacks.get(i).getQuantity());
             stackInfo.put(i + 1, itemInfo);
         }
         return stackInfo;

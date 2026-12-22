@@ -5,7 +5,9 @@ import java.util.List;
 import asset.action.Actions;
 import asset.card.Deck;
 import asset.definition.ActionDefinition;
+import asset.definition.Item;
 import asset.equipment.EquipmentSet;
+import asset.item.ItemInventory;
 
 import java.util.ArrayList;
 
@@ -33,8 +35,13 @@ public class EnemyBehavior implements Behavior {
     public ActionDefinition selectAction(Deck deck) throws IOException {
         return Actions.COMMON_ATTACK;
     };
+
     @Override
-    public List<Entity> selectTargetFrom(List<Entity> entities, ActionDefinition action, String type) {
+    public Item selectItem(ItemInventory inventory) {
+        return null;
+    }
+    @Override
+    public List<Entity> selectTargetFrom(List<Entity> entities, String type) {
         List<Entity> targets = new ArrayList<>();
         for(Entity target : entities) {
             if(!target.getType().equals(type) && !target.isDead()) {

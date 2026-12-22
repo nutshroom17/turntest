@@ -8,6 +8,7 @@ import asset.definition.ActionDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.Equipments;
 import asset.equipment.Equipment.EquipmentSlot;
+import asset.item.Items;
 import entity.Entity;
 import entity.data.EntityPreset;
 import entity.data.EntitySnapshot;
@@ -45,6 +46,8 @@ public class EntityManager {
         player.addCard(Actions.COMMON_ATTACK);
         player.addCard(Actions.SHIELD_ATTACK);
         player.addCard(Actions.GAIN_SHIELD);
+
+        player.addItem(Items.MOONLIGHT_HERB, 200);
         
         Equipment cheater = new Equipment(Equipments.WOOD_STAFF);
         cheater.insert(Actions.GOD_BLESSING, 1);

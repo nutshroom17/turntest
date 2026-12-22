@@ -45,7 +45,7 @@ public class Items {
         false,
         new Effect()
         .addEffect(
-            (a, r) -> 5,
+            (a, r) -> 99,
             1,
             1,
             EffectType.HEALING,
