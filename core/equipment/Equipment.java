@@ -6,6 +6,7 @@ import java.util.Objects;
 
 import action.Action;
 import action.Actions;
+import card.Deck;
 import card.Socket;
 import entity.sofia.BonusStats;
 public class Equipment {
@@ -31,6 +32,7 @@ public class Equipment {
 
     private final EquipmentDefinition definition;
     private final List<Socket> sockets;
+    private Deck bundDeck;
     public Equipment(EquipmentDefinition definition) {
         this.definition = definition;
         this.sockets = new ArrayList<>();
@@ -45,6 +47,10 @@ public class Equipment {
         }
     }
 
+    public void setBundDeck(Deck bundDeck) {
+        this.bundDeck = bundDeck;
+    }
+
     public boolean insert(Action card, int socketNo) {
         if(card == null) {
             throw new NullPointerException("Invalid card.");
@@ -52,7 +58,10 @@ public class Equipment {
         if(socketNo <= 0 || socketNo > sockets.size()) {
             throw new IllegalArgumentException("No socket here.");
         }
-
+        // 若绑定卡组，则随时适配
+        if(this.bundDeck != null) {
+            this.bundDeck.add(card);
+        }
         return sockets.get(socketNo - 1).insert(card);
     }
 
@@ -67,6 +76,10 @@ public class Equipment {
         Action removed = sockets.get(socketNo - 1).remove();
         if(removed == null) {
             throw new NullPointerException("No card in this socket.");
+        }
+        // 若绑定卡组，则随时适配
+        if(this.bundDeck != null) {
+            this.bundDeck.remove(removed);
         }
         return removed;
     }
@@ -98,6 +111,18 @@ public class Equipment {
             }
         }
         return List.copyOf(cards);
+    }
+
+    public void addCardTo(Deck deck) {
+        for(Action card : getCards()) {
+            deck.add(card);
+        }
+    }
+
+    public void removeCardFrom(Deck deck) {
+        for(Action card : getCards()) {
+            deck.remove(card);
+        }
     }
 
     public BonusStats getStats() {

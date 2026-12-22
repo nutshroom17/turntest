@@ -34,10 +34,11 @@ public class EquipmentSet {
         return equipped.containsKey(slot);
     }
 
-    public void addCardsTo(List<Action> cards) {
-        equipped.forEach((slot, equepment) -> {
-            for(Action card : equepment.getCards()) {
-                cards.add(card);
+    public void addCardsTo(Deck deck) {
+        equipped.forEach((slot, equipment) -> {
+            for(Action card : equipment.getCards()) {
+                equipment.setBundDeck(deck);
+                deck.add(card);
             }
         });
     }

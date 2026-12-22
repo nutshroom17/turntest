@@ -20,6 +20,8 @@ public class Sofia extends Entity {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
         this.deck = new Deck();
+        // 初始化装备卡槽加入卡组
+        this.equipmentSet.addCardsTo(deck);
     }
 
     @Override
@@ -43,25 +45,37 @@ public class Sofia extends Entity {
 
     // 委托equipmentSet
     public Equipment equip(Equipment equipment) {
-        Equipment equiped = equipmentSet.equip(equipment);
+        Equipment replaced = equipmentSet.equip(equipment);
         // 穿上装备重新计算属性
         resetBonusStats(equipmentSet.getBonusStats());
+        // 若是已经插卡的装备，适配卡组
+        equipment.addCardTo(deck);
+        // 后续监听卡槽插拔
+        equipment.setBundDeck(deck);
+        if (replaced != null) {
+            replaced.removeCardFrom(deck);
+        }
         // 测试用log
         System.out.println(equipment.getName());
         System.out.println(equipmentSet.getBonusStats());
-        return equiped;
+        return replaced;
     }
 
     public Equipment unequip(EquipmentSlot slot) {
         Equipment unequiped = equipmentSet.unequip(slot);
         // 卸下装备重新计算属性
         resetBonusStats(equipmentSet.getBonusStats());
+        // 若是已经插卡的装备，适配卡组
+        if(unequiped != null) {
+            unequiped.removeCardFrom(deck);
+        }
         return unequiped;
     }
     
     public Equipment getEquipment(EquipmentSlot slot) {
         return equipmentSet.getEquipment(slot);
     }
+
     public boolean isEquipped(EquipmentSlot slot) {
         return equipmentSet.isEquipped(slot);
     }
