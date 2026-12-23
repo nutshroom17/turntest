@@ -100,7 +100,7 @@ public class CombatResolution {
     // [待修改] 这里装备使用时机有问题，实际上进入回合前属性就已经点上了，后续装备效果按照的是适配装备属性后的数值
     public CombatResult resolve(Entity actor, List<Entity> targets, InventoryEntry entry) {
         if(entry instanceof Equipment equipment && actor instanceof Sofia sofia) {
-            sofia.equip(equipment);
+            if (!sofia.equip(equipment)) return null;
         }
         return resolve(actor, targets, entry.getEffect(), entry.getName());
     }

@@ -49,7 +49,7 @@ public class EntityManager {
         player.addCard(Actions.SHIELD_ATTACK);
         player.addCard(Actions.GAIN_SHIELD);
 
-        player.addItem(Items.MOONLIGHT_HERB, 200);
+        player.addItem(Items.MOONLIGHT_HERB, 3069);
         
         Equipment asitem = new Equipment(Equipments.DOMINATOR);
 
@@ -60,6 +60,10 @@ public class EntityManager {
         Equipment cheater = new Equipment(Equipments.WOOD_STAFF);
         cheater.insert(Actions.GOD_BLESSING, 1);
         player.equip(cheater);
+
+        Equipment cheater2 = new Equipment(Equipments.DOMINATOR);
+        cheater2.insert(Actions.GOD_BLESSING, 1);
+        player.equip(cheater2);
 
         clean();
         player.recover();
