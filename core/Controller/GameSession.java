@@ -21,11 +21,11 @@ public class GameSession {
             }
             case 2 -> {
                 entityManager.round2();
-                scenario.scenario2();
+                scenario.scenario1();
             }
             case 3 -> {
                 entityManager.round3();
-                scenario.scenario3();
+                scenario.scenario1();
             }
             default -> throw new IllegalStateException();
         }

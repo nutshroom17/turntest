@@ -55,7 +55,7 @@ public class EntityManager {
 
         asitem.insert(Actions.RAILGUN, 1);
 
-        player.addItem(asitem);
+        player.addToInventory(asitem);
         
         Equipment cheater = new Equipment(Equipments.WOOD_STAFF);
         cheater.insert(Actions.GOD_BLESSING, 1);
@@ -73,8 +73,6 @@ public class EntityManager {
 
     public EntityManager round2() {
         clean();
-
-        player.unequip(EquipmentSlot.WEAPON);
 
         Equipment myHat = new Equipment(Equipments.COMMON_WITCH_HAT);
         myHat.insert(Actions.HEALING,1);
@@ -101,10 +99,10 @@ public class EntityManager {
         player.getEquipment(EquipmentSlot.HEAD)
         .insert(Actions.GOD_BLESSING, 1);
 
-        Equipment mrQuin = new Equipment(Equipments.DARK_SWORD);
-        mrQuin.insert(Actions.SWEEP, 1);
-        mrQuin.insert(Actions.HEAVY_ATTACK, 2);
-        player.equip(mrQuin);
+        // Equipment mrQuin = new Equipment(Equipments.DARK_SWORD);
+        // mrQuin.insert(Actions.SWEEP, 1);
+        // mrQuin.insert(Actions.HEAVY_ATTACK, 2);
+        // player.equip(mrQuin);
 
         player.recover();
         

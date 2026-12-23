@@ -117,7 +117,8 @@ public abstract class Entity implements EntityInfo {
             this.stats.getHP(),
             this.stats.getATK(),
             this.stats.getSHD(),
-            this.preset.getSpawn()
+            this.preset.getSpawn(),
+            this.stats.getMaxHP()
         );
         return snapshot;
     }

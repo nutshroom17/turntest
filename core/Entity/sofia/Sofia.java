@@ -7,6 +7,7 @@ import java.util.List;
 import asset.card.Deck;
 import asset.definition.ActionDefinition;
 import asset.definition.Item;
+import asset.definition.ItemDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.EquipmentSet;
 import asset.equipment.Equipment.EquipmentSlot;
@@ -37,22 +38,25 @@ public class Sofia extends Entity {
         return getBehavior().selectAction(deck);
     }
 
-    public void addItem(InventoryEnrty item) {
+    // 委托背包
+    public void addToInventory(InventoryEnrty item) {
         inventory.add(item);
     }
-
-    public void addItem(Item item, int quantity) {
+    public void addItem(ItemDefinition item, int quantity) {
         inventory.add(item, quantity);
     }
-
-    public void removeItem(Item item, int quantity) {
+    public void addItemById(String id, int quantity) {
+        addItem(Items.getById(id), quantity);
+    }
+    // 自动扣除时使用？
+    public void removeItem(ItemDefinition item, int quantity) {
        inventory.remove(item, quantity);
     }
 
+    // 委托卡组
     public void addCard(ActionDefinition card) {
         this.deck.add(card);
     }
-
     public void removeCard(ActionDefinition card) {
         this.deck.remove(card);
     }
@@ -64,19 +68,20 @@ public class Sofia extends Entity {
     }
 
     public InventoryEnrty selectItem() throws IOException {
-        InventoryEnrty item = super.getBehavior().selectItem(inventory);
-        removeItem(Items.getById(item.getId()), 1);
-        return item;
+        InventoryEnrty enrty = super.getBehavior().selectItem(inventory);
+        inventory.removeA(enrty);
+        return enrty;
     }
+
     // 委托equipmentSet
     public Equipment equip(Equipment equipment) {
-        Equipment replaced = equipmentSet.equip(equipment);
-        // 穿上装备重新计算属性
-        resetBonusStats(equipmentSet.getBonusStats());
         // 重复穿戴同一装备时不重置绑定
         if (equipmentSet.getEquipment(equipment.getSlot()) == equipment) {
             return null;
         }
+        Equipment replaced = equipmentSet.equip(equipment);
+        // 穿上装备重新计算属性
+        resetBonusStats(equipmentSet.getBonusStats());
         // 替换掉的解绑
         if (replaced != null) {
             replaced.unbindDeck();

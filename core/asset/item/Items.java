@@ -23,7 +23,7 @@ import asset.definition.Item;
  */
 public class Items {
     // 新建注册表
-    private static final Map<String, Item> ITEM_TEMPLATE = new HashMap<>();
+    private static final Map<String, ItemDefinition> ITEM_TEMPLATE = new HashMap<>();
     // 防止实例化
     private Items() {
 
@@ -37,7 +37,7 @@ public class Items {
     //    b) 执行 register(new ItemDefinition(...)) -> 存入 Map，赋值给 MOONLIGHT_HERB
     //    c) 类加载完毕。拿到 MOONLIGHT_HERB 的内存地址，new 出第一个 ItemStack(地址, 数量)
     // 3. 玩家第二次物品，直接跳过 static 初始化代码，拿到同一个内存地址。
-    public static final Item MOONLIGHT_HERB = register(new ItemDefinition(
+    public static final ItemDefinition MOONLIGHT_HERB = register(new ItemDefinition(
         ItemConstants.MOONLIGHT_HERB_ID,
         ItemConstants.MOONLIGHT_HERB_NAME,
         5,
@@ -52,7 +52,7 @@ public class Items {
             Recipient.ACTOR
         )
     ));
-    public static final Item RED_MUSHROOM = register(new ItemDefinition(
+    public static final ItemDefinition RED_MUSHROOM = register(new ItemDefinition(
         ItemConstants.RED_MUSHROOM_ID,
         ItemConstants.RED_MUSHROOM_NAME,
         3,
@@ -67,66 +67,25 @@ public class Items {
             Recipient.TARGET
         )
     ));
-    
-    public static final Item DARK_SWORD = register(
-        new EquipmentDefinition(
-            "22",
-            "dark sword",
-            EquipmentSlot.WEAPON,
-            new ArrayList<>(
-                List.of(2,2)
-            ),
-            new BonusStats(
-                5,
-                2,
-                3
-            ),
-            new Effect()
-            .addEffect(
-                (a, r) -> 0,
-                1,
-                1,
-                EffectType.EQUIPMENT,
-                Recipient.ACTOR
-            )
-        )
-    );
-    public static final Item DOMINATOR = register(
-        new EquipmentDefinition(
-            "32767",
-            "dominator",
-            EquipmentSlot.WEAPON,
-            new ArrayList<>(
-                List.of(99, 99)
-            ),
-            new BonusStats(
-                999,
-                999,
-                999
-            ),
-            new Effect()
-        )
-    );
-    private static Item register(Item def) {
+    private static ItemDefinition register(ItemDefinition def) {
         if(ITEM_TEMPLATE.containsKey(def.id())) {
             // 重复注册检测
             throw new IllegalArgumentException("Duplicate item: " + def.id());
         }
         // 按id加入
-        // 若是独立物品
-        switch (def) {
-            case ItemDefinition itemDef -> ITEM_TEMPLATE.put(itemDef.id(), itemDef);
-            case EquipmentDefinition equipmentDef -> ITEM_TEMPLATE.put(equipmentDef.id(), equipmentDef);
-        }
-        // ITEM_TEMPLATE.put(def.id(), def);
+        // switch (def) {
+        //     case ItemDefinition itemDef -> ITEM_TEMPLATE.put(itemDef.id(), itemDef);
+        //     case EquipmentDefinition equipmentDef -> ITEM_TEMPLATE.put(equipmentDef.id(), equipmentDef);
+        // }
+        ITEM_TEMPLATE.put(def.id(), def);
         return def;
     }
     // 用id获取
-    public static Item getById(String id) {
+    public static ItemDefinition getById(String id) {
         if(id == null || id.equals("")) {
             throw new IllegalArgumentException("Invalid id: Items.getById;");
         }
-        Item item = ITEM_TEMPLATE.get(id);
+        ItemDefinition item = ITEM_TEMPLATE.get(id);
         if(item != null) {
             return item;
         }

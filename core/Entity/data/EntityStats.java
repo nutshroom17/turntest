@@ -32,7 +32,7 @@ public class EntityStats {
         MaxHP = Math.max(preset.getBaseHP() + bonusStats.bonusHP(), 1);
         ATK = preset.getBaseATK() + bonusStats.bonusATK();
         initialSHD = bonusStats.bonusSHD();
-
+        SHD += initialSHD;
         // 临时属性
         if(HP > MaxHP) {
             HP = MaxHP;

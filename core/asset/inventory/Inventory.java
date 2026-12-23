@@ -52,7 +52,7 @@ public class Inventory {
         return add(ItemStack.split(id, quantity));
     }
     // items 用add接口
-    public int add(Item item, int quantity) {
+    public int add(ItemDefinition item, int quantity) {
         return add(ItemStack.split(item, quantity));
     }
 
@@ -144,7 +144,7 @@ public class Inventory {
     }
 
     // items 用移除接口
-    public void remove(Item item, int quantity) {
+    public void remove(ItemDefinition item, int quantity) {
         remove(item.id(), quantity);
     }
 
@@ -154,22 +154,6 @@ public class Inventory {
             throw new IllegalArgumentException("Invalid operation: ItemInventory.remove();");
         }
         // 移除装备
-        if(Items.getById(id) instanceof EquipmentDefinition) {
-            int remaining = 0;
-            for(InventoryEnrty entry : entries) {
-                if(id.equals(entry.getId())){
-                    remaining += 1;
-                }
-            }
-
-            if(quantity > remaining) {
-                throw new IllegalArgumentException("Remaining not enough: ItemInventory.remove();");
-            }
-
-            for(int i = entries.size() - 1; i >= 0 && i < quantity; i--) {
-                entries.remove(i);
-            }
-        }
 
         // 移除物品
         if(Items.getById(id) instanceof ItemDefinition) {
@@ -223,6 +207,7 @@ public class Inventory {
         }
         return removed;
     }
+
     private boolean checkCapacity() {
         if(entries.size() == capacity) {
             return false;
@@ -263,5 +248,48 @@ public class Inventory {
             return null;
         }
         return entries.get(entryNo);
+    }
+
+    // 移除一整栈
+    public int removeAllOf(InventoryEnrty entry) {
+        boolean removed = entries.remove(entry);
+        int removedCount = 0;
+        if(removed) {
+            removedCount += entry.getQuantity();
+        }
+        return removedCount;
+    }
+
+    // 当栈移除1个
+    public int removeA(InventoryEnrty entry) {
+        if(entry == null) {
+            return 0;
+        }
+        if(entry.getQuantity() == 1) {
+            removeAllOf(entry);
+            return 1;
+        }
+        if(entry instanceof ItemStack stack) {
+            stack.remove(1);
+            return 1;
+        }
+        throw new IllegalStateException("Invalid inventory entry.");
+    }
+
+    // 当栈移除最大不超过当前个数个
+    public int removeAt(int entryNo, int quantity) {
+        InventoryEnrty entry = selectAt(entryNo, quantity);
+        if(entry == null) {
+            return 0;
+        }
+        if(entry.getQuantity() == quantity) {
+            entries.remove(entry);
+            return entry.getQuantity();
+        }
+        if(entry instanceof ItemStack stack) {
+            stack.remove(quantity);
+            return quantity;
+        }
+        throw new IllegalStateException("Invalid inventory entry.");
     }
 }

@@ -46,7 +46,7 @@ public class ItemStack implements InventoryEnrty {
     }
 
     // 创建多组物品时（不用该方法创建时默认最大创建一组）
-    public static List<ItemStack> split(Item item, int quantity) {
+    public static List<ItemStack> split(ItemDefinition item, int quantity) {
         List<ItemStack> stacks = new ArrayList<>();
         if(item instanceof ItemDefinition itemDef) {
             

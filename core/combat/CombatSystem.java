@@ -125,8 +125,8 @@ public class CombatSystem {
                 result = battle(actor, targets, action);
             }
             case ITEM -> {
-                InventoryEnrty item = actor.selectItem();
-                result = useItem(actor, targets, item);
+                InventoryEnrty entry = actor.selectItem();
+                result = useItem(actor, targets, entry);
             }
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
         }
@@ -141,12 +141,12 @@ public class CombatSystem {
         return this.battle.battle(actor, targets, action);
     }
 
-    public CombatResult useItem(Entity actor, List<Entity> targets, InventoryEnrty item) {
-        if(item instanceof ItemStack itemStack) {
+    public CombatResult useItem(Entity actor, List<Entity> targets, InventoryEnrty entry) {
+        if(entry instanceof ItemStack itemStack) {
             return this.useItem.use(actor, targets, itemStack.getItem());
         }
         // 装备类待修正
-        if(item instanceof Equipment equipment) {
+        if(entry instanceof Equipment equipment) {
             if(actor instanceof Sofia sofia) {
                 sofia.equip(equipment);
                 System.out.println(equipment.getName());
