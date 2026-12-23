@@ -12,7 +12,7 @@ import asset.action.Actions;
 import asset.definition.ActionDefinition;
 import asset.definition.Item;
 import asset.inventory.Inventory;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
 import asset.inventory.Inventory.ItemInfo;
 import asset.item.ItemStack;
 import asset.item.Items;
@@ -34,7 +34,7 @@ public class ConsoleInput {
     }
     private Map<String, String> getActionList() {
         Map<String, String> list = new HashMap<>();
-        // enum.values() 可以取所有值
+        // enum.values() 蜿ｯ莉･蜿匁園譛牙�ｼ
         for (ActionOption phase : ActionOption.values()) {
             list.put(phase.getId(), phase.getAction().name());
         }
@@ -71,7 +71,7 @@ public class ConsoleInput {
             return this.reader;
     }
 
-    // 统一处理输入流关闭检测
+    // 扈滉ｸ�螟�逅�霎灘�･豬∝�ｳ髣ｭ譽�豬�
     private String readInput() throws IOException {
         String text = reader.readLine();
 
@@ -98,14 +98,14 @@ public class ConsoleInput {
     
     public ActionDefinition selectAction() throws IOException {
         while(true) {
-            // 获取 action 列表
+            // 闔ｷ蜿� action 蛻苓｡ｨ
             printActionList();
 
             String text = readInput();
-            // 获取选项
+            // 闔ｷ蜿夜�蛾｡ｹ
             ActionOption option = ActionOption.getById(text);
             if(option != null) {
-                // 返回对应action
+                // 霑泌屓蟇ｹ蠎蚤ction
                 return option.getAction();
             }
             System.out.println("===============");
@@ -114,7 +114,7 @@ public class ConsoleInput {
         }
     }
 
-    public InventoryEnrty selectItem(Inventory inventory) throws IOException {
+    public InventoryEntry selectItem(Inventory inventory) throws IOException {
         while(true) {
             Map<Integer, ItemInfo> items = inventory.showStackInfo();
             if(inventory.showStackInfo().size() == 0) {
@@ -140,7 +140,7 @@ public class ConsoleInput {
             if(selected != 0 && selected <= items.size()) {
                 // 返回对应action
                 
-                return inventory.selectAt(selected - 1, 1);
+                return inventory.selectAt(selected - 1);
             }
             System.out.println("===============");
             System.out.println("Invalid action.");

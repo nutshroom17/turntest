@@ -23,14 +23,14 @@ import asset.item.Items;
  *  removeAll(id)
  */
 public class Inventory {
-    private final List<InventoryEnrty> entries;
+    private final List<InventoryEntry> entries;
     private final int capacity = 32;
     public Inventory() {
         this.entries = new ArrayList<>();
     }
 
 
-    public int add(InventoryEnrty item) {
+    public int add(InventoryEntry item) {
         if(!checkCapacity()) {
             return 0;
         }
@@ -44,21 +44,21 @@ public class Inventory {
         throw new IllegalStateException("Ivalid item type.");
     }
 
-    // id 用add接口
+    // id 逕ｨadd謗･蜿｣
     public int add(String id, int quantity) {
         if(id == null || id.equals("")) {
             throw new IllegalArgumentException("Invalid id: Inventory.add;");
         }
         return add(ItemStack.split(id, quantity));
     }
-    // items 用add接口
+    // items 逕ｨadd謗･蜿｣
     public int add(ItemDefinition item, int quantity) {
         return add(ItemStack.split(item, quantity));
     }
 
-    // 道具堆split用接口
+    // 驕灘�ｷ蝣�split逕ｨ謗･蜿｣
     private int add(List<ItemStack> newStacks) {
-        // 无物品时返回
+        // 譌�迚ｩ蜩∵慮霑泌屓
         if(newStacks == null) {
             return 0;
         }
@@ -69,44 +69,44 @@ public class Inventory {
         return added;
     }
 
-    // 增加道具
-    // 返回获取数量
+    // 蠅槫刈驕灘�ｷ
+    // 霑泌屓闔ｷ蜿匁焚驥�
     private int add(ItemStack newStack) {
-        // 为null报错
+        // 荳ｺnull謚･髞�
         if(newStack == null) {
             throw new IllegalArgumentException("Invalid stack: ItemInventory.add;");
         }
-        // 为0不添加
+        // 荳ｺ0荳肴ｷｻ蜉�
         if(newStack.getQuantity() == 0) {
             return 0;
         }
-        // 合并同类物品
+        // 蜷亥ｹｶ蜷檎ｱｻ迚ｩ蜩�
         int mergedQuantity = merge(newStack);
         int currentQuantity = newStack.getQuantity() - mergedQuantity;
-        // 若无可添加项目，提前结算
+        // 闍･譌�蜿ｯ豺ｻ蜉�鬘ｹ逶ｮ�ｼ梧署蜑咲ｻ鍋ｮ�
         if (currentQuantity == 0) {
             return mergedQuantity;
         }
-        // 检查最大容量，询问是否可添加
+        // 譽�譟･譛�螟ｧ螳ｹ驥擾ｼ瑚ｯ｢髣ｮ譏ｯ蜷ｦ蜿ｯ豺ｻ蜉�
         if(!checkCapacity()) {
-            // 若不可追加，则返回已获取数量
+            // 闍･荳榊庄霑ｽ蜉��ｼ悟�呵ｿ泌屓蟾ｲ闔ｷ蜿匁焚驥�
             return newStack.getQuantity() - currentQuantity;
         }
-        // 正式向新槽里追加
+        // 豁｣蠑丞髄譁ｰ讒ｽ驥瑚ｿｽ蜉�
         entries.add(new ItemStack(newStack.getItem(), currentQuantity));
-        // 返回全部数量
+        // 霑泌屓蜈ｨ驛ｨ謨ｰ驥�
         return newStack.getQuantity();
     }
 
-    // 同类合并处理 内部版
+    // 蜷檎ｱｻ蜷亥ｹｶ螟�逅� 蜀�驛ｨ迚�
     private int merge(ItemStack newStack) {
-        // unique物品不合并
+        // unique迚ｩ蜩∽ｸ榊粋蟷ｶ
         if(newStack.isUnique()) return 0;
         return merge(newStack.getItem(), newStack.getQuantity());
     }
 
-    // 同类合并处理
-    // 12.16 升级为不分上限合并，可外部合并。可用于整理背包、一键补全等
+    // 蜷檎ｱｻ蜷亥ｹｶ螟�逅�
+    // 12.16 蜊�郤ｧ荳ｺ荳榊�荳企剞蜷亥ｹｶ�ｼ悟庄螟夜Κ蜷亥ｹｶ縲ょ庄逕ｨ莠取紛逅�閭悟桁縲∽ｸ�髞ｮ陦･蜈ｨ遲�
     public int merge(ItemDefinition item, int quantity) {
         if(item == null) {
             throw new IllegalArgumentException("Invalid item: ItemInventory.merge;");
@@ -114,24 +114,24 @@ public class Inventory {
         if(quantity < 0) {
             throw new IllegalArgumentException("Invalid quantity: ItemInventory.merge;");
         }
-        // unique物品不合并
+        // unique迚ｩ蜩∽ｸ榊粋蟷ｶ
         if(item.unique()) return 0;
         int mergedQuantity = 0;
-        // 查找背包，询问所有格子是否可合并
-        for(InventoryEnrty currentEntry : entries) {
+        // 譟･謇ｾ閭悟桁�ｼ瑚ｯ｢髣ｮ謇�譛画�ｼ蟄先弍蜷ｦ蜿ｯ蜷亥ｹｶ
+        for(InventoryEntry currentEntry : entries) {
             if(currentEntry instanceof ItemStack currentStack) {
                 if(item.id().equals(currentStack.getId())) {
-                    // 堆未满即可合并
+                    // 蝣�譛ｪ貊｡蜊ｳ蜿ｯ蜷亥ｹｶ
                     if(!currentStack.isFull()) {
-                        // 记录剩余量
+                        // 隶ｰ蠖募黄菴咎��
                         int remaining = quantity - mergedQuantity;
-                        // 每次合并记录被合并数量
+                        // 豈乗ｬ｡蜷亥ｹｶ隶ｰ蠖戊｢ｫ蜷亥ｹｶ謨ｰ驥�
                         int merged = Math.min(currentStack.getSpace(), remaining);
-                        // 合并
+                        // 蜷亥ｹｶ
                         currentStack.add(merged);
-                        // 统计合并数量
+                        // 扈溯ｮ｡蜷亥ｹｶ謨ｰ驥�
                         mergedQuantity += merged;
-                        // 若靠填充消耗完数量，离开循环
+                        // 闍･髱�蝪ｫ蜈�豸郁�怜ｮ梧焚驥擾ｼ檎ｦｻ蠑�蠕ｪ邇ｯ
                         if (mergedQuantity == quantity) {
                             break;
                         }
@@ -139,27 +139,27 @@ public class Inventory {
                 }
             }
         }
-        // 返回被合并数量
+        // 霑泌屓陲ｫ蜷亥ｹｶ謨ｰ驥�
         return mergedQuantity;
     }
 
-    // items 用移除接口
+    // items 逕ｨ遘ｻ髯､謗･蜿｣
     public void remove(ItemDefinition item, int quantity) {
         remove(item.id(), quantity);
     }
 
-    // 移除，自动从最后一组中移除
+    // 遘ｻ髯､�ｼ瑚�ｪ蜉ｨ莉取怙蜷惹ｸ�扈�荳ｭ遘ｻ髯､
     public void remove(String id, int quantity) {
         if(id == null || quantity < 0) {
             throw new IllegalArgumentException("Invalid operation: ItemInventory.remove();");
         }
-        // 移除装备
+        // 遘ｻ髯､陬�螟�
 
-        // 移除物品
+        // 遘ｻ髯､迚ｩ蜩�
         if(Items.getById(id) instanceof ItemDefinition) {
-            // 计算当前id的总数
+            // 隶｡邂怜ｽ灘燕id逧�諤ｻ謨ｰ
             int remaining = 0;
-            for(InventoryEnrty entry : entries) {
+            for(InventoryEntry entry : entries) {
                 if(id.equals(entry.getId())){
                     remaining += entry.getQuantity();
                 }
@@ -167,20 +167,20 @@ public class Inventory {
             if(quantity > remaining) {
                 throw new IllegalArgumentException("Remaining not enough: ItemInventory.remove();");
             }
-            // [备注] 未来指定格子时，要使用该功能（自动扣除）先遍历寻找第一个不为满的道具堆
+            // [螟�豕ｨ] 譛ｪ譚･謖�螳壽�ｼ蟄先慮�ｼ瑚ｦ∽ｽｿ逕ｨ隸･蜉溯�ｽ�ｼ郁�ｪ蜉ｨ謇｣髯､�ｼ牙�磯″蜴�蟇ｻ謇ｾ隨ｬ荳�荳ｪ荳堺ｸｺ貊｡逧�驕灘�ｷ蝣�
             // for(ItemStack stack : entries) {
             //     if(id.equals(stack.getId()) && !stack.isFull()){
             //     }
             // }
             int currentQuantity = quantity;
-            // 逆向循环，从最后开始查找
+            // 騾�蜷大ｾｪ邇ｯ�ｼ御ｻ取怙蜷主ｼ�蟋区衍謇ｾ
             for(int i = entries.size() - 1; i >= 0 && currentQuantity > 0; i--) {
                 if(entries.get(i).getId().equals(id)) {
                     ItemStack currentStack = (ItemStack)entries.get(i);
                     int removed = Math.min(currentQuantity, currentStack.getQuantity());
                     currentStack.remove(removed);
                     currentQuantity -= removed;
-                    // 如果当前堆数量减为 0 ，移除
+                    // 螯よ棡蠖灘燕蝣�謨ｰ驥丞�丈ｸｺ 0 �ｼ檎ｧｻ髯､
                     if (currentStack.isEmpty()) {
                         entries.remove(i);
                     }
@@ -190,16 +190,16 @@ public class Inventory {
         }
     }
 
-    // 按id全件删除
-    // 返回删除件数
-    public int removeAll(String id) {
+    // 謖永d蜈ｨ莉ｶ蛻�髯､
+    // 霑泌屓蛻�髯､莉ｶ謨ｰ
+    public int removeAllById(String id) {
         if(id == null || id.equals("")) {
             throw new IllegalArgumentException("Invalid operation: ItemInventory.removeById;");
         }
         int removed = 0;
         // 
         for (int i = entries.size() - 1; i >= 0; i--) {
-            InventoryEnrty entry = entries.get(i);
+            InventoryEntry entry = entries.get(i);
             if (id.equals(entry.getId())) {
                 removed += entry.getQuantity();
                 entries.remove(i);
@@ -219,17 +219,17 @@ public class Inventory {
         return entries.size() == 0;
     }
     
-    // 储存背包可暴露信息
+    // 蛯ｨ蟄倩レ蛹�蜿ｯ證ｴ髴ｲ菫｡諱ｯ
     public record ItemInfo(
         String id,
         String name,
         int quantity
     ) {}
 
-    // 查看背包信息
-    // [待修改] LinkedHashMap
+    // 譟･逵玖レ蛹�菫｡諱ｯ
+    // [蠕�菫ｮ謾ｹ] LinkedHashMap
     public Map<Integer, ItemInfo> showStackInfo() {
-        // 创建背包试图
+        // 蛻帛ｻｺ閭悟桁隸募崟
         Map<Integer, ItemInfo> stackInfo = new LinkedHashMap<>();
         ItemInfo itemInfo;
         if(isEmpty()) {
@@ -243,15 +243,15 @@ public class Inventory {
 
     }
 
-    public InventoryEnrty selectAt(int entryNo, int quantity){
+    public InventoryEntry selectAt(int entryNo){
         if(entryNo > entries.size()) {
             return null;
         }
         return entries.get(entryNo);
     }
 
-    // 移除一整栈
-    public int removeAllOf(InventoryEnrty entry) {
+    // 遘ｻ髯､荳�謨ｴ譬�
+    public int removeAllAt(InventoryEntry entry) {
         boolean removed = entries.remove(entry);
         int removedCount = 0;
         if(removed) {
@@ -260,13 +260,13 @@ public class Inventory {
         return removedCount;
     }
 
-    // 当栈移除1个
-    public int removeA(InventoryEnrty entry) {
+    // 蠖捺�育ｧｻ髯､1荳ｪ
+    public int removeOne(InventoryEntry entry) {
         if(entry == null) {
             return 0;
         }
         if(entry.getQuantity() == 1) {
-            removeAllOf(entry);
+            removeAllAt(entry);
             return 1;
         }
         if(entry instanceof ItemStack stack) {
@@ -276,9 +276,21 @@ public class Inventory {
         throw new IllegalStateException("Invalid inventory entry.");
     }
 
-    // 当栈移除最大不超过当前个数个
+    public int removeOneAt(int entryNo) {
+        return removeAt(entryNo, 1);
+    }
+
+    // 蠖捺�育ｧｻ髯､譛�螟ｧ荳崎ｶ�霑�蠖灘燕荳ｪ謨ｰ荳ｪ
     public int removeAt(int entryNo, int quantity) {
-        InventoryEnrty entry = selectAt(entryNo, quantity);
+        InventoryEntry entry = selectAt(entryNo);
+        if(entry == null) {
+            return 0;
+        }
+        return remove(entry, quantity);
+    }
+
+    // 蠖捺�育ｧｻ髯､譛�螟ｧ荳崎ｶ�霑�蠖灘燕荳ｪ謨ｰ荳ｪ
+    public int remove(InventoryEntry entry, int quantity) {
         if(entry == null) {
             return 0;
         }

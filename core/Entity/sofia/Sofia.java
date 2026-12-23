@@ -12,7 +12,7 @@ import asset.equipment.Equipment;
 import asset.equipment.EquipmentSet;
 import asset.equipment.Equipment.EquipmentSlot;
 import asset.inventory.Inventory;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
 import asset.item.ItemStack;
 import asset.item.Items;
 import entity.Behavior;
@@ -22,14 +22,14 @@ import entity.data.EntityPreset;
 public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
     private Deck deck;
-    // 暂时没有区分战斗状态与非战斗状态
+    // 證よ慮豐｡譛牙玄蛻�謌俶沫迥ｶ諤∽ｸ朱撼謌俶沫迥ｶ諤�
     private Inventory inventory;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
         this.deck = new Deck();
         this.inventory = new Inventory();
-        // 初始化装备卡槽加入卡组
+        // 蛻晏ｧ句喧陬�螟�蜊｡讒ｽ蜉�蜈･蜊｡扈�
         this.equipmentSet.addCardsTo(deck);
     }
 
@@ -38,8 +38,8 @@ public class Sofia extends Entity {
         return getBehavior().selectAction(deck);
     }
 
-    // 委托背包
-    public void addToInventory(InventoryEnrty item) {
+    // 蟋疲汚閭悟桁
+    public void addToInventory(InventoryEntry item) {
         inventory.add(item);
     }
     public void addItem(ItemDefinition item, int quantity) {
@@ -48,12 +48,12 @@ public class Sofia extends Entity {
     public void addItemById(String id, int quantity) {
         addItem(Items.getById(id), quantity);
     }
-    // 自动扣除时使用？
+    // 閾ｪ蜉ｨ謇｣髯､譌ｶ菴ｿ逕ｨ�ｼ�
     public void removeItem(ItemDefinition item, int quantity) {
        inventory.remove(item, quantity);
     }
 
-    // 委托卡组
+    // 蟋疲汚蜊｡扈�
     public void addCard(ActionDefinition card) {
         this.deck.add(card);
     }
@@ -67,9 +67,9 @@ public class Sofia extends Entity {
         this.deck.buildDrawPile();;
     }
 
-    public InventoryEnrty selectItem() throws IOException {
-        InventoryEnrty enrty = super.getBehavior().selectItem(inventory);
-        inventory.removeA(enrty);
+    public InventoryEntry selectItem() throws IOException {
+        InventoryEntry enrty = super.getBehavior().selectItem(inventory);
+        inventory.removeOne(enrty);
         return enrty;
     }
 
@@ -81,10 +81,11 @@ public class Sofia extends Entity {
         }
         Equipment replaced = equipmentSet.equip(equipment);
         // 穿上装备重新计算属性
-        resetBonusStats(equipmentSet.getBonusStats());
+        adaptBonus(equipmentSet.getBonusStats());
         // 替换掉的解绑
         if (replaced != null) {
             replaced.unbindDeck();
+            addToInventory(replaced);
         }
         // 后续监听卡槽插拔
         equipment.bindDeck(deck);
@@ -97,10 +98,11 @@ public class Sofia extends Entity {
     public Equipment unequip(EquipmentSlot slot) {
         Equipment unequiped = equipmentSet.unequip(slot);
         // 卸下装备重新计算属性
-        resetBonusStats(equipmentSet.getBonusStats());
+        adaptBonus(equipmentSet.getBonusStats());
         // 解绑卡组
         if(unequiped != null) {
             unequiped.unbindDeck();
+            addToInventory(unequiped);
         }
         return unequiped;
     }

@@ -10,7 +10,7 @@ import asset.definition.Item;
 import asset.equipment.EquipmentSet;
 import asset.inventory.Inventory;
 import asset.inventory.Inventory.ItemInfo;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
 import asset.item.Items;
 
 import java.util.EnumMap;
@@ -47,7 +47,7 @@ public class SofiaBehavior implements Behavior {
         return this.input.selectCard(hands);
     };
     @Override
-    public InventoryEnrty selectItem(Inventory inventory) throws IOException {
+    public InventoryEntry selectItem(Inventory inventory) throws IOException {
         this.input.setName(this.name);
         return this.input.selectItem(inventory);
     }

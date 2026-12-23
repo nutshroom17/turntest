@@ -7,6 +7,8 @@ import java.util.Map;
 import asset.definition.EquipmentDefinition;
 import asset.equipment.Equipment.EquipmentSlot;
 import effect.Effect;
+import effect.Effect.EffectType;
+import effect.Effect.Recipient;
 import entity.sofia.BonusStats;
 
 import java.util.HashMap;
@@ -21,7 +23,7 @@ public class Equipments {
             "wood staff",
             EquipmentSlot.WEAPON,
             new ArrayList<>(
-                List.of(1)
+                List.of(2)
             ),
             new BonusStats(
                 0,
@@ -80,6 +82,13 @@ public class Equipments {
                 999
             ),
             new Effect()
+            .addEffect(
+                (a, r) -> 999,
+                1,
+                1,
+                EffectType.HEALING,
+                Recipient.ACTOR
+            )
         )
     );
     private static EquipmentDefinition register(EquipmentDefinition definition) {

@@ -8,7 +8,7 @@ import asset.definition.ActionDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.Equipments;
 import asset.equipment.Equipment.EquipmentSlot;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
 import asset.item.Items;
 import entity.Entity;
 import entity.data.EntityPreset;

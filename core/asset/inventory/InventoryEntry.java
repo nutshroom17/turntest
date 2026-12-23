@@ -1,7 +1,10 @@
 package asset.inventory;
 
-public interface InventoryEnrty {
+import effect.EffectInfo;
+
+public interface InventoryEntry {
     String getId();
     String getName();
     int getQuantity();
+    EffectInfo getEffect();
 }

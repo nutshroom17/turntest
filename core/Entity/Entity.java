@@ -10,7 +10,7 @@ import asset.equipment.Equipment;
 import asset.equipment.EquipmentSet;
 import asset.equipment.Equipment.EquipmentSlot;
 import asset.inventory.Inventory;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
 import console.CombatOption;
 import entity.data.EntityInfo;
 import entity.data.EntityPreset;
@@ -32,36 +32,36 @@ public abstract class Entity implements EntityInfo {
         this.behavior = behavior.setName(name);
     }
 
-    // 受到伤害
+    // 蜿怜芦莨､螳ｳ
     public Map<String, Integer> takeDamage(int damage) {
         return stats.takeDamage(damage);
     }
-    // 获得治疗
+    // 闔ｷ蠕玲ｲｻ逍�
     public Map<String, Integer> heal(int healing) {
         return stats.heal(healing);
     }
-    // 获得护盾
+    // 闔ｷ蠕玲侃逶ｾ
     public Map<String, Integer> shieldUp(int healing) {
         return stats.shieldUp(healing);
     }
-    // 刷新状态
+    // 蛻ｷ譁ｰ迥ｶ諤�
     public void recover() {
         this.stats.recover();
     }
 
-    // 获取行为
+    // 闔ｷ蜿冶｡御ｸｺ
     public Behavior getBehavior() {
         return behavior;
     }
-    // 选择战斗选项
+    // 騾画叫謌俶沫騾蛾｡ｹ
     public CombatOption selectCombatOption() throws IOException {
         return this.behavior.selectCombatOption();
     }
-    // 选择卡牌
+    // 騾画叫蜊｡迚�
     public ActionDefinition selectAction() throws IOException {
         return this.behavior.selectAction(null);
     }
-    public InventoryEnrty selectItem() throws IOException {
+    public InventoryEntry selectItem() throws IOException {
         return this.behavior.selectItem(null);
     }
     // 索敌（暂时通用）
@@ -69,7 +69,7 @@ public abstract class Entity implements EntityInfo {
         return this.behavior.selectTargetFrom(entities, this.type);
     }
 
-    protected void resetBonusStats(BonusStats bonusStats) {
+    protected void adaptBonus(BonusStats bonusStats) {
         // BonusStats.EMPTY
         this.stats.adaptBonus(bonusStats);
     }

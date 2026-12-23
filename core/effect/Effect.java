@@ -12,8 +12,7 @@ public class Effect implements EffectInfo {
         DAMAGE,
         HEALING,
         SHIELD_UP,
-        ATK_UP,
-        EQUIPMENT
+        ATK_UP
     }
     private List<EffectDefinition> effects;
 

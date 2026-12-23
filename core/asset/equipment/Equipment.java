@@ -10,9 +10,10 @@ import asset.card.Socket;
 import asset.definition.ActionDefinition;
 import entity.sofia.BonusStats;
 import asset.definition.EquipmentDefinition;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
+import effect.EffectInfo;
 
-public class Equipment implements InventoryEnrty {
+public class Equipment implements InventoryEntry {
     // 查询确信stats也能表示初始属性
     public enum EquipmentSlot {
         WEAPON,
@@ -137,4 +138,7 @@ public class Equipment implements InventoryEnrty {
         return definition.stats();
     }
 
+    public EffectInfo getEffect() {
+        return definition.equipmenEffect();
+    }
 } 

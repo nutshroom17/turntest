@@ -1,4 +1,4 @@
-package combat;
+﻿package combat;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import asset.definition.EquipmentDefinition;
 import asset.definition.Item;
 import asset.definition.ItemDefinition;
 import asset.equipment.Equipment;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
 import asset.item.ItemStack;
 import entity.Entity;
 import entity.sofia.Sofia;
@@ -25,13 +25,13 @@ public class CombatSystem {
     private List<Entity> entities;
     private int currentIndex = 0;
     private int round = 1;
-    private Battle battle;
+    private CombatResolution resolution;
     private UseItem useItem;
     private boolean win = false;
     private boolean defeat = false;
 
     public CombatSystem(List<Entity> entities) {
-        this.battle = new Battle();
+        this.resolution = new CombatResolution();
         this.useItem = new UseItem();
         this.entities = entities;
         // 排除死亡个体
@@ -125,7 +125,7 @@ public class CombatSystem {
                 result = battle(actor, targets, action);
             }
             case ITEM -> {
-                InventoryEnrty entry = actor.selectItem();
+                InventoryEntry entry = actor.selectItem();
                 result = useItem(actor, targets, entry);
             }
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
@@ -138,28 +138,11 @@ public class CombatSystem {
     }
 
     public CombatResult battle(Entity actor, List<Entity> targets, ActionDefinition action) {
-        return this.battle.battle(actor, targets, action);
+        return resolution.resolve(actor, targets, action.actionEffect(), action.name());
     }
 
-    public CombatResult useItem(Entity actor, List<Entity> targets, InventoryEnrty entry) {
-        if(entry instanceof ItemStack itemStack) {
-            return this.useItem.use(actor, targets, itemStack.getItem());
-        }
-        // 装备类待修正
-        if(entry instanceof Equipment equipment) {
-            if(actor instanceof Sofia sofia) {
-                sofia.equip(equipment);
-                System.out.println(equipment.getName());
-                return new CombatResult(
-                    equipment.getName(),
-                    actor.takeSnapshot(),
-                    List.of(),
-                    List.of(),
-                    List.of()
-        );
-            }
-        }
-        throw new IllegalStateException("Invalid item.");
+    public CombatResult useItem(Entity actor, List<Entity> targets, InventoryEntry entry) {
+        return resolution.resolve(actor, targets, entry);
     }
 
     public int getRound() {

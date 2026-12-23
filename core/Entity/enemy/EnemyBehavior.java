@@ -8,7 +8,7 @@ import asset.definition.ActionDefinition;
 import asset.definition.Item;
 import asset.equipment.EquipmentSet;
 import asset.inventory.Inventory;
-import asset.inventory.InventoryEnrty;
+import asset.inventory.InventoryEntry;
 
 import java.util.ArrayList;
 
@@ -38,7 +38,7 @@ public class EnemyBehavior implements Behavior {
     };
 
     @Override
-    public InventoryEnrty selectItem(Inventory inventory) {
+    public InventoryEntry selectItem(Inventory inventory) {
         return null;
     }
     @Override
