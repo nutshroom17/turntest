@@ -39,8 +39,8 @@ public class Sofia extends Entity {
     }
 
     // 委托背包
-    public void addToInventory(InventoryEntry item) {
-        inventory.add(item);
+    public int addToInventory(InventoryEntry item) {
+        return inventory.add(item);
     }
     public void addItem(ItemDefinition item, int quantity) {
         inventory.add(item, quantity);
@@ -74,37 +74,44 @@ public class Sofia extends Entity {
     }
 
     // 委托equipmentSet
-    public Equipment equip(Equipment equipment) {
-        // 重复穿戴同一装备时不重置绑定
-        if (equipmentSet.getEquipment(equipment.getSlot()) == equipment) {
-            return null;
+    public boolean equip(Equipment equipment) {
+        Equipment replaced = equipmentSet.getEquipment(equipment.getSlot());
+        if (replaced == equipment) {
+            return false;
         }
-        Equipment replaced = equipmentSet.equip(equipment);
+        if (replaced != null) {
+            // 背包无法容纳旧装备
+            if (addToInventory(replaced) == 0) {
+                return false;
+            }
+            // 替换掉的解绑
+            replaced.unbindDeck();
+        }
+        equipmentSet.equip(equipment);
         // 穿上装备重新计算属性
         adaptBonus(equipmentSet.getBonusStats());
-        // 替换掉的解绑
-        if (replaced != null) {
-            replaced.unbindDeck();
-            addToInventory(replaced);
-        }
         // 后续监听卡槽插拔
         equipment.bindDeck(deck);
         // 测试用log
         System.out.println(equipment.getName());
         System.out.println(equipmentSet.getBonusStats());
-        return replaced;
+        return true;
     }
 
-    public Equipment unequip(EquipmentSlot slot) {
-        Equipment unequiped = equipmentSet.unequip(slot);
+    public boolean unequip(EquipmentSlot slot) {
+        Equipment equipment = equipmentSet.getEquipment(slot);
+        // 解绑卡组
+        if(equipment == null) {
+            return false;
+        }
+        if (addToInventory(equipment) == 0) {
+            return false;
+        }
+        equipmentSet.unequip(slot);
+        equipment.unbindDeck();
         // 卸下装备重新计算属性
         adaptBonus(equipmentSet.getBonusStats());
-        // 解绑卡组
-        if(unequiped != null) {
-            unequiped.unbindDeck();
-            addToInventory(unequiped);
-        }
-        return unequiped;
+        return true;
     }
     
     public Equipment getEquipment(EquipmentSlot slot) {

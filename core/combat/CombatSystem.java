@@ -124,6 +124,9 @@ public class CombatSystem {
             }
             case ITEM -> {
                 InventoryEntry entry = actor.selectItem();
+                if (entry == null) {
+                    return null;
+                }
                 result = useItem(actor, targets, entry);
             }
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
