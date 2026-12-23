@@ -32,32 +32,32 @@ public abstract class Entity implements EntityInfo {
         this.behavior = behavior.setName(name);
     }
 
-    // 蜿怜芦莨､螳ｳ
+    // 受到伤害
     public Map<String, Integer> takeDamage(int damage) {
         return stats.takeDamage(damage);
     }
-    // 闔ｷ蠕玲ｲｻ逍�
+    // 获得治疗
     public Map<String, Integer> heal(int healing) {
         return stats.heal(healing);
     }
-    // 闔ｷ蠕玲侃逶ｾ
+    // 获得护盾
     public Map<String, Integer> shieldUp(int healing) {
         return stats.shieldUp(healing);
     }
-    // 蛻ｷ譁ｰ迥ｶ諤�
+    // 刷新状态
     public void recover() {
         this.stats.recover();
     }
 
-    // 闔ｷ蜿冶｡御ｸｺ
+    // 获取行为
     public Behavior getBehavior() {
         return behavior;
     }
-    // 騾画叫謌俶沫騾蛾｡ｹ
+    // 选择战斗选项
     public CombatOption selectCombatOption() throws IOException {
         return this.behavior.selectCombatOption();
     }
-    // 騾画叫蜊｡迚�
+    // 选择卡牌
     public ActionDefinition selectAction() throws IOException {
         return this.behavior.selectAction(null);
     }

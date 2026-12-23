@@ -34,7 +34,7 @@ public class ConsoleInput {
     }
     private Map<String, String> getActionList() {
         Map<String, String> list = new HashMap<>();
-        // enum.values() 蜿ｯ莉･蜿匁園譛牙�ｼ
+        // enum.values() 可以取所有值
         for (ActionOption phase : ActionOption.values()) {
             list.put(phase.getId(), phase.getAction().name());
         }
@@ -71,7 +71,7 @@ public class ConsoleInput {
             return this.reader;
     }
 
-    // 扈滉ｸ�螟�逅�霎灘�･豬∝�ｳ髣ｭ譽�豬�
+    // 统一处理输入流关闭检测
     private String readInput() throws IOException {
         String text = reader.readLine();
 
@@ -98,14 +98,14 @@ public class ConsoleInput {
     
     public ActionDefinition selectAction() throws IOException {
         while(true) {
-            // 闔ｷ蜿� action 蛻苓｡ｨ
+            // 获取 action 列表
             printActionList();
 
             String text = readInput();
-            // 闔ｷ蜿夜�蛾｡ｹ
+            // 获取选项
             ActionOption option = ActionOption.getById(text);
             if(option != null) {
-                // 霑泌屓蟇ｹ蠎蚤ction
+                // 返回对应action
                 return option.getAction();
             }
             System.out.println("===============");

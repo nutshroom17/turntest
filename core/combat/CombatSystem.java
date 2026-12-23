@@ -26,13 +26,11 @@ public class CombatSystem {
     private int currentIndex = 0;
     private int round = 1;
     private CombatResolution resolution;
-    private UseItem useItem;
     private boolean win = false;
     private boolean defeat = false;
 
     public CombatSystem(List<Entity> entities) {
         this.resolution = new CombatResolution();
-        this.useItem = new UseItem();
         this.entities = entities;
         // 排除死亡个体
         this.entities = this.getActiveList();

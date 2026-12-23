@@ -25,39 +25,39 @@ import combat.Result.EffectResult;
 
 public class CombatResolution {
 
-    // 陦悟勘�ｼ咤attle
+    // 行动：Battle
     public CombatResult resolve(Entity actor, List<Entity> targets, EffectInfo actionEffect, String actionName) {
-        // 蜃�螟�謾ｶ髮�陦悟勘扈捺棡
+        // 准备收集行动结果
         List<EffectResult> effectResults = new ArrayList<>();
         List<EntitySnapshot> targeSnapshots = new ArrayList<>();
-        // 謌俶沫蜑崎執蜿門ｿｫ辣ｧ
+        // 战斗前获取快照
         List<EntitySnapshot> beforeBattle = new ArrayList<>();
 
         EntitySnapshot actorBefore = actor.takeSnapshot();
         beforeBattle.add(actorBefore);
 
-        // 謌俶沫蜑崎執蜿門ｿｫ辣ｧ
+        // 战斗前获取快照
         beforeBattle.addAll(takeSnapshots(targets));
 
-        // actor 陦悟勘
+        // actor 行动
         List<EffectDefinition> effects = actionEffect.getEffects();
 
         for(EffectDefinition effect : effects) {
 
             List<Entity> recipients = switch (effect.recipient()) {
                 case ACTOR -> List.of(actor);
-                // 莉守ｴ｢蠑� 0 蛻ｰ邏｢謨瑚激蝗ｴ蜀�逧�蜈ｨ驛ｨ逶ｮ譬�
+                // 从索引 0 到索敌范围内的全部目标
                 case TARGET -> targets.subList(0, Math.min(effect.range(), targets.size()));
             };
 
             /**
-             * entity蝨ｨ霑咎�檎悄豁｣陲ｫ菫ｮ謾ｹ
+             * entity在这里真正被修改
              */
-            // 蟇ｹ闌�蝗ｴ蜀�逶ｮ譬�譁ｽ蜉�謨域棡
+            // 对范围内目标施加效果
             for (Entity recipient : recipients) {
                 for(int i = 0; i < effect.times(); i++) {
-                    // 豈乗ｬ｡謾ｻ蜃ｻ迢ｬ遶玖ｮ｡邂玲焚蛟ｼ
-                    // 邇ｩ螳ｶ螻樊�ｧ謖臥�ｧ謚�閭ｽ菴ｿ逕ｨ蜑咲ｮ�
+                    // 每次攻击独立计算数值
+                    // 玩家属性按照技能使用前算
                     int amount = effect.calculator().calculate(actorBefore, recipient.takeSnapshot());
                     boolean wasAlive = !recipient.isDead();
 
@@ -77,7 +77,7 @@ public class CombatResolution {
                             calculatedAmount = new HashMap<>();
                         }
                     }
-                    // 隶ｰ蠖墓ｯ乗ｬ｡謨域棡逧�蠢ｫ辣ｧ
+                    // 记录每次效果的快照
                     boolean killed = wasAlive && recipient.isDead();
                     effectResults.add(new EffectResult(calculatedAmount, effect.type(), recipient.takeSnapshot(), killed));
                 }
@@ -85,7 +85,7 @@ public class CombatResolution {
             }
 
         }
-        // 闔ｷ蜿也ｻ捺據譌ｶ蠢ｫ辣ｧ
+        // 获取结束时快照
         targeSnapshots = takeSnapshots(targets);
         
         return new CombatResult(

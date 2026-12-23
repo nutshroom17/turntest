@@ -22,14 +22,14 @@ import entity.data.EntityPreset;
 public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
     private Deck deck;
-    // 證よ慮豐｡譛牙玄蛻�謌俶沫迥ｶ諤∽ｸ朱撼謌俶沫迥ｶ諤�
+    // 暂时没有区分战斗状态与非战斗状态
     private Inventory inventory;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
         this.deck = new Deck();
         this.inventory = new Inventory();
-        // 蛻晏ｧ句喧陬�螟�蜊｡讒ｽ蜉�蜈･蜊｡扈�
+        // 初始化装备卡槽加入卡组
         this.equipmentSet.addCardsTo(deck);
     }
 
@@ -38,7 +38,7 @@ public class Sofia extends Entity {
         return getBehavior().selectAction(deck);
     }
 
-    // 蟋疲汚閭悟桁
+    // 委托背包
     public void addToInventory(InventoryEntry item) {
         inventory.add(item);
     }
@@ -48,12 +48,12 @@ public class Sofia extends Entity {
     public void addItemById(String id, int quantity) {
         addItem(Items.getById(id), quantity);
     }
-    // 閾ｪ蜉ｨ謇｣髯､譌ｶ菴ｿ逕ｨ�ｼ�
+    // 自动扣除时使用？
     public void removeItem(ItemDefinition item, int quantity) {
        inventory.remove(item, quantity);
     }
 
-    // 蟋疲汚蜊｡扈�
+    // 委托卡组
     public void addCard(ActionDefinition card) {
         this.deck.add(card);
     }
