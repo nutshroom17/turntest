@@ -2,7 +2,9 @@ package asset.card;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 import asset.action.Actions;
 import asset.definition.ActionDefinition;
@@ -11,6 +13,7 @@ import effect.Effect.EffectType;
 import effect.Effect.Recipient;
 
 public class Deck {
+    private final Map<CardZone, List<ActionDefinition>> deck = new EnumMap<>(CardZone.class);
     private final List<ActionDefinition> cards;
     private List<ActionDefinition> drawPile;
     private List<ActionDefinition> discard;
@@ -18,7 +21,32 @@ public class Deck {
     public Deck() {
         this.cards = new ArrayList<>();
         initDrawPile();
+        this.discard =  new ArrayList<>();
         hands = new ArrayList<>();
+
+        initialize();
+    }
+
+    private void initialize() {
+        for(CardZone zone : CardZone.values()) {
+            deck.put(zone, new ArrayList<>());
+        }
+    }
+
+    public ActionDefinition move(CardZone from, CardZone to, int index) {
+        List<ActionDefinition> fromZone = deck.get(from);
+        List<ActionDefinition> toZone = deck.get(to);
+        if(fromZone == null || toZone == null) {
+            throw new IllegalArgumentException("Invalid cardzone.");
+        }
+        if(index < 0 || index > deck.get(from).size()) {
+            throw new IllegalArgumentException("Invalid index.");
+        }
+        ActionDefinition moved = fromZone.remove(index);
+        if (moved != null) {
+            toZone.add(moved);
+        }
+        return moved;
     }
 
     // 初始化牌山
