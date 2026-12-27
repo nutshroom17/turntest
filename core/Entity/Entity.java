@@ -49,6 +49,11 @@ public abstract class Entity implements EntityInfo {
         this.stats.recover();
     }
 
+    // 精力扣除
+    public void costSTA(int cost) {
+        this.stats.costSTA(cost);
+    }
+
     // 获取行为
     public Behavior getBehavior() {
         return behavior;
@@ -72,6 +77,10 @@ public abstract class Entity implements EntityInfo {
     protected void adaptBonus(BonusStats bonusStats) {
         // BonusStats.EMPTY
         this.stats.adaptBonus(bonusStats);
+    }
+    
+    public int getDrawable() {
+        return this.stats.getDrawable();
     }
 
     // 角色名
@@ -118,7 +127,8 @@ public abstract class Entity implements EntityInfo {
             this.stats.getATK(),
             this.stats.getSHD(),
             this.preset.getSpawn(),
-            this.stats.getMaxHP()
+            this.stats.getMaxHP(),
+            this.stats.getSTA()
         );
         return snapshot;
     }

@@ -36,7 +36,7 @@ public class Danjon3Remaster {
                 }
             }
             player = this.entityManager.getPlayer();
-            System.out.println(player.name() + " HP " + player.HP() +" / " + player.MaxHP() + " SHD " + player.SHD());
+            System.out.println(player.name() + " HP " + player.HP() +" / " + player.MaxHP() + " SHD " + player.SHD() + " STA " + player.STA());
             // System.out.println("That's time to protect the peace of the world.");
             return true;
         } catch(InterruptedException e) {

@@ -1,9 +1,9 @@
 package entity.data;
 
 public enum EntityPreset {
-    WITCH("player", 10, 0, 1, 1, ""),
-    MONSTER("enemy",5, 0, 0, 0,""),
-    ALIEN("enemy",8, 1, 2, 0,"It seems like not T**opi."),
+    WITCH("player", 10, 0, 1, 3, ""),
+    MONSTER("enemy",5, 0, 0, 1,""),
+    ALIEN("enemy",8, 1, 2, 1,"It seems like not T**opi."),
     DEMON_KING("enemy",15, 3, 5, 0,"Your Daddy right here is The Demon King!"),
     TEST("enemy",0, 0, 1, 0,"");
 
@@ -11,15 +11,15 @@ public enum EntityPreset {
     private final int baseHP;
     private final int baseATK;
     private final int baseSHD;
-    private final int baseSpeed;
+    private final int baseSTA;
     private final String spawn;
 
-    EntityPreset(String type, int baseHP, int baseATK, int baseSHD, int baseSpeed, String spawn) {
+    EntityPreset(String type, int baseHP, int baseATK, int baseSHD, int baseSTA, String spawn) {
         this.type = type;
         this.baseHP = baseHP;
         this.baseATK = baseATK;
         this.baseSHD = baseSHD;
-        this.baseSpeed = baseSpeed;
+        this.baseSTA = baseSTA;
         this.spawn = spawn;
     }
     public String getType() {
@@ -34,8 +34,8 @@ public enum EntityPreset {
     public int getBaseSHD() {
         return baseSHD;
     }
-    public int getBaseSpeed() {
-        return baseSpeed;
+    public int getBaseSTA() {
+        return baseSTA;
     }
     public String getSpawn() {
         return spawn;

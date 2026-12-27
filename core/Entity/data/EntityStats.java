@@ -14,8 +14,9 @@ public class EntityStats {
     private int HP;
     private int ATK;
     private int SHD;
-    private int speed;
+    private int STA;
     private int initialSHD;
+    private int drawable;
 
     public EntityStats(EntityPreset preset) {
         this.preset = preset;
@@ -23,8 +24,9 @@ public class EntityStats {
         this.HP = preset.getBaseHP();
         this.ATK = preset.getBaseATK();
         this.SHD = preset.getBaseSHD();
-        this.speed = preset.getBaseSpeed();
+        this.STA = preset.getBaseSTA();
         this.initialSHD = 0;
+        this.drawable = 3;
     }
 
     public void adaptBonus(BonusStats bonusStats){
@@ -45,6 +47,13 @@ public class EntityStats {
     public void recover() {
         HP = MaxHP;
         resetShield();
+    }
+
+    public void costSTA(int cost) {
+        if(cost > STA) {
+            throw new IllegalArgumentException("Invalid cost.");
+        }
+        STA -= cost; 
     }
 
     private void resetShield() {
@@ -109,6 +118,15 @@ public class EntityStats {
     }
     public int getMaxHP() {
         return MaxHP;
+    }
+    public int getSTA() {
+        return STA;
+    }
+    public void setDrawable(int drawable) {
+        this.drawable = drawable;
+    }
+    public int getDrawable() {
+        return drawable;
     }
 
     // public void setSHD(int SHD) {

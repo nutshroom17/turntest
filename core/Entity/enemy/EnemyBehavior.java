@@ -21,6 +21,8 @@ import java.io.IOException;
 
 public class EnemyBehavior implements Behavior {
     private String name;
+    private int STA;
+    private int offset;
     public EnemyBehavior() {
     }
     @Override
@@ -29,8 +31,19 @@ public class EnemyBehavior implements Behavior {
         return this;
     }
     @Override
+    public EnemyBehavior setSTA(int STA) {
+        this.STA = STA;
+        return this;
+    }
+    @Override
     public CombatOption selectCombatOption() {
-        return CombatOption.BATTLE;
+        offset++;
+        if(offset == 1) {
+            return CombatOption.BATTLE;
+        } else {
+            offset = 0;
+            return CombatOption.SKIP;
+        }
     };
     @Override
     public ActionDefinition selectAction(Deck deck) throws IOException {

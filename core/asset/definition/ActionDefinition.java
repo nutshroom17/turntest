@@ -8,6 +8,7 @@ public record ActionDefinition (
     String id,
     String name,
     int level,
+    int cost,
     EffectInfo actionEffect
 
 ) implements Card {

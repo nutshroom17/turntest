@@ -35,7 +35,12 @@ public class Sofia extends Entity {
 
     @Override
     public ActionDefinition selectAction() throws IOException {
-        return getBehavior().selectAction(deck);
+        getBehavior().setSTA(takeSnapshot().STA());
+        ActionDefinition selected = getBehavior().selectAction(deck);
+        if(selected != null) {
+            costSTA(selected.cost());
+        }
+        return selected;
     }
 
     // 委托背包
@@ -60,11 +65,17 @@ public class Sofia extends Entity {
     public void removeCard(ActionDefinition card) {
         this.deck.remove(card);
     }
+    public void draw() {
+        int drawable = getDrawable();
+        deck.draw(drawable);
+    }
 
     @Override
     public void recover() {
         super.recover();
-        this.deck.buildDrawPile();;
+        this.deck.clearHands();
+        this.deck.buildDrawPile();
+        deck.draw(2);
     }
 
     public InventoryEntry selectItem() throws IOException {

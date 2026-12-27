@@ -160,7 +160,7 @@ public class ConsoleInput {
             System.out.println("===============");
             System.out.println("[?] choose action for " + name);
             for(int i = 0; i < hands.size(); i++) {
-                System.out.println(" > " + (i + 1) + ") " + hands.get(i).name());
+                System.out.println(" > " + (i + 1) + ") " + hands.get(i).name() + "  -cost: " + hands.get(i).cost());
             }
             System.out.println("===============");
 

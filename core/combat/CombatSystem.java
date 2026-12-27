@@ -119,7 +119,6 @@ public class CombatSystem {
                 // actor选择行动选项
                 ActionDefinition action = actor.selectAction();
                 // 根据activeList和action取得目标（通过action范围取得之机能未实现）
-
                 result = battle(actor, targets, action);
             }
             case ITEM -> {
@@ -129,16 +128,37 @@ public class CombatSystem {
                 }
                 result = useItem(actor, targets, entry);
             }
+            case SKIP -> {
+                result = new CombatResult(
+                    "skip",
+                    actor.takeSnapshot(),
+                    List.of(),
+                    List.of(),
+                    List.of()
+                );
+            }
             default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
         }
         updateOutcome();
-        if (!win && !defeat && result != null) {
+        if (!win && !defeat && result != null && result.actionName().equals("skip")) {
+            if(actor instanceof Sofia sofia) {
+                sofia.draw();
+            }
             advanceTurn();
         }
         return result;
     }
 
     public CombatResult battle(Entity actor, List<Entity> targets, ActionDefinition action) {
+        if(action == null) {
+            return new CombatResult(
+                "no-enough-STA",
+                actor.takeSnapshot(),
+                List.of(),
+                List.of(),
+                List.of()
+            );
+        }
         return resolution.resolve(actor, targets, action.actionEffect(), action.name());
     }
 

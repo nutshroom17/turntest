@@ -13,6 +13,7 @@ import effect.Effect.Recipient;
 public class Deck {
     private final List<ActionDefinition> cards;
     private List<ActionDefinition> drawPile;
+    private List<ActionDefinition> hands;
     public Deck() {
         this.cards = new ArrayList<>();
         buildDrawPile();
@@ -20,7 +21,12 @@ public class Deck {
 
     public void buildDrawPile() {
         drawPile = new ArrayList<>(cards);
+        hands = new ArrayList<>();
         Collections.shuffle(drawPile);
+    }
+
+    public void clearHands() {
+        hands.clear();
     }
 
     public int size() {
@@ -45,19 +51,27 @@ public class Deck {
         if(size <= 0) {
             throw new IllegalArgumentException("Invalid hand size.");
         }
-        List<ActionDefinition> hands = new ArrayList<>();
+        List<ActionDefinition> addhands = new ArrayList<>();
         
-        while(hands.size() < size) {
+        while(addhands.size() < size) {
             if(drawPile.isEmpty()) {
                 buildDrawPile();
                 if(drawPile.isEmpty()) break;
             }
-            int drawnSize = Math.min(size - hands.size(), drawPile.size());
+            int drawnSize = Math.min(size - addhands.size(), drawPile.size());
             List<ActionDefinition> drawn = this.drawPile.subList(0, drawnSize);
-            hands.addAll(drawn);
+            addhands.addAll(drawn);
             drawn.clear();
         }
-
+        hands.addAll(addhands);
+        return List.copyOf(hands);
+    }
+    
+    public ActionDefinition use(ActionDefinition card) {
+        hands.remove(card);
+        return card;
+    }
+    public List<ActionDefinition> getHands() {
         return List.copyOf(hands);
     }
 }

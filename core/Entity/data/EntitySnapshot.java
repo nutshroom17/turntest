@@ -7,7 +7,8 @@ public record EntitySnapshot(
     int ATK,
     int SHD,
     String spawn,
-    int MaxHP
+    int MaxHP,
+    int STA
 ) {
 
 }

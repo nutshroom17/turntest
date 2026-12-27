@@ -14,6 +14,7 @@ import asset.inventory.InventoryEntry;
 
 public interface Behavior {
     Behavior setName(String name);
+    Behavior setSTA(int STA);
     CombatOption selectCombatOption() throws IOException ;
     ActionDefinition selectAction(Deck deck) throws IOException;
     InventoryEntry selectItem(Inventory inventory) throws IOException;

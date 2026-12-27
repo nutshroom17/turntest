@@ -11,11 +11,11 @@ public class ConsoleOut {
         try{
             System.out.println("========================");
             for(EntitySnapshot e : result.beforeAction()) {
-                System.out.println(e.name() + " current HP: " + e.HP() + " / " + e.MaxHP() + " SHD: " + e.SHD());
+                System.out.println(e.name() + " current HP: " + e.HP() + " / " + e.MaxHP() + " SHD: " + e.SHD() + " STA: " + e.STA());
             }
             System.out.println("> ");
             System.out.println("> " + result.actor().name() + " active.");
-            
+            System.out.println(" > " + result.actionName());
             for(EffectResult effectResult : result.effectResults()) {
                 System.out.println(" > " + result.actor().name() + " used " + result.actionName() + " on " + effectResult.recipient().name());
                 switch (effectResult.type()) {
@@ -38,6 +38,7 @@ public class ConsoleOut {
                     }
                 }
             }
+            System.out.println(result.actor().name() + " current HP: " + result.actor().HP() + " / " + result.actor().MaxHP() + " SHD: " + result.actor().SHD() + " STA: " + result.actor().STA());
             System.out.println("========================");
             System.out.println("");
             Thread.sleep(2000);

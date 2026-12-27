@@ -2,7 +2,8 @@ package console;
 
 public enum CombatOption{
     BATTLE("1", "fight it!"),
-    ITEM("2", "use item.");
+    ITEM("2", "use item."),
+    SKIP("3", "skip.");
 
     private final String id;
     private final String name;

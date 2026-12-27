@@ -25,6 +25,7 @@ import java.io.IOException;
 public class SofiaBehavior implements Behavior {
     private final ConsoleInput input;
     private String name;
+    private int STA;
     public SofiaBehavior(ConsoleInput input) {
         this.input = input;
 
@@ -36,6 +37,12 @@ public class SofiaBehavior implements Behavior {
     }
 
     @Override
+    public SofiaBehavior setSTA(int STA) {
+        this.STA = STA;
+        return this;
+    }
+
+    @Override
     public CombatOption selectCombatOption() throws IOException {
         this.input.setName(this.name);
         return input.selectCombatOption();
@@ -43,8 +50,11 @@ public class SofiaBehavior implements Behavior {
     @Override
     public ActionDefinition selectAction(Deck deck) throws IOException {
         this.input.setName(this.name);
-        List<ActionDefinition> hands = deck.draw(10);
-        return this.input.selectCard(hands);
+        ActionDefinition selected = deck.use(this.input.selectCard(deck.getHands()));
+        if(STA < selected.cost()) {
+            return null;
+        }
+        return selected;
     };
     @Override
     public InventoryEntry selectItem(Inventory inventory) throws IOException {
