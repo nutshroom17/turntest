@@ -50,10 +50,11 @@ public class SofiaBehavior implements Behavior {
     @Override
     public ActionDefinition selectAction(Deck deck) throws IOException {
         this.input.setName(this.name);
-        ActionDefinition selected = deck.use(this.input.selectCard(deck.getHands()));
+        ActionDefinition selected = this.input.selectCard(deck.getHands());
         if(STA < selected.cost()) {
             return null;
         }
+        deck.use(selected);
         return selected;
     };
     @Override

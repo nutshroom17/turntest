@@ -60,10 +60,10 @@ public class Sofia extends Entity {
 
     // 委托卡组
     public void addCard(ActionDefinition card) {
-        this.deck.add(card);
+        this.deck.addCard(card);
     }
     public void removeCard(ActionDefinition card) {
-        this.deck.remove(card);
+        this.deck.removeCard(card);
     }
     public void draw() {
         int drawable = getDrawable();
@@ -73,8 +73,9 @@ public class Sofia extends Entity {
     @Override
     public void recover() {
         super.recover();
+        this.deck.initDrawPile();
+        this.deck.initDiscard();
         this.deck.clearHands();
-        this.deck.buildDrawPile();
         deck.draw(2);
     }
 

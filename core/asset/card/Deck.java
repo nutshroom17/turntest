@@ -13,49 +13,82 @@ import effect.Effect.Recipient;
 public class Deck {
     private final List<ActionDefinition> cards;
     private List<ActionDefinition> drawPile;
+    private List<ActionDefinition> discard;
     private List<ActionDefinition> hands;
     public Deck() {
         this.cards = new ArrayList<>();
-        buildDrawPile();
+        initDrawPile();
+        hands = new ArrayList<>();
     }
 
-    public void buildDrawPile() {
+    // 初始化牌山
+    public void initDrawPile() {
         drawPile = new ArrayList<>(cards);
-        hands = new ArrayList<>();
+        reshuffle();
+    }
+
+    // 初始化弃牌堆
+    public List<ActionDefinition> initDiscard() {
+        List<ActionDefinition> currentDiscard = List.copyOf(discard);
+        discard.clear();
+        return currentDiscard;
+    }
+
+    // 洗牌
+    public void reshuffle() {
         Collections.shuffle(drawPile);
     }
 
+    // 清空手牌
     public void clearHands() {
         hands.clear();
     }
 
-    public int size() {
-        return cards.size();
+    // 卡组添加
+    public void addCard(ActionDefinition action) {
+        cards.add(action);
     }
 
-    public void add(ActionDefinition action) {
-        cards.add(action);
+    // 卡组移除
+    public void removeCard(ActionDefinition action) {
+        cards.remove(action);
+    }
+
+    // 牌山添加
+    public void addToDrawPile(ActionDefinition action) {
         drawPile.add(action);
     }
 
-    public void remove(ActionDefinition action) {
-        cards.remove(action);
-        // drawPile.remove(action);
+    // 牌山移除
+    public void removeFromDrawPile(ActionDefinition action) {
+        drawPile.remove(action);
     }
 
-    public List<ActionDefinition> getCards() {
-        return List.copyOf(cards);
+    // 牌山添加
+    public void addToDiscard(ActionDefinition action) {
+        discard.add(action);
     }
 
+    // 牌山移除
+    public void removeFromDiscard(ActionDefinition action) {
+        discard.remove(action);
+    }
+
+    // 获取牌堆信息
+    public List<ActionDefinition> getDrawPile() {
+        return List.copyOf(drawPile);
+    }
+
+    // 抽取手牌
     public List<ActionDefinition> draw(int size) {
         if(size <= 0) {
             throw new IllegalArgumentException("Invalid hand size.");
         }
         List<ActionDefinition> addhands = new ArrayList<>();
-        
+
         while(addhands.size() < size) {
             if(drawPile.isEmpty()) {
-                buildDrawPile();
+                initDrawPile();
                 if(drawPile.isEmpty()) break;
             }
             int drawnSize = Math.min(size - addhands.size(), drawPile.size());
@@ -66,11 +99,12 @@ public class Deck {
         hands.addAll(addhands);
         return List.copyOf(hands);
     }
-    
+
     public ActionDefinition use(ActionDefinition card) {
         hands.remove(card);
         return card;
     }
+
     public List<ActionDefinition> getHands() {
         return List.copyOf(hands);
     }

@@ -61,7 +61,7 @@ public class Equipment implements InventoryEntry {
         boolean inserted = sockets.get(socketNo - 1).insert(card);
         // 若绑定卡组，则随时适配
         if(inserted && this.boundDeck != null) {
-            this.boundDeck.add(card);
+            this.boundDeck.addCard(card);
         }
         return inserted;
     }
@@ -80,7 +80,7 @@ public class Equipment implements InventoryEntry {
         }
         // 若绑定卡组，则随时适配
         if(this.boundDeck != null) {
-            this.boundDeck.remove(removed);
+            this.boundDeck.removeCard(removed);
         }
         return removed;
     }
@@ -124,13 +124,13 @@ public class Equipment implements InventoryEntry {
 
     public void addCardTo(Deck deck) {
         for(ActionDefinition card : getCards()) {
-            deck.add(card);
+            deck.addCard(card);
         }
     }
 
     public void removeCardFrom(Deck deck) {
         for(ActionDefinition card : getCards()) {
-            deck.remove(card);
+            deck.removeCard(card);
         }
     }
 
