@@ -10,10 +10,22 @@ public interface DeckOperation {
     List<ActionDefinition> execute(Deck deck);
     default DeckOperation andThen(DeckOperation next) {
         return deck -> {
-            List<ActionDefinition> moved = new ArrayList<>();
-            moved.addAll(this.execute(deck));
-            moved.addAll(next.execute(deck));
-            return List.copyOf(moved);
+            List<ActionDefinition> result = new ArrayList<>();
+            result.addAll(this.execute(deck));
+            result.addAll(next.execute(deck));
+            return List.copyOf(result);
+        };
+    }
+    default DeckOperation repeat(int count) {
+        if(count < 0) {
+            throw new IllegalArgumentException("Invalid operation times.");
+        }
+        return deck -> {
+            List<ActionDefinition> result = new ArrayList<>();
+            for(int i = 0; i < count; i++) {
+                result.addAll(this.execute(deck));
+            }
+            return List.copyOf(result);
         };
     }
 }

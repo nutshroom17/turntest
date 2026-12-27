@@ -33,20 +33,63 @@ public class Deck {
         }
     }
 
-    public ActionDefinition move(CardZone from, CardZone to, int index) {
+    public List<ActionDefinition> buildDrawPile(List<ActionDefinition> cards) {
+        if(cards.isEmpty()) {
+            drawPile.addAll(cards);
+        }
+        return cards;
+    }
+
+    public List<ActionDefinition> move(CardZone from, CardZone to, int index) {
         List<ActionDefinition> fromZone = deck.get(from);
         List<ActionDefinition> toZone = deck.get(to);
         if(fromZone == null || toZone == null) {
             throw new IllegalArgumentException("Invalid cardzone.");
         }
-        if(index < 0 || index > deck.get(from).size()) {
+        if(index < 0 || index >= deck.get(from).size()) {
             throw new IllegalArgumentException("Invalid index.");
         }
-        ActionDefinition moved = fromZone.remove(index);
-        if (moved != null) {
-            toZone.add(moved);
+        List<ActionDefinition> moved = new ArrayList<>();
+        fromZone.remove(index);
+        if (!moved.isEmpty()) {
+            toZone.addAll(moved);
         }
         return moved;
+    }
+
+    public List<ActionDefinition> moveRange(CardZone from, CardZone to, int start, int count) {
+        List<ActionDefinition> fromZone = deck.get(from);
+        List<ActionDefinition> toZone = deck.get(to);
+        if(fromZone == null || toZone == null) {
+            throw new IllegalArgumentException("Invalid cardzone.");
+        }
+        if(start < 0 || start > deck.get(from).size()) {
+            throw new IllegalArgumentException("Invalid start index.");
+        }
+        if(count < 0 || count + start >= deck.get(from).size()) {
+            throw new IllegalArgumentException("Invalid opration.");
+        }
+        List<ActionDefinition> moved = new ArrayList<>();
+        for(int i = 0; i < count; i++) {
+            fromZone.remove(start + i);
+        }
+        if (!moved.isEmpty()) {
+            toZone.addAll(moved);
+        }
+        return List.copyOf(fromZone);
+    }
+
+    public List<ActionDefinition> moveAll(CardZone from, CardZone to) {
+        List<ActionDefinition> fromZone = deck.get(from);
+        List<ActionDefinition> toZone = deck.get(to);
+        if(fromZone == null || toZone == null) {
+            throw new IllegalArgumentException("Invalid cardzone.");
+        }
+        return List.copyOf(fromZone);
+    }
+
+    public int getHandSize() {
+        return hands.size();
     }
 
     // 初始化牌山
