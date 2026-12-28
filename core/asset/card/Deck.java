@@ -9,7 +9,20 @@ import java.util.function.Consumer;
 
 import asset.definition.ActionDefinition;
 
-
+/**
+ * 
+ * > initalize(List<Card>)
+ * > move(from, to, index)
+ * > moveRange(from, to, start, count)
+ * > moveAll(from, to)
+ * > addCard(zone, Card)
+ * > getSize(zone)
+ * > isEmpty(zone)
+ * > reshuffle(zone)
+ * > dispose()
+ * > execute(DeckRule)
+ * > executeAtomically(DeckRule)
+ */
 public class Deck {
     private Map<CardZone, List<ActionDefinition>> decks = new EnumMap<>(CardZone.class);
     public Deck() {
@@ -29,9 +42,10 @@ public class Deck {
     }
 
 
-    public List<ActionDefinition> move(CardZone from, CardZone to, int index) {
+    public List<DeckContext> move(CardZone from, CardZone to, int index) {
         List<ActionDefinition> fromZone = decks.get(from);
         List<ActionDefinition> toZone = decks.get(to);
+        List<DeckContext> contests;
         if(fromZone == null || toZone == null) {
             throw new IllegalArgumentException("Invalid cardzone.");
         }
@@ -42,11 +56,12 @@ public class Deck {
         moved.add(fromZone.remove(index));
         if (!moved.isEmpty()) {
             toZone.addAll(moved);
+            
         }
-        return moved;
+        return collectContext(from, to, moved);
     }
 
-    public List<ActionDefinition> moveRange(CardZone from, CardZone to, int start, int count) {
+    public List<DeckContext> moveRange(CardZone from, CardZone to, int start, int count) {
         List<ActionDefinition> fromZone = decks.get(from);
         List<ActionDefinition> toZone = decks.get(to);
         if(fromZone == null || toZone == null) {
@@ -65,10 +80,10 @@ public class Deck {
         if (!moved.isEmpty()) {
             toZone.addAll(moved);
         }
-        return List.copyOf(moved);
+        return collectContext(from, to, moved);
     }
 
-    public List<ActionDefinition> moveAll(CardZone from, CardZone to) {
+    public List<DeckContext> moveAll(CardZone from, CardZone to) {
         List<ActionDefinition> fromZone = decks.get(from);
         List<ActionDefinition> toZone = decks.get(to);
         if(fromZone == null || toZone == null) {
@@ -79,15 +94,20 @@ public class Deck {
         if(!moved.isEmpty()) {
             toZone.addAll(moved);
         }
-        return List.copyOf(moved);
+        return collectContext(from, to, moved);
     }
 
-    public List<ActionDefinition> addCard(CardZone zone, ActionDefinition card) {
+    public List<DeckContext> addCard(CardZone zone, ActionDefinition card) {
         if(card == null) {
             throw new IllegalArgumentException("Invalid card.");
         }
         decks.get(zone).add(card);
-        return List.of(card);
+
+        return List.of(new DeckContext(
+                CardZone.OUTSIDE,
+                zone,
+                card
+            ));
     }
     // public List<ActionDefinition> removeCard(CardZone zone, ActionDefinition card) {
     //     if(card == null) {
@@ -120,14 +140,26 @@ public class Deck {
         return List.copyOf(result);
     }
 
-    public List<ActionDefinition> execute(DeckOperation operation) {
+    public List<DeckContext> execute(DeckOperation operation) {
         return DeckRule.execute(operation, this);
     }
 
-    public List<ActionDefinition> executeAtomically(DeckOperation operation) {
+    public List<DeckContext> executeAtomically(DeckOperation operation) {
         Deck copy = new Deck(decks);
-        List<ActionDefinition> result = DeckRule.execute(operation, copy);
+        List<DeckContext> result = DeckRule.execute(operation, copy);
         this.decks = copy.decks;
         return result;
     }
+
+    private List<DeckContext> collectContext(CardZone from, CardZone to, List<ActionDefinition> cards) {
+        List<DeckContext> contexts = new ArrayList<>();
+        for(ActionDefinition card : cards) {
+            contexts.add(new DeckContext(
+                from,
+                to,
+                card
+            ));
+        }
+        return List.copyOf(contexts);
+    } 
 }

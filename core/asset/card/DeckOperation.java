@@ -7,10 +7,10 @@ import asset.definition.ActionDefinition;
 
 @FunctionalInterface
 public interface DeckOperation {
-    List<ActionDefinition> execute(Deck deck);
+    List<DeckContext> execute(Deck deck);
     default DeckOperation andThen(DeckOperation next) {
         return deck -> {
-            List<ActionDefinition> result = new ArrayList<>();
+            List<DeckContext> result = new ArrayList<>();
             result.addAll(this.execute(deck));
             result.addAll(next.execute(deck));
             return List.copyOf(result);
@@ -21,7 +21,7 @@ public interface DeckOperation {
             throw new IllegalArgumentException("Invalid operation times.");
         }
         return deck -> {
-            List<ActionDefinition> result = new ArrayList<>();
+            List<DeckContext> result = new ArrayList<>();
             for(int i = 0; i < count; i++) {
                 result.addAll(this.execute(deck));
             }

@@ -5,13 +5,32 @@ import java.util.List;
 
 import asset.definition.ActionDefinition;
 
+/**
+ * 
+ * > RECYCLE <br>
+ *  <br>
+ * > DRAW_ONE <br>
+ * > DRAW(count) <br>
+ * 
+ * > DISCARD_FIRST <br>
+ * > DISCARD(count) <br>
+ * > DISCARD_ALL <br>
+ *  <br>
+ * > DISCARD_FINAL <br>
+ * > DISCARD_LAST(count) <br>
+ * > DISCARD_DRAW_PILE(count) <br>
+ * > DISCARD_AT(start, count) <br>
+ *  <br>
+ * > ADD_TO_HAND(Card) <br>
+ * 
+ */
 public class DeckRule {
     public static final CardZone DRAW_PILE = CardZone.DRAW_PILE;
     public static final CardZone HAND = CardZone.HAND;
     public static final CardZone DISCARD = CardZone.DISCARD;
 
     public static final DeckOperation RECYCLE = deck -> {
-        List<ActionDefinition> result = 
+        List<DeckContext> result = 
         deck.moveAll(
             DISCARD,
             DRAW_PILE
@@ -27,7 +46,7 @@ public class DeckRule {
             throw new IllegalArgumentException("Invalid draw count.");
         }
         return deck -> {
-            List<ActionDefinition> result = new ArrayList<>();
+            List<DeckContext> result = new ArrayList<>();
             int drawCount = count;
             int drawn = 0;
             while(drawCount > 0) {
@@ -52,28 +71,35 @@ public class DeckRule {
         };
     }
 
-    public static final DeckOperation DISCARD_FIRST = deck ->
-        deck.moveRange(
-            HAND,
-            DISCARD,
-            0,
-            1
-        );
+    public static final DeckOperation DISCARD_FIRST = DISCARD_AT(0,1);
+
+    public static final DeckOperation DISCARD(int count) { return DISCARD_AT(0,count); }
+
     public static final DeckOperation DISCARD_ALL = deck ->
         deck.moveAll(
             HAND,
             DISCARD
         );
     
-    public static final DeckOperation DISCARD_FINAL = deck ->
-        deck.moveRange(
-            HAND,
-            DISCARD,
-            deck.getSize(HAND) - 1,
-            1
-        );
+    public static final DeckOperation DISCARD_FINAL = DISCARD_LAST(1);
+    
+    public static final DeckOperation DISCARD_LAST(int count) {
+        if(count < 0) {
+            throw new IllegalArgumentException("Invalid discard count.");
+        }
+        return deck ->
+            deck.moveRange(
+                HAND,
+                DISCARD,
+                deck.getSize(HAND) - 1,
+                count
+            );
+    }
     
     public static final DeckOperation DISCARD_DRAW_PILE(int count) {
+        if(count < 0) {
+            throw new IllegalArgumentException("Invalid discard count.");
+        }
         return deck -> deck.moveRange(
             DRAW_PILE,
             DISCARD,
@@ -83,6 +109,9 @@ public class DeckRule {
     }
 
     public static final DeckOperation DISCARD_AT(int start, int count) {
+        if(count < 0) {
+            throw new IllegalArgumentException("Invalid discard count.");
+        }
         return deck -> deck.moveRange(
             HAND,
             DISCARD,
@@ -98,13 +127,13 @@ public class DeckRule {
         );
     }
 
-    public List<ActionDefinition> test(Deck deck) {
+    public List<DeckContext> test(Deck deck) {
         return DISCARD_AT(deck.getSize(HAND) - 1, 1).andThen(DRAW_ONE).execute(deck);
     }
 
     public static final DeckOperation testopre = DeckRule.DRAW_ONE.repeat(3).andThen(DeckRule.DISCARD_FIRST).repeat(2);
 
-    public static final List<ActionDefinition> execute(DeckOperation operation, Deck deck) {
+    public static final List<DeckContext> execute(DeckOperation operation, Deck deck) {
         return operation.execute(deck);
     }
 }

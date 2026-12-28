@@ -10,17 +10,25 @@ import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DeckRuleTest {
-    // 异常测试
+
     @Test
-    @DisplayName("ドロー3")
+    @DisplayName("抽3张牌")
     void drawThreeCards() {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
             Actions.COMMON_ATTACK,
-            Actions.HEAVY_ATTACK,
-            Actions.SWEEP,
-            Actions.HEALING
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DRAW(3));
@@ -29,13 +37,14 @@ public class DeckRuleTest {
         // 手牌数
         assertEquals(3, deck.getSize(CardZone.HAND));
         // 牌山数量
-        assertEquals(1, deck.getSize(CardZone.DRAW_PILE));
+        assertEquals(9, deck.getSize(CardZone.DRAW_PILE));
         // 弃牌堆
         assertEquals(0, deck.getSize(CardZone.DISCARD));
     }
 
     // 异常测试
     @Test
+    @DisplayName("负数数值测试")
     void negativeDrawCountShouldThrow() {
         IllegalArgumentException exception = 
             assertThrows(
@@ -49,39 +58,70 @@ public class DeckRuleTest {
     }
 
     @Test
-    void drawExactlyRemainingCards() {
+    @DisplayName("弃牌测试")
+    void discardCards() {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.RAILGUN,
-            Actions.RAILGUN,
-            Actions.RAILGUN
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
         )));
 
-        var result = deck.execute(DeckRule.DRAW(3));
+        var result = deck.execute(DeckRule.DRAW(3).andThen(DeckRule.DISCARD(2)));
         // 返回值
-        assertEquals(3, result.size());
+        assertEquals(5, result.size());
+        // 手牌数
+        assertEquals(1, deck.getSize(CardZone.HAND));
+        // 牌山数量
+        assertEquals(2, deck.getSize(CardZone.DRAW_PILE));
+        // 弃牌堆
+        assertEquals(2, deck.getSize(CardZone.DISCARD));
+    }
+
+    @Test
+    @DisplayName("弃牌数大于牌库数")
+    void discardMoreThanAvailableCardsShouldThrow() {
+        Deck deck = new Deck();
+
+        deck.initialize(new ArrayList<>(List.of(
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
+        )));
+
+        // 异常（部分成功）
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> deck.execute(DeckRule.DRAW(3).andThen(DeckRule.DISCARD_AT(2,2)))
+            );
         // 手牌数
         assertEquals(3, deck.getSize(CardZone.HAND));
         // 牌山数量
-        assertEquals(0, deck.getSize(CardZone.DRAW_PILE));
+        assertEquals(2, deck.getSize(CardZone.DRAW_PILE));
         // 弃牌堆
         assertEquals(0, deck.getSize(CardZone.DISCARD));
     }
 
     @Test
+    @DisplayName("抽牌数大于牌库数")
     void drawMoreThanAvailableCards() {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.RAILGUN
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DRAW(3));
         // 返回值
-        assertEquals(1, result.size());
+        assertEquals(2, result.size());
         // 手牌数
-        assertEquals(1, deck.getSize(CardZone.HAND));
+        assertEquals(2, deck.getSize(CardZone.HAND));
         // 牌山数量
         assertEquals(0, deck.getSize(CardZone.DRAW_PILE));
         // 弃牌堆
@@ -90,11 +130,15 @@ public class DeckRuleTest {
 
     // 副本模式测试
     @Test
+    @DisplayName("不允许部分成功")
     void transactionTest() {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.RAILGUN
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
         )));
 
         // var result = deck.execute(DeckRule.DRAW(1).andThen(DeckRule.DISCARD_AT(0, 2)));
@@ -104,7 +148,7 @@ public class DeckRuleTest {
         // 手牌数
         assertEquals(0, deck.getSize(CardZone.HAND));
         // 牌山数量
-        assertEquals(1, deck.getSize(CardZone.DRAW_PILE));
+        assertEquals(4, deck.getSize(CardZone.DRAW_PILE));
         // 弃牌堆
         assertEquals(0, deck.getSize(CardZone.DISCARD));
     }
