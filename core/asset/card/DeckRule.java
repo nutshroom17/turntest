@@ -105,10 +105,6 @@ public class DeckRule {
     public static final DeckOperation testopre = DeckRule.DRAW_ONE.repeat(3).andThen(DeckRule.DISCARD_FIRST).repeat(2);
 
     public static final List<ActionDefinition> execute(DeckOperation operation, Deck deck) {
-        // try{
-            return operation.execute(deck);
-        // } catch(IllegalArgumentException e) {
-
-        // }
+        return operation.execute(deck);
     }
 }

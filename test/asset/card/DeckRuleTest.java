@@ -49,7 +49,7 @@ public class DeckRuleTest {
     }
 
     @Test
-    void drawTest1() {
+    void drawExactlyRemainingCards() {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
@@ -70,7 +70,7 @@ public class DeckRuleTest {
     }
 
     @Test
-    void drawTest2() {
+    void drawMoreThanAvailableCards() {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
@@ -84,6 +84,27 @@ public class DeckRuleTest {
         assertEquals(1, deck.getSize(CardZone.HAND));
         // 牌山数量
         assertEquals(0, deck.getSize(CardZone.DRAW_PILE));
+        // 弃牌堆
+        assertEquals(0, deck.getSize(CardZone.DISCARD));
+    }
+
+    // 副本模式测试
+    @Test
+    void transactionTest() {
+        Deck deck = new Deck();
+
+        deck.initialize(new ArrayList<>(List.of(
+            Actions.RAILGUN
+        )));
+
+        // var result = deck.execute(DeckRule.DRAW(1).andThen(DeckRule.DISCARD_AT(0, 2)));
+        assertThrows(IllegalArgumentException.class, () -> deck.executeAtomically(DeckRule.DRAW(1).andThen(DeckRule.DISCARD_AT(0, 2))));
+        // 返回值
+        // assertEquals(2, result.size());
+        // 手牌数
+        assertEquals(0, deck.getSize(CardZone.HAND));
+        // 牌山数量
+        assertEquals(1, deck.getSize(CardZone.DRAW_PILE));
         // 弃牌堆
         assertEquals(0, deck.getSize(CardZone.DISCARD));
     }
