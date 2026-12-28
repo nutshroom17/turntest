@@ -3,7 +3,7 @@ package asset.equipment;
 import java.util.Map;
 import java.util.Objects;
 
-import asset.card.Deck;
+import asset.card.DeckOld;
 import asset.definition.ActionDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.Equipment.EquipmentSlot;
@@ -36,7 +36,7 @@ public class EquipmentSet {
         return equipped.containsKey(slot);
     }
 
-    public void addCardsTo(Deck deck) {
+    public void addCardsTo(DeckOld deck) {
         equipped.forEach((slot, equipment) -> {
             equipment.bindDeck(deck);
         });

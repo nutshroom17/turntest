@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import asset.card.Deck;
+import asset.card.DeckOld;
 import asset.definition.ActionDefinition;
 import asset.definition.Item;
 import asset.definition.ItemDefinition;
@@ -21,13 +22,13 @@ import entity.data.EntityPreset;
 
 public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
-    private Deck deck;
+    private DeckOld deck;
     // 暂时没有区分战斗状态与非战斗状态
     private Inventory inventory;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
-        this.deck = new Deck();
+        this.deck = new DeckOld();
         this.inventory = new Inventory();
         // 初始化装备卡槽加入卡组
         this.equipmentSet.addCardsTo(deck);

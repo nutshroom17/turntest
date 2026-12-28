@@ -72,6 +72,15 @@ public class DeckRule {
             deck.getSize(HAND) - 1,
             1
         );
+    
+    public static final DeckOperation DISCARD_DRAW_PILE(int count) {
+        return deck -> deck.moveRange(
+            DRAW_PILE,
+            DISCARD,
+            0,
+            count
+        );
+    }
 
     public static final DeckOperation DISCARD_AT(int start, int count) {
         return deck -> deck.moveRange(
@@ -83,7 +92,7 @@ public class DeckRule {
     }
 
     public static final DeckOperation ADD_TO_HAND(ActionDefinition card) {
-        return deck -> deck.add(
+        return deck -> deck.addCard(
             HAND,
             card
         );
@@ -94,4 +103,12 @@ public class DeckRule {
     }
 
     public static final DeckOperation testopre = DeckRule.DRAW_ONE.repeat(3).andThen(DeckRule.DISCARD_FIRST).repeat(2);
+
+    public static final List<ActionDefinition> execute(DeckOperation operation, Deck deck) {
+        // try{
+            return operation.execute(deck);
+        // } catch(IllegalArgumentException e) {
+
+        // }
+    }
 }

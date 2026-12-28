@@ -3,7 +3,7 @@ package entity.enemy;
 import java.util.List;
 
 import asset.action.Actions;
-import asset.card.Deck;
+import asset.card.DeckOld;
 import asset.definition.ActionDefinition;
 import asset.definition.Item;
 import asset.equipment.EquipmentSet;
@@ -46,7 +46,7 @@ public class EnemyBehavior implements Behavior {
         }
     };
     @Override
-    public ActionDefinition selectAction(Deck deck) throws IOException {
+    public ActionDefinition selectAction(DeckOld deck) throws IOException {
         return Actions.COMMON_ATTACK;
     };
 

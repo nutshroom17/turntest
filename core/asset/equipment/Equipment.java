@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 import asset.action.Actions;
-import asset.card.Deck;
+import asset.card.DeckOld;
 import asset.card.Socket;
 import asset.definition.ActionDefinition;
 import entity.sofia.BonusStats;
@@ -22,7 +22,7 @@ public class Equipment implements InventoryEntry {
 
     private final EquipmentDefinition definition;
     private final List<Socket> sockets;
-    private Deck boundDeck;
+    private DeckOld boundDeck;
     public Equipment(EquipmentDefinition definition) {
         this.definition = definition;
         this.sockets = new ArrayList<>();
@@ -38,7 +38,7 @@ public class Equipment implements InventoryEntry {
     }
 
     // 绑定卡组
-    public void bindDeck(Deck boundDeck) {
+    public void bindDeck(DeckOld boundDeck) {
         this.boundDeck = boundDeck;
         addCardTo(boundDeck);
     }
@@ -122,13 +122,13 @@ public class Equipment implements InventoryEntry {
         return List.copyOf(cards);
     }
 
-    public void addCardTo(Deck deck) {
+    public void addCardTo(DeckOld deck) {
         for(ActionDefinition card : getCards()) {
             deck.addCard(card);
         }
     }
 
-    public void removeCardFrom(Deck deck) {
+    public void removeCardFrom(DeckOld deck) {
         for(ActionDefinition card : getCards()) {
             deck.removeCard(card);
         }
