@@ -152,6 +152,124 @@ public class DeckRuleTest {
         // 弃牌堆
         assertEquals(0, deck.getSize(CardZone.DISCARD));
     }
+
+    @Test
+    @DisplayName("弃最后2张牌")
+    void discardCardsLast2() {
+        Deck deck = new Deck();
+
+        deck.initialize(new ArrayList<>(List.of(
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
+        )));
+
+        var result = deck.execute(DeckRule.DRAW(5).andThen(DeckRule.DISCARD_LAST(2)));
+        // 返回值
+        assertEquals(7, result.size());
+        // 手牌数
+        assertEquals(3, deck.getSize(CardZone.HAND));
+        // 牌山数量
+        assertEquals(0, deck.getSize(CardZone.DRAW_PILE));
+        // 弃牌堆
+        assertEquals(2, deck.getSize(CardZone.DISCARD));
+    }
+
+    @Test
+    @DisplayName("弃最后5张牌")
+    void discardCardsLast5() {
+        Deck deck = new Deck();
+
+        deck.initialize(new ArrayList<>(List.of(
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
+        )));
+
+        var result = deck.execute(DeckRule.DRAW(5).andThen(DeckRule.DISCARD_LAST(5)));
+        // 返回值
+        assertEquals(10, result.size());
+        // 手牌数
+        assertEquals(0, deck.getSize(CardZone.HAND));
+        // 牌山数量
+        assertEquals(0, deck.getSize(CardZone.DRAW_PILE));
+        // 弃牌堆
+        assertEquals(5, deck.getSize(CardZone.DISCARD));
+    }
+
+    @Test
+    @DisplayName("弃最后0张牌")
+    void discardCardsLast0() {
+        Deck deck = new Deck();
+
+        deck.initialize(new ArrayList<>(List.of(
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK
+        )));
+
+        var result = deck.execute(DeckRule.DISCARD_LAST(0));
+        // 返回值
+        assertEquals(0, result.size());
+        // 手牌数
+        assertEquals(0, deck.getSize(CardZone.HAND));
+        // 牌山数量
+        assertEquals(5, deck.getSize(CardZone.DRAW_PILE));
+        // 弃牌堆
+        assertEquals(0, deck.getSize(CardZone.DISCARD));
+    }
+
+    @Test
+    @DisplayName("牌组轮替")
+    void recycle() {
+        Deck deck = new Deck();
+
+        deck.initialize(new ArrayList<>(List.of(
+            Actions.COMMON_ATTACK,
+            Actions.COMMON_ATTACK,
+            Actions.EMPTY,
+            Actions.COMMON_ATTACK
+        )));
+
+        var result = deck.execute(
+            DeckRule.DRAW(3)
+            .andThen(DeckRule.DISCARD(3))
+            .andThen(DeckRule.DRAW(3))
+        );
+        // 返回值
+        assertEquals(12, result.size());
+        // 手牌数
+        assertEquals(3, deck.getSize(CardZone.HAND));
+        // 牌山数量
+        assertEquals(1, deck.getSize(CardZone.DRAW_PILE));
+        // 弃牌堆
+        assertEquals(0, deck.getSize(CardZone.DISCARD));
+        // 流程检测
+        assertEquals(List.of(
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.EMPTY),
+
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.EMPTY),
+
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+
+            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.EMPTY),
+
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK)
+        ), result);
+    }
 }
 
 /*

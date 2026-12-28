@@ -51,7 +51,7 @@ public class DeckRule {
             int drawn = 0;
             while(drawCount > 0) {
                 if(deck.isEmpty(DRAW_PILE)) {
-                    RECYCLE.execute(deck);
+                    result.addAll(RECYCLE.execute(deck));
                 }
                 if(deck.isEmpty(DRAW_PILE)) {
                     break;
@@ -91,7 +91,7 @@ public class DeckRule {
             deck.moveRange(
                 HAND,
                 DISCARD,
-                deck.getSize(HAND) - 1,
+                deck.getSize(HAND) - count,
                 count
             );
     }
