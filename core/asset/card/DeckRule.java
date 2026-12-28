@@ -11,28 +11,16 @@ public class DeckRule {
     public static final CardZone DISCARD = CardZone.DISCARD;
 
     public static final DeckOperation RECYCLE = deck -> {
+        List<ActionDefinition> result = 
         deck.moveAll(
-            CardZone.DRAW_PILE,
-            CardZone.HAND,
-            0,
-            1
+            DISCARD,
+            DRAW_PILE
         );
+        deck.reshuffle(DRAW_PILE);
+        return List.copyOf(result);
     };
 
-    public static final DeckOperation DRAW_ONE = deck -> {
-        if(deck.isEmpty(DRAW_PILE)) {
-            RECYCLE.execute(deck);
-        }
-        if(deck.isEmpty(DRAW_PILE)) {
-            return List.of();
-        }
-        deck.moveRange(
-            CardZone.DRAW_PILE,
-            CardZone.HAND,
-            0,
-            1
-        );
-    };
+    public static final DeckOperation DRAW_ONE = DRAW(1);
 
     public static final DeckOperation DRAW(int count) {
         if(count < 0) {
@@ -60,7 +48,7 @@ public class DeckRule {
                     )
                 );
             }
-            return result;
+            return List.copyOf(result);
         };
     }
 
@@ -94,8 +82,15 @@ public class DeckRule {
         );
     }
 
+    public static final DeckOperation ADD_TO_HAND(ActionDefinition card) {
+        return deck -> deck.add(
+            HAND,
+            card
+        );
+    }
+
     public List<ActionDefinition> test(Deck deck) {
-        return DISCARD_AT(deck.getHandSize() - 1, 1).andThen(DRAW_ONE).execute(deck);
+        return DISCARD_AT(deck.getSize(HAND) - 1, 1).andThen(DRAW_ONE).execute(deck);
     }
 
     public static final DeckOperation testopre = DeckRule.DRAW_ONE.repeat(3).andThen(DeckRule.DISCARD_FIRST).repeat(2);

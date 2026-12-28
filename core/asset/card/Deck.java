@@ -20,17 +20,19 @@ public class Deck {
     private List<ActionDefinition> hands;
     public Deck() {
         this.cards = new ArrayList<>();
+        // 旧卡组系统
         initDrawPile();
         this.discard =  new ArrayList<>();
         hands = new ArrayList<>();
 
-        initialize();
+        // 新卡组系统
+        initialize(cards);
     }
 
-    private void initialize() {
-        for(CardZone zone : CardZone.values()) {
-            deck.put(zone, new ArrayList<>());
-        }
+    public void initialize(List<ActionDefinition> cards) {
+        deck.put(CardZone.DRAW_PILE, cards);
+        deck.put(CardZone.HAND, new ArrayList<>());
+        deck.put(CardZone.DISCARD, new ArrayList<>());
     }
 
     public List<ActionDefinition> buildDrawPile(List<ActionDefinition> cards) {
@@ -39,6 +41,7 @@ public class Deck {
         }
         return cards;
     }
+
 
     public List<ActionDefinition> move(CardZone from, CardZone to, int index) {
         List<ActionDefinition> fromZone = deck.get(from);
@@ -90,7 +93,15 @@ public class Deck {
         if(!moved.isEmpty()) {
             toZone.addAll(moved);
         }
-        return List.copyOf(fromZone);
+        return List.copyOf(moved);
+    }
+
+    public List<ActionDefinition> add(CardZone zone, ActionDefinition card) {
+        if(card == null) {
+
+        }
+        deck.get(zone).add(card);
+        return List.of(card);
     }
 
     public int getSize(CardZone zone) {
@@ -99,6 +110,21 @@ public class Deck {
 
     public boolean isEmpty(CardZone zone) {
         return deck.get(zone).isEmpty();
+    }
+
+    public void reshuffle(CardZone zone) {
+        Collections.shuffle(deck.get(zone));
+    }
+
+    public List<ActionDefinition> dispose() {
+        List<ActionDefinition> result = new ArrayList<>();
+        result.addAll(deck.get(CardZone.DRAW_PILE));
+        result.addAll(deck.get(CardZone.HAND));
+        result.addAll(deck.get(CardZone.DISCARD));
+        deck.get(CardZone.DRAW_PILE).clear();
+        deck.get(CardZone.HAND).clear();
+        deck.get(CardZone.DISCARD).clear();
+        return List.copyOf(result);
     }
 
     // 初始化牌山
