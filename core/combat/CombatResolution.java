@@ -10,8 +10,6 @@ import asset.definition.ActionDefinition;
 import asset.equipment.Equipment;
 import asset.inventory.InventoryEntry;
 import asset.item.ItemStack;
-import console.ActionOption;
-import console.CombatOption;
 import effect.Effect;
 import effect.EffectDefinition;
 import effect.EffectInfo;

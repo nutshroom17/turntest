@@ -27,7 +27,6 @@ public class SofiaBehavior implements Behavior {
     private int STA;
     public SofiaBehavior(ConsoleInput input) {
         this.input = input;
-
     }
     @Override
     public SofiaBehavior setName(String name) {
@@ -42,13 +41,12 @@ public class SofiaBehavior implements Behavior {
     }
 
     @Override
-    public ActionDefinition selectAction(DeckOld deck) throws IOException {
+    public ActionDefinition selectAction(List<ActionDefinition> hand) throws IOException {
         this.input.setName(this.name);
-        ActionDefinition selected = this.input.selectCard(deck.getHands());
+        ActionDefinition selected = this.input.selectCard(hand);
         // if(STA < selected.cost()) {
         //     return null;
         // }
-        deck.use(selected);
         return selected;
     };
     @Override

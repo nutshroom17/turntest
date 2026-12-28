@@ -4,8 +4,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import asset.card.CardZone;
 import asset.card.Deck;
 import asset.card.DeckOld;
+import asset.card.DeckRule;
+import asset.card.Decks;
 import asset.definition.ActionDefinition;
 import asset.definition.Item;
 import asset.definition.ItemDefinition;
@@ -22,22 +25,26 @@ import entity.data.EntityPreset;
 
 public class Sofia extends Entity {
     private EquipmentSet equipmentSet;
-    private DeckOld deck;
+    // private DeckOld deck;
+    private final Deck deck = new Deck();;
     // 暂时没有区分战斗状态与非战斗状态
     private Inventory inventory;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
         super(name, preset, behavior);
         this.equipmentSet = new EquipmentSet();
-        this.deck = new DeckOld();
+        this.deck.initialize(Decks.STANTARD);
         this.inventory = new Inventory();
         // 初始化装备卡槽加入卡组
-        this.equipmentSet.addCardsTo(deck);
+        this.deck.execute(
+            DeckRule.ADD_TO_DRAW_PILE(this.equipmentSet.getEquipmentCards())
+            .andThen(DeckRule.RESHUFFLE)
+        );
     }
 
     @Override
     public ActionDefinition selectAction() throws IOException {
         getBehavior().setSTA(takeSnapshot().STA());
-        ActionDefinition selected = getBehavior().selectAction(deck);
+        ActionDefinition selected = getBehavior().selectAction(deck.preview(CardZone.HAND));
         if(selected != null) {
             costSTA(selected.cost());
         }
@@ -61,23 +68,25 @@ public class Sofia extends Entity {
 
     // 委托卡组
     public void addCard(ActionDefinition card) {
-        this.deck.addCard(card);
+        this.deck.execute(DeckRule.ADD_TO_DRAW_PILE(card));
     }
-    public void removeCard(ActionDefinition card) {
-        this.deck.removeCard(card);
-    }
+    // public void removeCard(ActionDefinition card) {
+    //     this.deck.removeCard(card);
+    // }
     public void draw() {
         int drawable = getDrawable();
-        deck.draw(drawable);
+        this.deck.execute(DeckRule.DRAW(drawable));
     }
 
     @Override
     public void recover() {
         super.recover();
-        this.deck.initDrawPile();
-        this.deck.initDiscard();
-        this.deck.clearHands();
-        deck.draw(2);
+        this.deck.initialize(Decks.STANTARD);
+        this.deck.execute(
+            DeckRule.ADD_TO_DRAW_PILE(this.equipmentSet.getEquipmentCards())
+            .andThen(DeckRule.RESHUFFLE)
+        );
+        this.deck.execute(DeckRule.DRAW(3));
     }
 
     public InventoryEntry selectItem() throws IOException {
@@ -97,14 +106,10 @@ public class Sofia extends Entity {
             if (addToInventory(replaced) == 0) {
                 return false;
             }
-            // 替换掉的解绑
-            replaced.unbindDeck();
         }
         equipmentSet.equip(equipment);
         // 穿上装备重新计算属性
         adaptBonus(equipmentSet.getBonusStats());
-        // 后续监听卡槽插拔
-        equipment.bindDeck(deck);
         // 测试用log
         System.out.println(equipment.getName());
         System.out.println(equipmentSet.getBonusStats());
@@ -121,7 +126,6 @@ public class Sofia extends Entity {
             return false;
         }
         equipmentSet.unequip(slot);
-        equipment.unbindDeck();
         // 卸下装备重新计算属性
         adaptBonus(equipmentSet.getBonusStats());
         return true;

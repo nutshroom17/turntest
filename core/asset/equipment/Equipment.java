@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 import asset.action.Actions;
+import asset.card.Deck;
 import asset.card.DeckOld;
 import asset.card.Socket;
 import asset.definition.ActionDefinition;
@@ -22,7 +23,7 @@ public class Equipment implements InventoryEntry {
 
     private final EquipmentDefinition definition;
     private final List<Socket> sockets;
-    private DeckOld boundDeck;
+    private Deck boundDeck;
     public Equipment(EquipmentDefinition definition) {
         this.definition = definition;
         this.sockets = new ArrayList<>();
@@ -38,16 +39,16 @@ public class Equipment implements InventoryEntry {
     }
 
     // 绑定卡组
-    public void bindDeck(DeckOld boundDeck) {
+    public void bindDeck(Deck boundDeck) {
         this.boundDeck = boundDeck;
-        addCardTo(boundDeck);
+        // addCardTo(boundDeck);
     }
 
     // 解绑卡组
     public void unbindDeck() {
         if (boundDeck == null) return;
 
-        removeCardFrom(boundDeck);
+        // removeCardFrom(boundDeck);
         boundDeck = null;
     }
 
@@ -59,10 +60,10 @@ public class Equipment implements InventoryEntry {
             throw new IllegalArgumentException("No socket here.");
         }
         boolean inserted = sockets.get(socketNo - 1).insert(card);
-        // 若绑定卡组，则随时适配
-        if(inserted && this.boundDeck != null) {
-            this.boundDeck.addCard(card);
-        }
+        // // 若绑定卡组，则随时适配
+        // if(inserted && this.boundDeck != null) {
+        //     this.boundDeck.addCard(card);
+        // }
         return inserted;
     }
 
@@ -78,10 +79,10 @@ public class Equipment implements InventoryEntry {
         if(removed == null) {
             throw new NullPointerException("No card in this socket.");
         }
-        // 若绑定卡组，则随时适配
-        if(this.boundDeck != null) {
-            this.boundDeck.removeCard(removed);
-        }
+        // // 若绑定卡组，则随时适配
+        // if(this.boundDeck != null) {
+        //     this.boundDeck.removeCard(removed);
+        // }
         return removed;
     }
 
@@ -122,17 +123,17 @@ public class Equipment implements InventoryEntry {
         return List.copyOf(cards);
     }
 
-    public void addCardTo(DeckOld deck) {
-        for(ActionDefinition card : getCards()) {
-            deck.addCard(card);
-        }
-    }
+    // public void addCardTo(DeckOld deck) {
+    //     for(ActionDefinition card : getCards()) {
+    //         deck.addCard(card);
+    //     }
+    // }
 
-    public void removeCardFrom(DeckOld deck) {
-        for(ActionDefinition card : getCards()) {
-            deck.removeCard(card);
-        }
-    }
+    // public void removeCardFrom(DeckOld deck) {
+    //     for(ActionDefinition card : getCards()) {
+    //         deck.removeCard(card);
+    //     }
+    // }
 
     public BonusStats getStats() {
         return definition.stats();

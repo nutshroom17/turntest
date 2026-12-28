@@ -3,7 +3,9 @@ package asset.equipment;
 import java.util.Map;
 import java.util.Objects;
 
+import asset.card.Deck;
 import asset.card.DeckOld;
+import asset.card.DeckRule;
 import asset.definition.ActionDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.Equipment.EquipmentSlot;
@@ -36,10 +38,13 @@ public class EquipmentSet {
         return equipped.containsKey(slot);
     }
 
-    public void addCardsTo(DeckOld deck) {
+    public List<ActionDefinition> getEquipmentCards() {
+        List<ActionDefinition> result = new ArrayList<>();
         equipped.forEach((slot, equipment) -> {
-            equipment.bindDeck(deck);
+            result.addAll(equipment.getCards());
         });
+        
+        return List.copyOf(result);
     }
 
     public BonusStats getBonusStats() {

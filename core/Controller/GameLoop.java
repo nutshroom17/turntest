@@ -10,8 +10,6 @@ import asset.definition.ActionDefinition;
 import entity.Entity;
 import entity.data.EntityPreset;
 import combat.CombatSystem;
-import console.ActionOption;
-import console.CombatOption;
 import console.ConsoleInput;
 import console.ConsoleOut;
 import console.Danjon3Remaster;

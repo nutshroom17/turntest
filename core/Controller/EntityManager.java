@@ -45,10 +45,6 @@ public class EntityManager {
 
     public EntityManager round1() {
 
-        player.addCard(Actions.COMMON_ATTACK);
-        player.addCard(Actions.SHIELD_ATTACK);
-        player.addCard(Actions.GAIN_SHIELD);
-
         player.addItem(Items.MOONLIGHT_HERB, 9);
         
         Equipment asitem = new Equipment(Equipments.DOMINATOR);
@@ -90,8 +86,6 @@ public class EntityManager {
 
     public EntityManager round3() {
         clean();
-
-        player.removeCard(Actions.COMMON_ATTACK);
 
         player.getEquipment(EquipmentSlot.HEAD)
         .remove(1);

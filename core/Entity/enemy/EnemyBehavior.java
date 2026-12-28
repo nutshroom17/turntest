@@ -13,7 +13,6 @@ import asset.inventory.InventoryEntry;
 import java.util.ArrayList;
 
 import console.ConsoleInput;
-import console.CombatOption;
 import entity.Behavior;
 import entity.Entity;
 
@@ -36,7 +35,7 @@ public class EnemyBehavior implements Behavior {
         return this;
     }
     @Override
-    public ActionDefinition selectAction(DeckOld deck) throws IOException {
+    public ActionDefinition selectAction(List<ActionDefinition> hand) throws IOException {
         offset++;
         if(offset == 1) {
             return Actions.COMMON_ATTACK;

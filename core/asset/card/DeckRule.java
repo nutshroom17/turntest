@@ -29,6 +29,11 @@ public class DeckRule {
     public static final CardZone HAND = CardZone.HAND;
     public static final CardZone DISCARD = CardZone.DISCARD;
 
+    public static final DeckOperation RESHUFFLE = deck -> {
+        deck.reshuffle(DRAW_PILE);
+        return List.of();
+    };
+
     public static final DeckOperation RECYCLE = deck -> {
         List<DeckContext> result = 
         deck.moveAll(
@@ -124,6 +129,27 @@ public class DeckRule {
         return deck -> deck.addCard(
             HAND,
             card
+        );
+    }
+
+    public static final DeckOperation ADD_TO_HAND(List<ActionDefinition> cards) {
+        return deck -> deck.addCard(
+            DRAW_PILE,
+            cards
+        );
+    }
+
+    public static final DeckOperation ADD_TO_DRAW_PILE(ActionDefinition card) {
+        return deck -> deck.addCard(
+            DRAW_PILE,
+            card
+        );
+    }
+
+    public static final DeckOperation ADD_TO_DRAW_PILE(List<ActionDefinition> cards) {
+        return deck -> deck.addCard(
+            DRAW_PILE,
+            cards
         );
     }
 

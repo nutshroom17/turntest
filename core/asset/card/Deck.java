@@ -41,6 +41,9 @@ public class Deck {
         decks.put(CardZone.DISCARD, new ArrayList<>());
     }
 
+    public List<ActionDefinition> preview(CardZone zone) {
+        return List.copyOf(this.decks.get(zone));
+    }
 
     public List<DeckContext> move(CardZone from, CardZone to, int index) {
         List<ActionDefinition> fromZone = decks.get(from);
@@ -108,6 +111,16 @@ public class Deck {
                 zone,
                 card
             ));
+    }
+
+    public List<DeckContext> addCard(CardZone zone, List<ActionDefinition> cards) {
+        if(cards.isEmpty()) {
+            return collectContext(CardZone.OUTSIDE, zone, cards);
+        }
+        for(ActionDefinition card : cards) {
+            addCard(zone, card);
+        }
+        return collectContext(CardZone.OUTSIDE, zone, cards);
     }
     // public List<ActionDefinition> removeCard(CardZone zone, ActionDefinition card) {
     //     if(card == null) {

@@ -16,7 +16,6 @@ import asset.item.ItemStack;
 import entity.Entity;
 import entity.sofia.Sofia;
 import combat.Result.*;
-import console.CombatOption;
 import effect.Effect;
 import effect.EffectDefinition;
 import effect.EffectInfo;
