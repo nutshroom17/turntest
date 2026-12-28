@@ -11,7 +11,6 @@ import asset.equipment.EquipmentSet;
 import asset.equipment.Equipment.EquipmentSlot;
 import asset.inventory.Inventory;
 import asset.inventory.InventoryEntry;
-import console.CombatOption;
 import entity.data.EntityInfo;
 import entity.data.EntityPreset;
 import entity.data.EntitySnapshot;
@@ -57,10 +56,6 @@ public abstract class Entity implements EntityInfo {
     // 获取行为
     public Behavior getBehavior() {
         return behavior;
-    }
-    // 选择战斗选项
-    public CombatOption selectCombatOption() throws IOException {
-        return this.behavior.selectCombatOption();
     }
     // 选择卡牌
     public ActionDefinition selectAction() throws IOException {

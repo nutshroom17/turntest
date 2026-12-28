@@ -162,7 +162,7 @@ public class DeckRuleTest {
             Actions.COMMON_ATTACK,
             Actions.COMMON_ATTACK,
             Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
+            Actions.EMPTY,
             Actions.COMMON_ATTACK
         )));
 
@@ -175,6 +175,17 @@ public class DeckRuleTest {
         assertEquals(0, deck.getSize(CardZone.DRAW_PILE));
         // 弃牌堆
         assertEquals(2, deck.getSize(CardZone.DISCARD));
+                // 流程检测
+        assertEquals(List.of(
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.EMPTY),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.EMPTY),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK)
+        ), result);
     }
 
     @Test
@@ -186,7 +197,7 @@ public class DeckRuleTest {
             Actions.COMMON_ATTACK,
             Actions.COMMON_ATTACK,
             Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
+            Actions.EMPTY,
             Actions.COMMON_ATTACK
         )));
 
@@ -210,7 +221,7 @@ public class DeckRuleTest {
             Actions.COMMON_ATTACK,
             Actions.COMMON_ATTACK,
             Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
+            Actions.EMPTY,
             Actions.COMMON_ATTACK
         )));
 
@@ -233,8 +244,8 @@ public class DeckRuleTest {
         deck.initialize(new ArrayList<>(List.of(
             Actions.COMMON_ATTACK,
             Actions.COMMON_ATTACK,
-            Actions.EMPTY,
-            Actions.COMMON_ATTACK
+            Actions.COMMON_ATTACK,
+            Actions.EMPTY
         )));
 
         var result = deck.execute(
@@ -254,17 +265,17 @@ public class DeckRuleTest {
         assertEquals(List.of(
             new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
             new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.EMPTY),
-
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.EMPTY),
-
             new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
 
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
+
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.EMPTY),
+
             new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
             new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.EMPTY),
+            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
 
             new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
             new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK)

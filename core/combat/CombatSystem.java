@@ -110,35 +110,12 @@ public class CombatSystem {
         CombatResult result;
         // 根据下标取得行动者
         Entity actor = getCurrentActor();
-        // actor选择行动类型
-        CombatOption combatOption = actor.selectCombatOption();
         List<Entity> targets = actor.selectTargetFrom(activeList);
 
-        switch (combatOption) {
-            case BATTLE -> {
-                // actor选择行动选项
-                ActionDefinition action = actor.selectAction();
-                // 根据activeList和action取得目标（通过action范围取得之机能未实现）
-                result = battle(actor, targets, action);
-            }
-            case ITEM -> {
-                InventoryEntry entry = actor.selectItem();
-                if (entry == null) {
-                    return null;
-                }
-                result = useItem(actor, targets, entry);
-            }
-            case SKIP -> {
-                result = new CombatResult(
-                    "skip",
-                    actor.takeSnapshot(),
-                    List.of(),
-                    List.of(),
-                    List.of()
-                );
-            }
-            default -> throw new IllegalArgumentException("Invalid combat option: " + combatOption.name());
-        }
+        ActionDefinition action = actor.selectAction();
+        // 根据activeList和action取得目标（通过action范围取得之机能未实现）
+        result = battle(actor, targets, action);
+
         updateOutcome();
         if (!win && !defeat && result != null && result.actionName().equals("skip")) {
             if(actor instanceof Sofia sofia) {
@@ -152,7 +129,7 @@ public class CombatSystem {
     public CombatResult battle(Entity actor, List<Entity> targets, ActionDefinition action) {
         if(action == null) {
             return new CombatResult(
-                "no-enough-STA",
+                "skip",
                 actor.takeSnapshot(),
                 List.of(),
                 List.of(),
@@ -162,9 +139,9 @@ public class CombatSystem {
         return resolution.resolve(actor, targets, action.actionEffect(), action.name());
     }
 
-    public CombatResult useItem(Entity actor, List<Entity> targets, InventoryEntry entry) {
-        return resolution.resolve(actor, targets, entry);
-    }
+    // public CombatResult useItem(Entity actor, List<Entity> targets, InventoryEntry entry) {
+    //     return resolution.resolve(actor, targets, entry);
+    // }
 
     public int getRound() {
         return round;

@@ -36,18 +36,15 @@ public class EnemyBehavior implements Behavior {
         return this;
     }
     @Override
-    public CombatOption selectCombatOption() {
+    public ActionDefinition selectAction(DeckOld deck) throws IOException {
         offset++;
         if(offset == 1) {
-            return CombatOption.BATTLE;
+            return Actions.COMMON_ATTACK;
         } else {
             offset = 0;
-            return CombatOption.SKIP;
+            return null;
         }
-    };
-    @Override
-    public ActionDefinition selectAction(DeckOld deck) throws IOException {
-        return Actions.COMMON_ATTACK;
+        
     };
 
     @Override

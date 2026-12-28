@@ -16,7 +16,6 @@ import asset.item.Items;
 import java.util.EnumMap;
 
 import console.ConsoleInput;
-import console.CombatOption;
 import entity.Behavior;
 import entity.Entity;
 
@@ -43,17 +42,12 @@ public class SofiaBehavior implements Behavior {
     }
 
     @Override
-    public CombatOption selectCombatOption() throws IOException {
-        this.input.setName(this.name);
-        return input.selectCombatOption();
-    };
-    @Override
     public ActionDefinition selectAction(DeckOld deck) throws IOException {
         this.input.setName(this.name);
         ActionDefinition selected = this.input.selectCard(deck.getHands());
-        if(STA < selected.cost()) {
-            return null;
-        }
+        // if(STA < selected.cost()) {
+        //     return null;
+        // }
         deck.use(selected);
         return selected;
     };
