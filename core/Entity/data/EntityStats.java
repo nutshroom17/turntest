@@ -14,7 +14,7 @@ public class EntityStats {
     private int HP;
     private int ATK;
     private int SHD;
-    private int STA;
+    // private int STA;
     private int initialSHD;
     private int drawable;
 
@@ -24,7 +24,7 @@ public class EntityStats {
         this.HP = preset.getBaseHP();
         this.ATK = preset.getBaseATK();
         this.SHD = preset.getBaseSHD();
-        this.STA = preset.getBaseSTA();
+        // this.STA = preset.getBaseSTA();
         this.initialSHD = 0;
         this.drawable = 3;
     }
@@ -49,14 +49,14 @@ public class EntityStats {
         resetShield();
     }
 
-    public void costSTA(int cost) {
-        if(cost > STA) {
-            throw new IllegalArgumentException("Invalid cost.");
-        }
-        STA -= cost; 
-    }
+    // public void costSTA(int cost) {
+    //     if(cost > STA) {
+    //         throw new IllegalArgumentException("Invalid cost.");
+    //     }
+    //     STA -= cost; 
+    // }
 
-    private void resetShield() {
+    protected void resetShield() {
         SHD = Math.min(
             preset.getBaseSHD() + initialSHD,
             MaxSHD
@@ -119,9 +119,9 @@ public class EntityStats {
     public int getMaxHP() {
         return MaxHP;
     }
-    public int getSTA() {
-        return STA;
-    }
+    // public int getSTA() {
+    //     return STA;
+    // }
     public void setDrawable(int drawable) {
         this.drawable = drawable;
     }

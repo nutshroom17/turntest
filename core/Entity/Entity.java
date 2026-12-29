@@ -16,6 +16,7 @@ import entity.data.EntityPreset;
 import entity.data.EntitySnapshot;
 import entity.data.EntityStats;
 import entity.sofia.BonusStats;
+import entity.sofia.SofiaStats;
 
 public abstract class Entity implements EntityInfo {
     private final EntityStats stats;
@@ -23,14 +24,17 @@ public abstract class Entity implements EntityInfo {
     private String name;
     private String type;
     private Behavior behavior;
-    public Entity(String name, EntityPreset preset, Behavior behavior) {
+    public Entity(String name, EntityPreset preset, Behavior behavior, EntityStats stats) {
         this.name = name;
         this.preset = preset;
         this.type = preset.getType();
-        this.stats = new EntityStats(preset);
+        this.stats = stats;
         this.behavior = behavior.setName(name);
     }
 
+    protected EntityStats stats() {
+        return stats;
+    }
     // 受到伤害
     public Map<String, Integer> takeDamage(int damage) {
         return stats.takeDamage(damage);
@@ -48,9 +52,7 @@ public abstract class Entity implements EntityInfo {
         this.stats.recover();
     }
 
-    // 精力扣除
-    public void costSTA(int cost) {
-        this.stats.costSTA(cost);
+    public void advanceTurn() {
     }
 
     // 获取行为
@@ -59,7 +61,7 @@ public abstract class Entity implements EntityInfo {
     }
     // 选择卡牌
     public ActionDefinition selectAction() throws IOException {
-        return this.behavior.selectAction(null);
+        return null;
     }
     public InventoryEntry selectItem() throws IOException {
         return this.behavior.selectItem(null);
@@ -115,16 +117,26 @@ public abstract class Entity implements EntityInfo {
 
     // 实体快照
     public EntitySnapshot takeSnapshot() {
-        EntitySnapshot snapshot = new EntitySnapshot(
+        if(this.stats instanceof SofiaStats sofiaStats) {
+            return new EntitySnapshot(
+                this.name,
+                this.type,
+                getHP(),
+                getATK(),
+                getSHD(),
+                this.preset.getSpawn(),
+                getMaxHP(),
+                sofiaStats.getSTA()
+            );
+        }
+        return new EntitySnapshot(
             this.name,
             this.type,
-            this.stats.getHP(),
-            this.stats.getATK(),
-            this.stats.getSHD(),
+            getHP(),
+            getATK(),
+            getSHD(),
             this.preset.getSpawn(),
-            this.stats.getMaxHP(),
-            this.stats.getSTA()
+            getMaxHP()
         );
-        return snapshot;
     }
 }

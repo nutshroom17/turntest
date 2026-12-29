@@ -117,9 +117,7 @@ public class CombatSystem {
 
         updateOutcome();
         if (!win && !defeat && result != null && result.actionName().equals("skip")) {
-            if(actor instanceof Sofia sofia) {
-                sofia.draw();
-            }
+            actor.advanceTurn();
             advanceTurn();
         }
         return result;

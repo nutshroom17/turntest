@@ -76,13 +76,13 @@ public class ConsoleInput {
         }
         // 如何设计无物品时返回？
     }
-    public ActionDefinition selectCard(List<ActionDefinition> hands) throws IOException {
+    public int selectCard(List<ActionDefinition> hands) throws IOException {
         while(true) {
             if(hands.isEmpty()) {
                 System.out.println("===============");
                 System.out.println("Nothing can do.");
                 System.out.println("===============");
-                return Actions.EMPTY;
+                return -1;
             }
             // 获取手牌列表
             System.out.println("===============");
@@ -102,11 +102,11 @@ public class ConsoleInput {
             // 获取选项
             if(selected != 0 && selected <= hands.size()) {
                 // 返回对应action
-                return hands.get(selected - 1);
+                return selected - 1;
             }
             if(selected == 0) {
                 // 返回对应action
-                return null;
+                return -1;
             }
             System.out.println("===============");
             System.out.println("Invalid action.");

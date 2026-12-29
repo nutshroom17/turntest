@@ -45,6 +45,10 @@ public class Deck {
         return List.copyOf(this.decks.get(zone));
     }
 
+    public ActionDefinition preview(CardZone zone, int index) {
+        return this.decks.get(zone).get(index);
+    }
+
     public List<DeckContext> move(CardZone from, CardZone to, int index) {
         List<ActionDefinition> fromZone = decks.get(from);
         List<ActionDefinition> toZone = decks.get(to);

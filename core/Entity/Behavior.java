@@ -13,7 +13,7 @@ import asset.inventory.InventoryEntry;
 public interface Behavior {
     Behavior setName(String name);
     Behavior setSTA(int STA);
-    ActionDefinition selectAction(List<ActionDefinition> hand) throws IOException;
+    int selectAction(List<ActionDefinition> hand) throws IOException;
     InventoryEntry selectItem(Inventory inventory) throws IOException;
     List<Entity> selectTargetFrom(List<Entity> entities, String type);
 }

@@ -41,9 +41,9 @@ public class SofiaBehavior implements Behavior {
     }
 
     @Override
-    public ActionDefinition selectAction(List<ActionDefinition> hand) throws IOException {
+    public int selectAction(List<ActionDefinition> hand) throws IOException {
         this.input.setName(this.name);
-        ActionDefinition selected = this.input.selectCard(hand);
+        int selected = this.input.selectCard(hand);
         // if(STA < selected.cost()) {
         //     return null;
         // }

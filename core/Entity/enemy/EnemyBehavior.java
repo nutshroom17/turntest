@@ -35,13 +35,13 @@ public class EnemyBehavior implements Behavior {
         return this;
     }
     @Override
-    public ActionDefinition selectAction(List<ActionDefinition> hand) throws IOException {
+    public int selectAction(List<ActionDefinition> hand) throws IOException {
         offset++;
         if(offset == 1) {
-            return Actions.COMMON_ATTACK;
+            return 0;
         } else {
             offset = 0;
-            return null;
+            return -1;
         }
         
     };

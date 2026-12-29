@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import asset.action.Actions;
 import asset.card.CardZone;
 import asset.card.Deck;
 import asset.card.DeckOld;
@@ -22,15 +23,20 @@ import asset.item.Items;
 import entity.Behavior;
 import entity.Entity;
 import entity.data.EntityPreset;
+import entity.data.EntitySnapshot;
+import entity.data.EntityStats;
 
 public class Sofia extends Entity {
+    private final SofiaStats stats;
     private EquipmentSet equipmentSet;
     // private DeckOld deck;
     private final Deck deck = new Deck();;
     // 暂时没有区分战斗状态与非战斗状态
     private Inventory inventory;
     public Sofia(String name, EntityPreset preset, Behavior behavior) {
-        super(name, preset, behavior);
+        super(name, preset, behavior, initStats(preset));
+        this.stats = (SofiaStats)stats();
+
         this.equipmentSet = new EquipmentSet();
         this.deck.initialize(Decks.STANTARD);
         this.inventory = new Inventory();
@@ -41,14 +47,27 @@ public class Sofia extends Entity {
         );
     }
 
+    private static SofiaStats initStats(EntityPreset preset) {
+        return new SofiaStats(preset);
+    }
+
     @Override
     public ActionDefinition selectAction() throws IOException {
         getBehavior().setSTA(takeSnapshot().STA());
-        ActionDefinition selected = getBehavior().selectAction(deck.preview(CardZone.HAND));
-        if(selected != null) {
-            costSTA(selected.cost());
+        int selectedIdx = getBehavior().selectAction(deck.preview(CardZone.HAND));
+        if(selectedIdx == -1) {
+            return null;
         }
-        return selected;
+        ActionDefinition selected = deck.preview(CardZone.HAND, selectedIdx);
+        boolean success = false;
+        if(selected != null) {
+            success = stats.costSTA(selected.cost());
+        }
+        if(success){
+            deck.execute(DeckRule.DISCARD_AT(selectedIdx, 1));
+            return selected;
+        }
+        return Actions.EMPTY;
     }
 
     // 委托背包
@@ -73,9 +92,18 @@ public class Sofia extends Entity {
     // public void removeCard(ActionDefinition card) {
     //     this.deck.removeCard(card);
     // }
-    public void draw() {
+
+    @Override
+    public void advanceTurn() {
+        draw();
+        recoverSTA();
+    }
+    private void draw() {
         int drawable = getDrawable();
         this.deck.execute(DeckRule.DRAW(drawable));
+    }
+    private void recoverSTA() {
+        stats.recoverSTA();
     }
 
     @Override
@@ -138,20 +166,4 @@ public class Sofia extends Entity {
     public boolean isEquipped(EquipmentSlot slot) {
         return equipmentSet.isEquipped(slot);
     }
-
-    // @Override
-    // public int getMaxHP() {
-    //     return super.getMaxHP() + equipmentSet.getBonusStats().bonusHP();
-    // }
-
-    // @Override
-    // public int getATK() {
-    //     return super.getATK() + equipmentSet.getBonusStats().bonusATK();
-    // }
-
-    // @Override
-    // public int getSHD() {
-    //     // 今后要不要区分临时盾和半永久盾？
-    //     return super.getSHD() + equipmentSet.getBonusStats().bonusSHD();
-    // }
 }
