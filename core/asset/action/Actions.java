@@ -117,7 +117,7 @@ public class Actions {
             (a, r) -> 3,
             1,
             1,
-            EffectType.SHIELD_UP,
+            EffectType.GAIN_SHD,
             Recipient.ACTOR
         )
     );
@@ -139,7 +139,7 @@ public class Actions {
             (a, r) -> 1,
             1,
             1,
-            EffectType.SHIELD_UP,
+            EffectType.GAIN_SHD,
             Recipient.ACTOR
         )
     );

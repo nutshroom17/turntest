@@ -11,8 +11,7 @@ public class Effect implements EffectInfo {
     public enum EffectType {
         DAMAGE,
         HEALING,
-        SHIELD_UP,
-        ATK_UP
+        GAIN_SHD
     }
     private List<EffectDefinition> effects;
 

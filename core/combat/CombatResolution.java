@@ -68,7 +68,7 @@ public class CombatResolution {
                         case HEALING -> {
                             calculatedAmount = recipient.heal(amount);
                         }
-                        case SHIELD_UP -> {
+                        case GAIN_SHD -> {
                             calculatedAmount = recipient.shieldUp(amount);
                         }
                         default -> {

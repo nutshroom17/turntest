@@ -32,7 +32,7 @@ public class ConsoleOut {
                         System.out.println("  > " + effectResult.recipient().name() + " get " + effectResult.amounts() + " healing.");
                         System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + " / " + effectResult.recipient().MaxHP() + " SHD: " + effectResult.recipient().SHD());
                     }
-                    case SHIELD_UP -> {
+                    case GAIN_SHD -> {
                         System.out.println("  > " + effectResult.recipient().name() + " get " + effectResult.amounts() + " shield.");
                         System.out.println("   > " + effectResult.recipient().name() + " remaining HP: " + effectResult.recipient().HP() + " / " + effectResult.recipient().MaxHP() + " SHD: " + effectResult.recipient().SHD());
                     }
