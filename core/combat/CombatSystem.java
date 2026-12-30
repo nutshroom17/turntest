@@ -15,6 +15,10 @@ import asset.inventory.InventoryEntry;
 import asset.item.ItemStack;
 import entity.Entity;
 import entity.sofia.Sofia;
+import unit.component.skiilselector.CardSelection;
+import unit.component.skiilselector.DirectSelection;
+import unit.component.skiilselector.EndTurn;
+import unit.component.skiilselector.SkillSelection;
 import combat.Result.*;
 import effect.Effect;
 import effect.EffectDefinition;
@@ -142,5 +146,13 @@ public class CombatSystem {
 
     public int getRound() {
         return round;
+    }
+
+    public ActionDefinition confirmSkill(SkillSelection selection) {
+        return switch (selection) {
+            case CardSelection card ->  card.skill();
+            case DirectSelection direct ->  direct.skill();
+            case EndTurn end -> null;
+        };
     }
 }

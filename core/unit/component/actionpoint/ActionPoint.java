@@ -1,29 +1,39 @@
 
-package unit.component;
+package unit.component.actionpoint;
 
 import unit.UnitPreset;
+
+import java.util.List;
+
 import unit.UnitComponent;
+import unit.UnitContext;
 import unit.UnitInfo.*;
 
 public class ActionPoint implements UnitComponent {
     private int MaxAP;
     private int AP;
 
-    @Override
-    public void onBattleStart(){};
-    @Override
-    public void onTurnStart(){
-        recover();
-    };
-    @Override
-    public void onTurnEnd(){};
-    @Override
-    public void onBattleEnd(){};
-
     public ActionPoint(UnitPreset preset) {
         this.MaxAP = preset.getBaseAP();
-        this.AP = preset.getBaseAP();
     }
+
+    @Override
+    public int priority() {
+        return 300;
+    }
+
+    @Override
+    public List<? extends UnitContext> onBattleStart(){
+        int before = AP;
+        recover();
+        return List.of(new APContext(before, AP));
+    };
+    @Override
+    public List<? extends UnitContext> onTurnStart(){
+        int before = AP;
+        recover();
+        return List.of(new APContext(before, AP));
+    };
 
     public void recover() {
         this.AP = this.MaxAP;

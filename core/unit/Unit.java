@@ -2,67 +2,74 @@ package unit;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import asset.card.CardZone;
 import asset.card.Deck;
+import asset.card.DeckRule;
 import asset.definition.ActionDefinition;
-import effect.EffectType;
-import entity.data.EntityPreset;
-import entity.data.EntitySnapshot;
-import entity.data.EntityStats;
-import unit.StatRequest;
 
 import unit.UnitInfo.*;
-import unit.component.ActionPoint;
-import unit.component.HealthComponent;
-
+import unit.component.skiilselector.SkillSelection;
+import unit.component.basicstats.health.Health;
+import unit.component.combatbehavior.CombatBehavior;
+import unit.component.deckcomponent.DeckComponent;
 
 public class Unit {
     private String name;
-    private ActionPoint actionPoint;
-    private Deck deck;
     private final Map<Class<? extends UnitComponent>, UnitComponent> components;
 
     public Unit(String name, UnitPreset preset) {
         this.name = name;
         this.components = new HashMap<>();
+        addComponent(new Health(preset));
     }
 
-    public void onBattleStart(){
+    public List<UnitContext> onBattleStart(){
+        List<UnitContext> contexts = new ArrayList<>();
         components.forEach((type, component) -> {
-            component.onBattleStart();
+            contexts.addAll(component.onBattleStart());
         });
-    };
+        return List.copyOf(contexts);
+    }
 
-    public void onTurnStart(){
+    public List<UnitContext> onTurnStart(){
+        List<UnitContext> contexts = new ArrayList<>();
         components.forEach((type, component) -> {
-            component.onTurnStart();
+            contexts.addAll(component.onTurnStart());
         });
-    };
+        return List.copyOf(contexts);
+    }
 
-    public void onTurnEnd(){
+    public List<UnitContext> onTurnEnd(){
+        List<UnitContext> contexts = new ArrayList<>();
         components.forEach((type, component) -> {
-            component.onTurnEnd();
+            contexts.addAll(component.onTurnEnd());
         });
-    };
+        return List.copyOf(contexts);
+    }
 
-    public void onBattleEnd(){
+    public List<UnitContext> onBattleEnd(){
+        List<UnitContext> contexts = new ArrayList<>();
         components.forEach((type, component) -> {
-            component.onBattleEnd();
+            contexts.addAll(component.onBattleEnd());
         });
+        return List.copyOf(contexts);
+    }
+
+    public SkillSelection selectSkill() throws IOException {
+        return findComponent(CombatBehavior.class)
+        .map(behavior -> behavior.selectSkill(this))
+        .orElse(null);
     };
 
     public boolean addComponent(UnitComponent component) {
         // 组件在时无法加入
-        if(findComponent(component.getClass()).isPresent()) {
-            return false;
-        }
-        components.put(component.getClass(), component);
-        return true;
+        // 返回内部同键值的value
+        return components.putIfAbsent(component.getClass(), component) == null;
     }
 
     public <T extends UnitComponent> Optional<T> findComponent(Class<T> type) {
@@ -72,29 +79,23 @@ public class Unit {
         );
     }
 
-
-    public ActionDefinition selectCard(){
-        return null;
-    };
-
     public UnitSnapshot takeSnapshot(){
         return null;
     };
-
-    // public StatsSnapshot statsSnapshot() {
-    //     return stats.takeSnapshot();
-    // }
 
     // public UnitContext respond(EffectType type, int amount) {
     //     return stats.apply(type, amount);
     // }
 
     public boolean isDead() {
-        HealthComponent health = findComponent(HealthComponent.class).orElse(null);
+        Health health = findComponent(Health.class).orElse(null);
         if(health == null) {
             return true;
         }
         return health.HP() == 0;
     };
 
+    public String getName() {
+        return name;
+    }
 }

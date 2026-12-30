@@ -1,10 +1,5 @@
 package unit;
 
-import java.util.List;
+public interface UnitContext {
 
-import effect.EffectType;
-
-public record UnitContext(
-        EffectType type,
-        List<StatRequest> requests
-    ) {}
+}

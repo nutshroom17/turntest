@@ -1,25 +1,32 @@
-package unit.component;
+package unit.component.basicstats.shield;
+
+import java.util.List;
 
 import unit.UnitComponent;
+import unit.UnitContext;
 import unit.UnitPreset;
 
-public class ShieldComponent implements UnitComponent {
-    private int MaxSHD;
+public class Shield implements UnitComponent {
+    private int MaxSHD = 99;
     private int SHD;
 
-    public ShieldComponent(UnitPreset preset) {
-        this.MaxSHD = preset.getBaseSHD();
+    public Shield(UnitPreset preset) {
         this.SHD = preset.getBaseSHD();
     }
 
     @Override
-    public void onBattleStart(){};
+    public int priority() {
+        return 200;
+    }
+
     @Override
-    public void onTurnStart(){};
+    public List<? extends UnitContext> onTurnStart(){
+        return List.of();
+    };
     @Override
-    public void onTurnEnd(){};
-    @Override
-    public void onBattleEnd(){};
+    public List<? extends UnitContext> onTurnEnd(){
+        return List.of();
+    };
 
     public int gain(int gaining) {
 

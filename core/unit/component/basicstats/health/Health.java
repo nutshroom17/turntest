@@ -1,25 +1,33 @@
-package unit.component;
+package unit.component.basicstats.health;
+
+import java.util.List;
 
 import unit.UnitComponent;
+import unit.UnitContext;
 import unit.UnitPreset;
 
-public class HealthComponent implements UnitComponent {
+public class Health implements UnitComponent {
     private int MaxHP;
     private int HP;
 
-    public HealthComponent(UnitPreset preset) {
+    public Health(UnitPreset preset) {
         this.MaxHP = preset.getBaseHP();
         this.HP = preset.getBaseHP();
     }
 
     @Override
-    public void onBattleStart(){};
+    public int priority() {
+        return 100;
+    }
+
     @Override
-    public void onTurnStart(){};
+    public List<? extends UnitContext> onTurnStart(){
+        return List.of();
+    };
     @Override
-    public void onTurnEnd(){};
-    @Override
-    public void onBattleEnd(){};
+    public List<? extends UnitContext> onTurnEnd(){
+        return List.of();
+    };
 
     public int heal(int healing) {
 

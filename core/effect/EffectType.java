@@ -5,61 +5,27 @@ import java.util.List;
 
 import combat.Result.EffectResult;
 import unit.StatOperationType;
-import unit.StatRequest;
-import unit.UnitContext;
-import unit.component.HealthComponent;
-import unit.component.ShieldComponent;
+import unit.Unit;
+import unit.component.basicstats.StatContext;
+import unit.component.basicstats.health.Health;
+import unit.component.basicstats.health.HealthEffects;
+import unit.component.basicstats.shield.Shield;
+import unit.component.basicstats.shield.ShieldEffects;
 
 public enum EffectType {
     DAMAGE(
         "damage",
-        (unit, amount) -> {
-            // 计算基础合法数值
-            int damage = Math.max(amount, 0);
-            // 判断是否有生命值属性
-            HealthComponent health = unit.findComponent(HealthComponent.class).orElse(null);
-            if(health == null) return List.of();
-            // 计算护盾抵挡伤害
-            int absorbed = unit.findComponent(ShieldComponent.class).map(shield -> shield.absorb(damage)).orElse(0);
-            int lost = health.lose(damage - absorbed);
-            return List.of(
-                new StatRequest(
-                    StatOperationType.DAMAGE,
-                    amount
-                ),
-                new StatRequest(
-                    StatOperationType.ABSORB_DAMAGE,
-                    absorbed
-                )
-            );
-        }
+        HealthEffects.DAMAGE
     ),
 
     HEALING(
         "healing",
-        (unit, amount) -> unit.findComponent(HealthComponent.class)
-        // Optional泛型函数接口map，支持返回任意数据型
-        .map(
-            health -> List.of(
-                new StatRequest(
-                    StatOperationType.HEAL,
-                    health.heal(amount)
-                )
-            )
-        ).orElseGet(List::of)
+        HealthEffects.HEALING
     ),
 
     GAIN_SHD(
         "gain shield",
-        (unit, amount) -> unit.findComponent(ShieldComponent.class)
-        .map(
-            shield -> List.of(
-                new StatRequest(
-                    StatOperationType.GAIN_SHD,
-                    shield.gain(amount)
-                )
-            )
-        ).orElseGet(List::of)
+        ShieldEffects.GAIN_SHD
     );
 
     private final String displayName;
@@ -74,7 +40,7 @@ public enum EffectType {
         return displayName;
     }
 
-    public EffectOperation operation() {
-        return operation;
+    public List<StatContext> resolve(Unit unit, int amount) {
+        return operation.resolve(unit, amount);
     }
 }

@@ -30,7 +30,7 @@ public class Actions {
         "common_attack",
         "common attack",
         1,
-        99,
+        1,
         new Effect()
         .addEffect(
             (a, r) -> a.ATK() + 3,
