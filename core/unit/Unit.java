@@ -2,48 +2,99 @@ package unit;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
+import asset.card.Deck;
 import asset.definition.ActionDefinition;
-import effect.Effect.EffectType;
+import effect.EffectType;
 import entity.data.EntityPreset;
 import entity.data.EntitySnapshot;
 import entity.data.EntityStats;
 import unit.StatRequest;
 
 import unit.UnitInfo.*;
+import unit.component.ActionPoint;
+import unit.component.HealthComponent;
 
 
-public abstract class Unit {
-    private final String name;
-    private final UnitStats stats;
+public class Unit {
+    private String name;
+    private ActionPoint actionPoint;
+    private Deck deck;
+    private final Map<Class<? extends UnitComponent>, UnitComponent> components;
 
-    protected Unit(String name, UnitPreset preset) {
+    public Unit(String name, UnitPreset preset) {
         this.name = name;
-        this.stats = new UnitStats(preset);
+        this.components = new HashMap<>();
     }
 
-    public abstract void onTurnStart();
+    public void onBattleStart(){
+        components.forEach((type, component) -> {
+            component.onBattleStart();
+        });
+    };
 
-    public abstract void onBattleStart();
+    public void onTurnStart(){
+        components.forEach((type, component) -> {
+            component.onTurnStart();
+        });
+    };
 
-    public abstract void onTurnEnd();
+    public void onTurnEnd(){
+        components.forEach((type, component) -> {
+            component.onTurnEnd();
+        });
+    };
 
-    public abstract ActionDefinition selectCard();
+    public void onBattleEnd(){
+        components.forEach((type, component) -> {
+            component.onBattleEnd();
+        });
+    };
 
-    public abstract UnitSnapshot takeSnapshot();
-
-    public final StatsSnapshot statsSnapshot() {
-        return stats.takeSnapshot();
+    public boolean addComponent(UnitComponent component) {
+        // 组件在时无法加入
+        if(findComponent(component.getClass()).isPresent()) {
+            return false;
+        }
+        components.put(component.getClass(), component);
+        return true;
     }
 
-    public final StatContext respond(EffectType type, int amount) {
-        return stats.apply(type, amount);
+    public <T extends UnitComponent> Optional<T> findComponent(Class<T> type) {
+        // 查找是否有该组件
+        return Optional.ofNullable(
+            type.cast(components.get(type))
+        );
     }
 
-    public final boolean isDead() {
-        return stats.getHP() == 0;
+
+    public ActionDefinition selectCard(){
+        return null;
+    };
+
+    public UnitSnapshot takeSnapshot(){
+        return null;
+    };
+
+    // public StatsSnapshot statsSnapshot() {
+    //     return stats.takeSnapshot();
+    // }
+
+    // public UnitContext respond(EffectType type, int amount) {
+    //     return stats.apply(type, amount);
+    // }
+
+    public boolean isDead() {
+        HealthComponent health = findComponent(HealthComponent.class).orElse(null);
+        if(health == null) {
+            return true;
+        }
+        return health.HP() == 0;
     };
 
 }

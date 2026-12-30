@@ -2,9 +2,9 @@ package unit;
 
 import java.util.List;
 
-import effect.Effect.EffectType;
+import effect.EffectType;
 
-public record StatContext(
+public record UnitContext(
         EffectType type,
         List<StatRequest> requests
     ) {}

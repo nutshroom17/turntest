@@ -8,11 +8,7 @@ public class Effect implements EffectInfo {
         ACTOR,
         TARGET
     }
-    public enum EffectType {
-        DAMAGE,
-        HEALING,
-        GAIN_SHD
-    }
+
     private List<EffectDefinition> effects;
 
     public Effect() {

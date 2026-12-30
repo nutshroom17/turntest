@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import effect.Effect.EffectType;
+import effect.EffectType;
 import entity.data.EntityPreset;
 import entity.sofia.BonusStats;
 
@@ -32,7 +32,7 @@ public class UnitStats {
         this.drawable = 3;
     }
 
-    public StatContext apply(EffectType type, int amount) {
+    public UnitContext apply(EffectType type, int amount) {
         return switch (type) {
             case DAMAGE -> takeDamage(amount);
             case HEALING -> heal(amount);
@@ -72,12 +72,12 @@ public class UnitStats {
         int calculatedShieldDamage = Math.max(shieldDamage, 0);
         int actualDamage = Math.min(calculatedShieldDamage, this.SHD);
         this.SHD -= actualDamage;
-        requests.add(new StatRequest(StatOperationType.CLEAR_SHD, actualDamage));
+        requests.add(new StatRequest(StatOperationType.ABSORB_DAMAGE, actualDamage));
 
         return List.copyOf(requests);
     }
 
-    private StatContext takeDamage(int damage) {
+    private UnitContext takeDamage(int damage) {
         List<StatRequest> requests = new ArrayList<>();
         int calculatedDamage = Math.max(damage, 0);
         int shieldDamage = 0;
@@ -86,35 +86,35 @@ public class UnitStats {
             shieldDamage = removedSHD.get(0).amount();
             calculatedDamage -= shieldDamage;
         }
-        requests.add(new StatRequest(StatOperationType.CLEAR_SHD, shieldDamage));
+        requests.add(new StatRequest(StatOperationType.ABSORB_DAMAGE, shieldDamage));
         int actualDamage = Math.min(calculatedDamage, HP);
         this.HP -= actualDamage;
         requests.add(new StatRequest(StatOperationType.DAMAGE, actualDamage));
-        return new StatContext(
+        return new UnitContext(
             EffectType.DAMAGE,
             List.copyOf(requests)
         );
     }
 
-    private StatContext heal(int healing) {
+    private UnitContext heal(int healing) {
         List<StatRequest> requests = new ArrayList<>();
         int calculatedHealing = Math.max(healing, 0);
         int actualHealing = Math.min(calculatedHealing, MaxHP - HP);
         this.HP += actualHealing;
         requests.add(new StatRequest(StatOperationType.HEAL, actualHealing));
-        return new StatContext(
+        return new UnitContext(
             EffectType.HEALING,
             List.copyOf(requests)
         );
     }
 
-    private StatContext gainShield(int healing) {
+    private UnitContext gainShield(int healing) {
         List<StatRequest> requests = new ArrayList<>();
         int calculatedShieldUp = Math.max(healing, 0);
         int actualShieldUp = Math.min(calculatedShieldUp, MaxSHD - this.SHD);
         this.SHD += actualShieldUp;
         requests.add(new StatRequest(StatOperationType.GAIN_SHD, actualShieldUp));
-        return new StatContext(
+        return new UnitContext(
             EffectType.GAIN_SHD,
             List.copyOf(requests)
         );

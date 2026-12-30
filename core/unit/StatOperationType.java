@@ -2,7 +2,7 @@ package unit;
 
 public enum StatOperationType {
     DAMAGE,
-    CLEAR_SHD,
+    ABSORB_DAMAGE,
     GAIN_SHD,
     HEAL
 }

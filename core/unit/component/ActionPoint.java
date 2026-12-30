@@ -2,12 +2,23 @@
 package unit.component;
 
 import unit.UnitPreset;
-
+import unit.UnitComponent;
 import unit.UnitInfo.*;
 
-public class ActionPoint {
+public class ActionPoint implements UnitComponent {
     private int MaxAP;
     private int AP;
+
+    @Override
+    public void onBattleStart(){};
+    @Override
+    public void onTurnStart(){
+        recover();
+    };
+    @Override
+    public void onTurnEnd(){};
+    @Override
+    public void onBattleEnd(){};
 
     public ActionPoint(UnitPreset preset) {
         this.MaxAP = preset.getBaseAP();

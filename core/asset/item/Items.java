@@ -9,7 +9,7 @@ import asset.definition.ItemDefinition;
 import asset.equipment.Equipment.EquipmentSlot;
 import asset.equipment.Equipments;
 import effect.Effect;
-import effect.Effect.EffectType;
+import effect.EffectType;
 import effect.Effect.Recipient;
 import entity.sofia.BonusStats;
 import asset.definition.EquipmentDefinition;

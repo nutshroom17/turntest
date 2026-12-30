@@ -2,7 +2,7 @@ package effect;
 
 import java.util.Objects;
 
-import effect.Effect.EffectType;
+import effect.EffectType;
 import effect.Effect.Recipient;
 
 public record EffectDefinition(

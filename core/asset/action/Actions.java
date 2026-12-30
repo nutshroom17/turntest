@@ -6,7 +6,7 @@ import java.util.Map;
 
 import asset.definition.ActionDefinition;
 import effect.Effect;
-import effect.Effect.EffectType;
+import effect.EffectType;
 import effect.Effect.Recipient;
 import entity.Entity;
 import entity.data.EntityInfo;

@@ -7,7 +7,7 @@ import java.util.Map;
 import asset.definition.EquipmentDefinition;
 import asset.equipment.Equipment.EquipmentSlot;
 import effect.Effect;
-import effect.Effect.EffectType;
+import effect.EffectType;
 import effect.Effect.Recipient;
 import entity.sofia.BonusStats;
 

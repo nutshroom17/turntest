@@ -13,7 +13,7 @@ import asset.item.ItemStack;
 import effect.Effect;
 import effect.EffectDefinition;
 import effect.EffectInfo;
-import effect.Effect.EffectType;
+import effect.EffectType;
 import entity.Entity;
 import entity.data.EntityInfo;
 import entity.data.EntitySnapshot;

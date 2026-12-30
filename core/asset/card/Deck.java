@@ -52,7 +52,6 @@ public class Deck {
     public List<DeckContext> move(CardZone from, CardZone to, int index) {
         List<ActionDefinition> fromZone = decks.get(from);
         List<ActionDefinition> toZone = decks.get(to);
-        List<DeckContext> contests;
         if(fromZone == null || toZone == null) {
             throw new IllegalArgumentException("Invalid cardzone.");
         }
