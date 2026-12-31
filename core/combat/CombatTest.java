@@ -2,7 +2,7 @@ package combat;
 
 import java.util.List;
 
-import asset.action.Actions;
+import asset.action.Skills;
 
 import java.util.ArrayList;
 

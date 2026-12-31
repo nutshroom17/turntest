@@ -10,13 +10,14 @@ import java.util.Optional;
 import asset.card.CardZone;
 import asset.card.Deck;
 import asset.card.DeckRule;
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 
 import unit.UnitInfo.*;
-import unit.component.skiilselector.SkillSelection;
 import unit.component.basicstats.health.Health;
 import unit.component.combatbehavior.CombatBehavior;
 import unit.component.deckcomponent.DeckComponent;
+import unit.component.intent.EndTurnIntent;
+import unit.component.intent.SkillIntent;
 
 public class Unit {
     private String name;
@@ -60,10 +61,10 @@ public class Unit {
         return List.copyOf(contexts);
     }
 
-    public SkillSelection selectSkill() throws IOException {
+    public SkillIntent selectSkill() throws IOException {
         return findComponent(CombatBehavior.class)
         .map(behavior -> behavior.selectSkill(this))
-        .orElse(null);
+        .orElse(new EndTurnIntent());
     };
 
     public boolean addComponent(UnitComponent component) {

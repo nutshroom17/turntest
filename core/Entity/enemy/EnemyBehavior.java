@@ -2,9 +2,9 @@ package entity.enemy;
 
 import java.util.List;
 
-import asset.action.Actions;
+import asset.action.Skills;
 import asset.card.DeckOld;
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import asset.definition.Item;
 import asset.equipment.EquipmentSet;
 import asset.inventory.Inventory;
@@ -35,7 +35,7 @@ public class EnemyBehavior implements Behavior {
         return this;
     }
     @Override
-    public int selectAction(List<ActionDefinition> hand) throws IOException {
+    public int selectAction(List<SkillDefinition> hand) throws IOException {
         offset++;
         if(offset == 1) {
             return 0;

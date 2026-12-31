@@ -4,7 +4,7 @@ import java.util.Objects;
 
 import effect.EffectInfo;
 
-public record ActionDefinition (
+public record SkillDefinition (
     String id,
     String name,
     int level,
@@ -14,7 +14,7 @@ public record ActionDefinition (
 ) implements Card {
     
     // 构造器隐式拥有与组件相同的参数
-    public ActionDefinition {
+    public SkillDefinition {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Invalid id");
         }

@@ -6,7 +6,7 @@ import java.util.Objects;
 import asset.card.Deck;
 import asset.card.DeckOld;
 import asset.card.DeckRule;
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.Equipment.EquipmentSlot;
 
@@ -38,8 +38,8 @@ public class EquipmentSet {
         return equipped.containsKey(slot);
     }
 
-    public List<ActionDefinition> getEquipmentCards() {
-        List<ActionDefinition> result = new ArrayList<>();
+    public List<SkillDefinition> getEquipmentCards() {
+        List<SkillDefinition> result = new ArrayList<>();
         equipped.forEach((slot, equipment) -> {
             result.addAll(equipment.getCards());
         });

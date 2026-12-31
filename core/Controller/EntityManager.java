@@ -3,8 +3,8 @@ package controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import asset.action.Actions;
-import asset.definition.ActionDefinition;
+import asset.action.Skills;
+import asset.definition.SkillDefinition;
 import asset.equipment.Equipment;
 import asset.equipment.Equipments;
 import asset.equipment.Equipment.EquipmentSlot;
@@ -49,12 +49,12 @@ public class EntityManager {
         
         Equipment asitem = new Equipment(Equipments.DOMINATOR);
 
-        asitem.insert(Actions.RAILGUN, 1);
+        asitem.insert(Skills.RAILGUN, 1);
 
         player.addToInventory(asitem);
         
         Equipment cheater = new Equipment(Equipments.WOOD_STAFF);
-        cheater.insert(Actions.GOD_BLESSING, 1);
+        cheater.insert(Skills.GOD_BLESSING, 1);
         player.equip(cheater);
 
         clean();
@@ -71,7 +71,7 @@ public class EntityManager {
         clean();
 
         Equipment myHat = new Equipment(Equipments.COMMON_WITCH_HAT);
-        myHat.insert(Actions.HEALING,1);
+        myHat.insert(Skills.HEALING,1);
         player.equip(myHat);
 
         player.recover();
@@ -91,7 +91,7 @@ public class EntityManager {
         .remove(1);
 
         player.getEquipment(EquipmentSlot.HEAD)
-        .insert(Actions.GOD_BLESSING, 1);
+        .insert(Skills.GOD_BLESSING, 1);
 
         // Equipment mrQuin = new Equipment(Equipments.DARK_SWORD);
         // mrQuin.insert(Actions.SWEEP, 1);

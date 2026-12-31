@@ -3,7 +3,7 @@ package asset.card;
 import java.util.ArrayList;
 import java.util.List;
 
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 
 @FunctionalInterface
 public interface DeckOperation {

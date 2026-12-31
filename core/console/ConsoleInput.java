@@ -8,8 +8,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import asset.action.Actions;
-import asset.definition.ActionDefinition;
+import asset.action.Skills;
+import asset.definition.SkillDefinition;
 import asset.definition.Item;
 import asset.inventory.Inventory;
 import asset.inventory.InventoryEntry;
@@ -76,14 +76,8 @@ public class ConsoleInput {
         }
         // 如何设计无物品时返回？
     }
-    public int selectCard(List<ActionDefinition> hands) throws IOException {
+    public int selectCard(List<SkillDefinition> hands) throws IOException {
         while(true) {
-            if(hands.isEmpty()) {
-                System.out.println("===============");
-                System.out.println("Nothing can do.");
-                System.out.println("===============");
-                return -1;
-            }
             // 获取手牌列表
             System.out.println("===============");
             System.out.println("[?] choose action for " + name);

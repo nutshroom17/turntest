@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import asset.action.Actions;
-import asset.definition.ActionDefinition;
+import asset.action.Skills;
+import asset.definition.SkillDefinition;
 import entity.Behavior;
 import entity.Entity;
 import entity.data.EntityPreset;
@@ -17,9 +17,9 @@ public class Enemy extends Entity {
         super(name, preset, behavior, new EntityStats(preset));
     }
     @Override
-    public ActionDefinition selectAction() throws IOException {
-        List<ActionDefinition> hand = new ArrayList<>(List.of(
-                Actions.COMMON_ATTACK
+    public SkillDefinition selectAction() throws IOException {
+        List<SkillDefinition> hand = new ArrayList<>(List.of(
+                Skills.COMMON_ATTACK
             ));
         int selectedIdx = getBehavior().selectAction(hand);
         if(selectedIdx < 0) {

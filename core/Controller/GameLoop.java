@@ -5,8 +5,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import asset.action.Actions;
-import asset.definition.ActionDefinition;
+import asset.action.Skills;
+import asset.definition.SkillDefinition;
 import entity.Entity;
 import entity.data.EntityPreset;
 import combat.CombatSystem;

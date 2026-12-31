@@ -4,13 +4,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import asset.action.Actions;
+import asset.action.Skills;
 import asset.card.CardZone;
 import asset.card.Deck;
 import asset.card.DeckOld;
 import asset.card.DeckRule;
 import asset.card.Decks;
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import asset.definition.Item;
 import asset.definition.ItemDefinition;
 import asset.equipment.Equipment;
@@ -52,13 +52,13 @@ public class Sofia extends Entity {
     }
 
     @Override
-    public ActionDefinition selectAction() throws IOException {
+    public SkillDefinition selectAction() throws IOException {
         getBehavior().setSTA(takeSnapshot().STA());
         int selectedIdx = getBehavior().selectAction(deck.preview(CardZone.HAND));
         if(selectedIdx == -1) {
             return null;
         }
-        ActionDefinition selected = deck.preview(CardZone.HAND, selectedIdx);
+        SkillDefinition selected = deck.preview(CardZone.HAND, selectedIdx);
         boolean success = false;
         if(selected != null) {
             success = stats.costSTA(selected.cost());
@@ -67,7 +67,7 @@ public class Sofia extends Entity {
             deck.execute(DeckRule.DISCARD_AT(selectedIdx, 1));
             return selected;
         }
-        return Actions.EMPTY;
+        return Skills.EMPTY;
     }
 
     // 委托背包
@@ -86,7 +86,7 @@ public class Sofia extends Entity {
     }
 
     // 委托卡组
-    public void addCard(ActionDefinition card) {
+    public void addCard(SkillDefinition card) {
         this.deck.execute(DeckRule.ADD_TO_DRAW_PILE(card));
     }
     // public void removeCard(ActionDefinition card) {

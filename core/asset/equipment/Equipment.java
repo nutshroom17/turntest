@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import asset.action.Actions;
+import asset.action.Skills;
 import asset.card.Deck;
 import asset.card.DeckOld;
 import asset.card.Socket;
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import entity.sofia.BonusStats;
 import asset.definition.EquipmentDefinition;
 import asset.inventory.InventoryEntry;
@@ -52,7 +52,7 @@ public class Equipment implements InventoryEntry {
         boundDeck = null;
     }
 
-    public boolean insert(ActionDefinition card, int socketNo) {
+    public boolean insert(SkillDefinition card, int socketNo) {
         if(card == null) {
             throw new NullPointerException("Invalid card.");
         }
@@ -71,11 +71,11 @@ public class Equipment implements InventoryEntry {
     //     return remove(Actions.getById(id));
     // }
 
-    public ActionDefinition remove(int socketNo) {
+    public SkillDefinition remove(int socketNo) {
         if(socketNo <= 0 || socketNo > sockets.size()) {
             throw new IllegalArgumentException("No socket here.");
         }
-        ActionDefinition removed = sockets.get(socketNo - 1).remove();
+        SkillDefinition removed = sockets.get(socketNo - 1).remove();
         if(removed == null) {
             throw new NullPointerException("No card in this socket.");
         }
@@ -86,8 +86,8 @@ public class Equipment implements InventoryEntry {
         return removed;
     }
 
-    public List<ActionDefinition> removeAll() {
-        List<ActionDefinition> salvage = new ArrayList<>();
+    public List<SkillDefinition> removeAll() {
+        List<SkillDefinition> salvage = new ArrayList<>();
          for (int i = 0; i < sockets.size(); i++) {
             if(!sockets.get(i).isEmpty()) {
                 // 复用remove逻辑
@@ -113,8 +113,8 @@ public class Equipment implements InventoryEntry {
         return definition.slot();
     }
 
-    public List<ActionDefinition> getCards() {
-        List<ActionDefinition> cards = new ArrayList<>();
+    public List<SkillDefinition> getCards() {
+        List<SkillDefinition> cards = new ArrayList<>();
         for(Socket socket : sockets) {
             if (!socket.isEmpty()) {
                 cards.add(socket.getCard());

@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import asset.definition.Item;
 import asset.equipment.Equipment;
 import asset.equipment.EquipmentSet;
@@ -60,7 +60,7 @@ public abstract class Entity implements EntityInfo {
         return behavior;
     }
     // 选择卡牌
-    public ActionDefinition selectAction() throws IOException {
+    public SkillDefinition selectAction() throws IOException {
         return null;
     }
     public InventoryEntry selectItem() throws IOException {

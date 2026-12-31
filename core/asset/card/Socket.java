@@ -1,17 +1,17 @@
 package asset.card;
 
-import asset.action.Actions;
-import asset.definition.ActionDefinition;
+import asset.action.Skills;
+import asset.definition.SkillDefinition;
 
 public class Socket {
     private final int level;
-    private ActionDefinition card;
+    private SkillDefinition card;
 
     public Socket(int level) {
         this.level = level;
     }
 
-    public boolean insert(ActionDefinition card) {
+    public boolean insert(SkillDefinition card) {
         if(card == null) {
             throw new NullPointerException("Invalid card for socket.");
         }
@@ -27,8 +27,8 @@ public class Socket {
         return true;
     }
 
-    public ActionDefinition remove() {
-        ActionDefinition removed = this.card;
+    public SkillDefinition remove() {
+        SkillDefinition removed = this.card;
         this.card = null;
         return removed;
     }
@@ -36,7 +36,7 @@ public class Socket {
     public int getLevel() {
         return level;
     }
-    public ActionDefinition getCard() {
+    public SkillDefinition getCard() {
         return card;
     }
     public boolean isEmpty() {

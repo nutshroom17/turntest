@@ -6,14 +6,14 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 
 
 public class DeckOld {
-    private final List<ActionDefinition> cards;
-    private List<ActionDefinition> drawPile;
-    private List<ActionDefinition> discard;
-    private List<ActionDefinition> hands;
+    private final List<SkillDefinition> cards;
+    private List<SkillDefinition> drawPile;
+    private List<SkillDefinition> discard;
+    private List<SkillDefinition> hands;
     public DeckOld() {
         this.cards = new ArrayList<>();
         // 旧卡组系统
@@ -30,7 +30,7 @@ public class DeckOld {
      *********************************
      */
 
-    public List<ActionDefinition> buildDrawPile(List<ActionDefinition> cards) {
+    public List<SkillDefinition> buildDrawPile(List<SkillDefinition> cards) {
         if(cards.isEmpty()) {
             drawPile.addAll(cards);
         }
@@ -43,8 +43,8 @@ public class DeckOld {
     }
 
     // 初始化弃牌堆
-    public List<ActionDefinition> initDiscard() {
-        List<ActionDefinition> currentDiscard = List.copyOf(discard);
+    public List<SkillDefinition> initDiscard() {
+        List<SkillDefinition> currentDiscard = List.copyOf(discard);
         discard.clear();
         return currentDiscard;
     }
@@ -60,46 +60,46 @@ public class DeckOld {
     }
 
     // 卡组添加
-    public void addCard(ActionDefinition action) {
+    public void addCard(SkillDefinition action) {
         cards.add(action);
     }
 
     // 卡组移除
-    public void removeCard(ActionDefinition action) {
+    public void removeCard(SkillDefinition action) {
         cards.remove(action);
     }
 
     // 牌山添加
-    public void addToDrawPile(ActionDefinition action) {
+    public void addToDrawPile(SkillDefinition action) {
         drawPile.add(action);
     }
 
     // 牌山移除
-    public void removeFromDrawPile(ActionDefinition action) {
+    public void removeFromDrawPile(SkillDefinition action) {
         drawPile.remove(action);
     }
 
     // 牌山添加
-    public void addToDiscard(ActionDefinition action) {
+    public void addToDiscard(SkillDefinition action) {
         discard.add(action);
     }
 
     // 牌山移除
-    public void removeFromDiscard(ActionDefinition action) {
+    public void removeFromDiscard(SkillDefinition action) {
         discard.remove(action);
     }
 
     // 获取牌堆信息
-    public List<ActionDefinition> getDrawPile() {
+    public List<SkillDefinition> getDrawPile() {
         return List.copyOf(drawPile);
     }
 
     // 抽取手牌
-    public List<ActionDefinition> draw(int size) {
+    public List<SkillDefinition> draw(int size) {
         if(size <= 0) {
             throw new IllegalArgumentException("Invalid hand size.");
         }
-        List<ActionDefinition> addhands = new ArrayList<>();
+        List<SkillDefinition> addhands = new ArrayList<>();
 
         while(addhands.size() < size) {
             if(drawPile.isEmpty()) {
@@ -107,7 +107,7 @@ public class DeckOld {
                 if(drawPile.isEmpty()) break;
             }
             int drawnSize = Math.min(size - addhands.size(), drawPile.size());
-            List<ActionDefinition> drawn = this.drawPile.subList(0, drawnSize);
+            List<SkillDefinition> drawn = this.drawPile.subList(0, drawnSize);
             addhands.addAll(drawn);
             drawn.clear();
         }
@@ -115,12 +115,12 @@ public class DeckOld {
         return List.copyOf(hands);
     }
 
-    public ActionDefinition use(ActionDefinition card) {
+    public SkillDefinition use(SkillDefinition card) {
         hands.remove(card);
         return card;
     }
 
-    public List<ActionDefinition> getHands() {
+    public List<SkillDefinition> getHands() {
         return List.copyOf(hands);
     }
 }

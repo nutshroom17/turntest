@@ -1,12 +1,12 @@
 package asset.card;
 
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import unit.UnitContext;
 
 public record DeckContext(
     CardZone from,
     CardZone to,
-    ActionDefinition card
+    SkillDefinition card
 ) implements UnitContext {
     public DeckContext {
         if(from == null || to == null || card == null) {

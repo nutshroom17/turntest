@@ -4,23 +4,35 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
 
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import console.ConsoleInput;
 import unit.Unit;
 import unit.UnitComponent;
 import unit.UnitContext;
 import unit.UnitPreset;
-import unit.component.skiilselector.SkillSelection;
-import unit.component.skiilselector.SkillSelector;
+import unit.component.intent.IntentProvider;
+import unit.component.intent.SkillIntent;
 
 public class CombatBehavior implements UnitComponent {
-    private final SkillSelector selector;
+    private final IntentProvider provider;
+    private int count;
 
-    public CombatBehavior(SkillSelector selector) {
-        this.selector = selector;
+    public List<? extends UnitContext> onTurnStart() {
+        count = 0;
+        return List.of();
+    };
+
+    public List<? extends UnitContext> onTurnEnd() {
+        return List.of();
+    };
+
+    public CombatBehavior(IntentProvider provider) {
+        this.provider = provider;
     }
 
-    public SkillSelection selectSkill(Unit actor) {
-        return selector.select(actor);
+    public SkillIntent selectSkill(Unit actor) {
+        SkillIntent intent = provider.decide(actor, count);
+        count++;
+        return intent;
     }
 }

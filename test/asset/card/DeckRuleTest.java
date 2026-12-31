@@ -3,7 +3,7 @@ package asset.card;
 import java.util.ArrayList;
 import java.util.List;
 
-import asset.action.Actions;
+import asset.action.Skills;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -17,18 +17,18 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DRAW(3));
@@ -63,11 +63,11 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DRAW(3).andThen(DeckRule.DISCARD(2)));
@@ -87,11 +87,11 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK
         )));
 
         // 异常（部分成功）
@@ -113,8 +113,8 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DRAW(3));
@@ -135,10 +135,10 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK
         )));
 
         // var result = deck.execute(DeckRule.DRAW(1).andThen(DeckRule.DISCARD_AT(0, 2)));
@@ -159,11 +159,11 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.EMPTY,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.EMPTY,
+            Skills.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DRAW(5).andThen(DeckRule.DISCARD_LAST(2)));
@@ -177,14 +177,14 @@ public class DeckRuleTest {
         assertEquals(2, deck.getSize(CardZone.DISCARD));
                 // 流程检测
         assertEquals(List.of(
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.EMPTY),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.EMPTY),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
 
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.EMPTY),
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK)
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Skills.EMPTY),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Skills.COMMON_ATTACK)
         ), result);
     }
 
@@ -194,11 +194,11 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.EMPTY,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.EMPTY,
+            Skills.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DRAW(5).andThen(DeckRule.DISCARD_LAST(5)));
@@ -218,11 +218,11 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.EMPTY,
-            Actions.COMMON_ATTACK
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.EMPTY,
+            Skills.COMMON_ATTACK
         )));
 
         var result = deck.execute(DeckRule.DISCARD_LAST(0));
@@ -242,10 +242,10 @@ public class DeckRuleTest {
         Deck deck = new Deck();
 
         deck.initialize(new ArrayList<>(List.of(
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.COMMON_ATTACK,
-            Actions.EMPTY
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.COMMON_ATTACK,
+            Skills.EMPTY
         )));
 
         var result = deck.execute(
@@ -263,22 +263,22 @@ public class DeckRuleTest {
         assertEquals(0, deck.getSize(CardZone.DISCARD));
         // 流程检测
         assertEquals(List.of(
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
 
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.HAND, CardZone.DISCARD, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.HAND, CardZone.DISCARD, Skills.COMMON_ATTACK),
 
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.EMPTY),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.EMPTY),
 
-            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Actions.COMMON_ATTACK),
+            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DISCARD, CardZone.DRAW_PILE, Skills.COMMON_ATTACK),
 
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK),
-            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Actions.COMMON_ATTACK)
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK),
+            new DeckContext(CardZone.DRAW_PILE, CardZone.HAND, Skills.COMMON_ATTACK)
         ), result);
     }
 }

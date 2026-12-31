@@ -3,7 +3,7 @@ package asset.card;
 import java.util.ArrayList;
 import java.util.List;
 
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 
 /**
  * 
@@ -125,28 +125,28 @@ public class DeckRule {
         );
     }
 
-    public static final DeckOperation ADD_TO_HAND(ActionDefinition card) {
+    public static final DeckOperation ADD_TO_HAND(SkillDefinition card) {
         return deck -> deck.addCard(
             HAND,
             card
         );
     }
 
-    public static final DeckOperation ADD_TO_HAND(List<ActionDefinition> cards) {
+    public static final DeckOperation ADD_TO_HAND(List<SkillDefinition> cards) {
         return deck -> deck.addCard(
             DRAW_PILE,
             cards
         );
     }
 
-    public static final DeckOperation ADD_TO_DRAW_PILE(ActionDefinition card) {
+    public static final DeckOperation ADD_TO_DRAW_PILE(SkillDefinition card) {
         return deck -> deck.addCard(
             DRAW_PILE,
             card
         );
     }
 
-    public static final DeckOperation ADD_TO_DRAW_PILE(List<ActionDefinition> cards) {
+    public static final DeckOperation ADD_TO_DRAW_PILE(List<SkillDefinition> cards) {
         return deck -> deck.addCard(
             DRAW_PILE,
             cards

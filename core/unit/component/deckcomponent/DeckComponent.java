@@ -9,17 +9,17 @@ import asset.card.DeckContext;
 import asset.card.DeckOperation;
 import asset.card.DeckRule;
 import asset.card.Decks;
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import unit.UnitComponent;
 import unit.UnitContext;
 import unit.UnitPreset;
 
 public class DeckComponent implements UnitComponent {
     private final Deck deck;
-    private List<ActionDefinition> basicDeck;
+    private List<SkillDefinition> basicDeck;
     private DeckOperation whenBattleStarted;
     private int drawable;
-    private List<ActionDefinition> endDeck;
+    private List<SkillDefinition> endDeck;
     private List<DeckContext> contexts;
 
     public DeckComponent() {
@@ -50,11 +50,11 @@ public class DeckComponent implements UnitComponent {
         return List.of();
     }
 
-    public List<? extends UnitContext> addCard(ActionDefinition card) {
+    public List<? extends UnitContext> addCard(SkillDefinition card) {
         return deck.executeAtomically(DeckRule.ADD_TO_DRAW_PILE(card));
     }
 
-    public void buildDeck(List<ActionDefinition> cards) {
+    public void buildDeck(List<SkillDefinition> cards) {
         basicDeck = cards;
     }
 
@@ -62,7 +62,7 @@ public class DeckComponent implements UnitComponent {
         this.drawable = drawable;
     }
 
-    public List<ActionDefinition> endDeck() {
+    public List<SkillDefinition> endDeck() {
         return endDeck;
     }
 

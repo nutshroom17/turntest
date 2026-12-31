@@ -1,5 +1,5 @@
 package asset.definition;
 
-public sealed interface Card permits ActionDefinition, EquipmentDefinition {
+public sealed interface Card permits SkillDefinition, EquipmentDefinition {
 
 }

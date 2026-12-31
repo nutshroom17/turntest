@@ -4,7 +4,7 @@ package asset.action;
 import java.util.HashMap;
 import java.util.Map;
 
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import effect.Effect;
 import effect.EffectType;
 import effect.Effect.Recipient;
@@ -12,13 +12,13 @@ import entity.Entity;
 import entity.data.EntityInfo;
 
 // 沿用物品注册表的设计
-public class Actions {
+public class Skills {
 
-    private static final Map<String, ActionDefinition> ACTION_TEMPLATE = new HashMap<>();
+    private static final Map<String, SkillDefinition> ACTION_TEMPLATE = new HashMap<>();
 
-    public Actions() {}
+    public Skills() {}
 
-    public static final ActionDefinition EMPTY = register (
+    public static final SkillDefinition EMPTY = register (
         "empty",
         "do nothing",
         0,
@@ -26,7 +26,7 @@ public class Actions {
         new Effect()
     );
 
-    public static final ActionDefinition COMMON_ATTACK = register (
+    public static final SkillDefinition COMMON_ATTACK = register (
         "common_attack",
         "common attack",
         1,
@@ -41,7 +41,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition HEAVY_ATTACK = register(
+    public static final SkillDefinition HEAVY_ATTACK = register(
         "heavy_attack",
         "heavy attack",
         2,
@@ -55,7 +55,7 @@ public class Actions {
             Recipient.TARGET
         )
     );
-    public static final ActionDefinition SWEEP = register(
+    public static final SkillDefinition SWEEP = register(
         "sweep",
         "sweep",
         2,
@@ -70,7 +70,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition HEALING = register(
+    public static final SkillDefinition HEALING = register(
         "healing",
         "healing",
         1,
@@ -85,7 +85,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition GOD_BLESSING = register(
+    public static final SkillDefinition GOD_BLESSING = register(
         "god_blessing",
         "god blessing",
         2,
@@ -107,7 +107,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition GAIN_SHIELD = register(
+    public static final SkillDefinition GAIN_SHIELD = register(
         "gain_shield",
         "gain shield",
         1,
@@ -122,7 +122,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition SHIELD_ATTACK = register(
+    public static final SkillDefinition SHIELD_ATTACK = register(
         "shield_attack",
         "shield attack",
         1,
@@ -144,7 +144,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition SHIELD_IMPACT = register(
+    public static final SkillDefinition SHIELD_IMPACT = register(
         "shield_impact",
         "shield impact",
         2,
@@ -159,7 +159,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition GOD_PUNISHMENT = register(
+    public static final SkillDefinition GOD_PUNISHMENT = register(
         "god_punishment",
         "god's punishment",
         0,
@@ -181,7 +181,7 @@ public class Actions {
         )
     );
 
-    public static final ActionDefinition RAILGUN = register(
+    public static final SkillDefinition RAILGUN = register(
             "railgun",
             "railgun",
             99,
@@ -191,21 +191,21 @@ public class Actions {
         );
 
     // 当实现一个接口需要大量没有实际意义的默认方法时，可以重新考虑接口的职责是否过多
-    private static ActionDefinition register(String id, String name, int level, int cost, Effect effect) {
+    private static SkillDefinition register(String id, String name, int level, int cost, Effect effect) {
         if(ACTION_TEMPLATE.containsKey(id)) {
             throw new IllegalArgumentException("Duplicate action: " + id);
         }
-        ActionDefinition action = new ActionDefinition(id, name, level, cost, effect);
+        SkillDefinition action = new SkillDefinition(id, name, level, cost, effect);
         // 加入注册表
         ACTION_TEMPLATE.put(id, action);
         return action;
     }
 
-    public static ActionDefinition getById(String id) {
+    public static SkillDefinition getById(String id) {
         if(id == null || id.equals("")) {
             throw new IllegalArgumentException("Invalid id: Actions.getById;");
         }
-        ActionDefinition action = ACTION_TEMPLATE.get(id);
+        SkillDefinition action = ACTION_TEMPLATE.get(id);
         if(action == null) {
             throw new IllegalArgumentException("Unregistered action.");
         }

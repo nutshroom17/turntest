@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import asset.card.DeckOld;
-import asset.definition.ActionDefinition;
+import asset.definition.SkillDefinition;
 import asset.definition.Item;
 import asset.equipment.EquipmentSet;
 import asset.inventory.Inventory;
@@ -41,7 +41,7 @@ public class SofiaBehavior implements Behavior {
     }
 
     @Override
-    public int selectAction(List<ActionDefinition> hand) throws IOException {
+    public int selectAction(List<SkillDefinition> hand) throws IOException {
         this.input.setName(this.name);
         int selected = this.input.selectCard(hand);
         // if(STA < selected.cost()) {
